@@ -1,0 +1,664 @@
+{
+  "cities": [
+    {
+      "slug": "new-orleans",
+      "city": "New Orleans",
+      "region": "United States",
+      "flavor": "Iron balconies, brass horns, and a city that wakes up after dark."
+    },
+    {
+      "slug": "yosemite",
+      "city": "Yosemite",
+      "region": "United States",
+      "flavor": "Granite cathedrals, cold rivers, and a sky that turns amber at five."
+    },
+    {
+      "slug": "brooklyn",
+      "city": "Brooklyn",
+      "region": "United States",
+      "flavor": "Brownstone stoops, fire escapes, and murals that rewrite the block."
+    },
+    {
+      "slug": "chicago",
+      "city": "Chicago",
+      "region": "United States",
+      "flavor": "Steel ribs, river bends, and a lake wind that keeps the city honest."
+    },
+    {
+      "slug": "santa-fe",
+      "city": "Santa Fe",
+      "region": "United States",
+      "flavor": "Sun-baked adobe, turquoise doors, and high-desert light on every wall."
+    },
+    {
+      "slug": "joshua-tree",
+      "city": "Joshua Tree",
+      "region": "United States",
+      "flavor": "Yucca silhouettes, violet dusk, and a sky loud with stars."
+    },
+    {
+      "slug": "nashville",
+      "city": "Nashville",
+      "region": "United States",
+      "flavor": "Neon marquees, front-porch songs, and a little gold-dust glamour."
+    },
+    {
+      "slug": "seattle",
+      "city": "Seattle",
+      "region": "United States",
+      "flavor": "Fern-green rain, ferry horns, and coffee steam on every corner."
+    },
+    {
+      "slug": "miami",
+      "city": "Miami",
+      "region": "United States",
+      "flavor": "Art-deco pastels, salt air, and a neon heartbeat after sunset."
+    },
+    {
+      "slug": "monument-valley",
+      "city": "Monument Valley",
+      "region": "United States",
+      "flavor": "Red mesas, long shadows, and a horizon that feels older than time."
+    },
+    {
+      "slug": "havana",
+      "city": "Havana",
+      "region": "Latin America",
+      "flavor": "Pastel colonnades, rattling chrome, and a song drifting from every door."
+    },
+    {
+      "slug": "rio-de-janeiro",
+      "city": "Rio de Janeiro",
+      "region": "Latin America",
+      "flavor": "Granite peaks, samba drums, and color that spills down every hillside."
+    },
+    {
+      "slug": "oaxaca",
+      "city": "Oaxaca",
+      "region": "Latin America",
+      "flavor": "Marigold altars, hand-painted creatures, and mole simmering since dawn."
+    },
+    {
+      "slug": "cartagena",
+      "city": "Cartagena",
+      "region": "Latin America",
+      "flavor": "Sun-yellow walls, bougainvillea balconies, and Caribbean heat."
+    },
+    {
+      "slug": "cusco",
+      "city": "Cusco",
+      "region": "Latin America",
+      "flavor": "Inca stonework, mountain air, and woven colors at four thousand metres."
+    },
+    {
+      "slug": "torres-del-paine",
+      "city": "Torres del Paine",
+      "region": "Latin America",
+      "flavor": "Three granite towers, turquoise ice, and wind that clears the mind."
+    },
+    {
+      "slug": "valparaiso",
+      "city": "Valparaíso",
+      "region": "Latin America",
+      "flavor": "Cliffside funiculars, stacked houses, and murals on every stair."
+    },
+    {
+      "slug": "buenos-aires",
+      "city": "Buenos Aires",
+      "region": "Latin America",
+      "flavor": "Belle-époque balconies, late-night cafés, and a tango in the square."
+    },
+    {
+      "slug": "tulum",
+      "city": "Tulum",
+      "region": "Latin America",
+      "flavor": "Limestone ruins above turquoise water and a jungle that keeps secrets."
+    },
+    {
+      "slug": "atacama",
+      "city": "Atacama",
+      "region": "Latin America",
+      "flavor": "The driest desert on earth, where the Milky Way feels close enough to touch."
+    },
+    {
+      "slug": "lisbon",
+      "city": "Lisbon",
+      "region": "Europe",
+      "flavor": "Blue azulejo tiles, yellow trams, and sunlight on seven hills."
+    },
+    {
+      "slug": "barcelona",
+      "city": "Barcelona",
+      "region": "Europe",
+      "flavor": "Undulating balconies, broken-tile mosaics, and late dinners in the Gothic quarter."
+    },
+    {
+      "slug": "venice",
+      "city": "Venice",
+      "region": "Europe",
+      "flavor": "Gold mosaics, tarnished mirrors, and canals that hold the whole sky."
+    },
+    {
+      "slug": "copenhagen",
+      "city": "Copenhagen",
+      "region": "Europe",
+      "flavor": "Candlelit rooms, harbour blues, and bicycles gliding through the rain."
+    },
+    {
+      "slug": "reykjavik",
+      "city": "Reykjavik",
+      "region": "Europe",
+      "flavor": "Black sand, steaming lagoons, and green fire rippling across the night."
+    },
+    {
+      "slug": "edinburgh",
+      "city": "Edinburgh",
+      "region": "Europe",
+      "flavor": "Cobbled closes, gothic stone, and mist curling around the castle rock."
+    },
+    {
+      "slug": "prague",
+      "city": "Prague",
+      "region": "Europe",
+      "flavor": "Garnet rooftops, astronomical clocks, and a bridge guarded by stone saints."
+    },
+    {
+      "slug": "santorini",
+      "city": "Santorini",
+      "region": "Europe",
+      "flavor": "Whitewashed walls, cobalt domes, and a caldera sunset in slow motion."
+    },
+    {
+      "slug": "amsterdam",
+      "city": "Amsterdam",
+      "region": "Europe",
+      "flavor": "Narrow gables, bicycle bells, and canal water doubling the city."
+    },
+    {
+      "slug": "athens",
+      "city": "Athens",
+      "region": "Europe",
+      "flavor": "Marble columns, olive trees, and a blue Aegean just beyond the rooftops."
+    },
+    {
+      "slug": "marrakech",
+      "city": "Marrakech",
+      "region": "Africa",
+      "flavor": "Keyhole arches, zellige colour, and mint tea poured from a height."
+    },
+    {
+      "slug": "cape-town",
+      "city": "Cape Town",
+      "region": "Africa",
+      "flavor": "A flat-topped mountain, two oceans, and vineyards tucked behind the city."
+    },
+    {
+      "slug": "cairo",
+      "city": "Cairo",
+      "region": "Africa",
+      "flavor": "Ancient pyramids, Nile breezes, and a thousand minarets at dusk."
+    },
+    {
+      "slug": "zanzibar",
+      "city": "Zanzibar",
+      "region": "Africa",
+      "flavor": "Carved doors, spice markets, and dhows drifting out on a turquoise tide."
+    },
+    {
+      "slug": "nairobi",
+      "city": "Nairobi",
+      "region": "Africa",
+      "flavor": "A green city on the edge of the savanna, where lions are a day trip away."
+    },
+    {
+      "slug": "lagos",
+      "city": "Lagos",
+      "region": "Africa",
+      "flavor": "Afrobeat basslines, market colour, and a city that never slows down."
+    },
+    {
+      "slug": "dakar",
+      "city": "Dakar",
+      "region": "Africa",
+      "flavor": "Pirogues in every colour, Atlantic spray, and music on the corniche."
+    },
+    {
+      "slug": "addis-ababa",
+      "city": "Addis Ababa",
+      "region": "Africa",
+      "flavor": "Highland coffee ceremonies, green hills, and the rhythm of the plateau."
+    },
+    {
+      "slug": "tunis",
+      "city": "Tunis",
+      "region": "Africa",
+      "flavor": "Blue doors, white walls, and a medina that smells of jasmine and spice."
+    },
+    {
+      "slug": "serengeti",
+      "city": "Serengeti",
+      "region": "Africa",
+      "flavor": "Endless golden grass, thunderclouds, and the great migration on the move."
+    },
+    {
+      "slug": "kyoto",
+      "city": "Kyoto",
+      "region": "Asia",
+      "flavor": "Vermilion gates, raked gravel, and maple leaves drifting onto moss."
+    },
+    {
+      "slug": "tokyo",
+      "city": "Tokyo",
+      "region": "Asia",
+      "flavor": "Vertical neon, quiet shrines, and a train that arrives to the second."
+    },
+    {
+      "slug": "seoul",
+      "city": "Seoul",
+      "region": "Asia",
+      "flavor": "Curved hanok roofs, pastel cafés, and neon across the river."
+    },
+    {
+      "slug": "bangkok",
+      "city": "Bangkok",
+      "region": "Asia",
+      "flavor": "Gilded spires, canal boats, and street food smoke at midnight."
+    },
+    {
+      "slug": "singapore",
+      "city": "Singapore",
+      "region": "Asia",
+      "flavor": "Garden towers, hawker stalls, and rain that arrives like clockwork."
+    },
+    {
+      "slug": "jaipur",
+      "city": "Jaipur",
+      "region": "Asia",
+      "flavor": "Rose-pink façades, latticed windows, and a desert sun on every rooftop."
+    },
+    {
+      "slug": "istanbul",
+      "city": "Istanbul",
+      "region": "Asia",
+      "flavor": "Domed skylines, ferry crossings, and the call to prayer over the Bosphorus."
+    },
+    {
+      "slug": "petra",
+      "city": "Petra",
+      "region": "Asia",
+      "flavor": "A rose-red city carved into cliffs, reached through a narrow slot canyon."
+    },
+    {
+      "slug": "hoi-an",
+      "city": "Hoi An",
+      "region": "Asia",
+      "flavor": "Silk lanterns, mustard-yellow walls, and a river full of reflections."
+    },
+    {
+      "slug": "bali",
+      "city": "Bali",
+      "region": "Asia",
+      "flavor": "Rice terraces, temple gates, and offerings set out at first light."
+    },
+    {
+      "slug": "sydney",
+      "city": "Sydney",
+      "region": "Oceania",
+      "flavor": "White sails on the harbour, sandstone headlands, and bright Pacific light."
+    },
+    {
+      "slug": "melbourne",
+      "city": "Melbourne",
+      "region": "Oceania",
+      "flavor": "Laneway murals, espresso rituals, and a tram rattling through the rain."
+    },
+    {
+      "slug": "auckland",
+      "city": "Auckland",
+      "region": "Oceania",
+      "flavor": "Volcanic cones, two harbours, and a skyline that rises from the sails."
+    },
+    {
+      "slug": "queenstown",
+      "city": "Queenstown",
+      "region": "Oceania",
+      "flavor": "Alpine peaks, turquoise lakes, and adrenaline in the mountain air."
+    },
+    {
+      "slug": "uluru",
+      "city": "Uluru",
+      "region": "Oceania",
+      "flavor": "A single red monolith glowing under an enormous outback sky."
+    },
+    {
+      "slug": "great-barrier-reef",
+      "city": "Great Barrier Reef",
+      "region": "Oceania",
+      "flavor": "Coral gardens, warm shallows, and a blue that seems to have no bottom."
+    },
+    {
+      "slug": "tasmania",
+      "city": "Tasmania",
+      "region": "Oceania",
+      "flavor": "Ancient rainforest, cold clear rivers, and a wild west coast."
+    },
+    {
+      "slug": "fiji",
+      "city": "Fiji",
+      "region": "Oceania",
+      "flavor": "Palm-fringed islands, warm reefs, and a sky that turns to mango and rose."
+    },
+    {
+      "slug": "bora-bora",
+      "city": "Bora Bora",
+      "region": "Oceania",
+      "flavor": "Overwater bungalows, glassy lagoon, and a volcano folded into cloud."
+    },
+    {
+      "slug": "milford-sound",
+      "city": "Milford Sound",
+      "region": "Oceania",
+      "flavor": "Sheer fjord walls, ribbon waterfalls, and mist that softens every edge."
+    },
+    {
+      "slug": "chennai",
+      "city": "Chennai",
+      "region": "Asia",
+      "flavor": "Filter coffee, Marina breezes, and a temple tower rising over the Bay."
+    },
+    {
+      "slug": "coimbatore",
+      "city": "Coimbatore",
+      "region": "Asia",
+      "flavor": "Cotton mills, coconut shade, and the blue Nilgiri hills at the edge of town."
+    },
+    {
+      "slug": "delhi",
+      "city": "Delhi",
+      "region": "Asia",
+      "flavor": "Red sandstone, Mughal gardens, and a city layered seven times over."
+    },
+    {
+      "slug": "mumbai",
+      "city": "Mumbai",
+      "region": "Asia",
+      "flavor": "Art-deco curves, local trains, and the Arabian Sea at the end of every street."
+    },
+    {
+      "slug": "varanasi",
+      "city": "Varanasi",
+      "region": "Asia",
+      "flavor": "Stone steps, floating diyas, and a river that has watched everything."
+    },
+    {
+      "slug": "karachi",
+      "city": "Karachi",
+      "region": "Asia",
+      "flavor": "Sea breeze, mango stalls, and white marble rising over a restless port."
+    },
+    {
+      "slug": "lahore",
+      "city": "Lahore",
+      "region": "Asia",
+      "flavor": "Mughal gardens, brick arcades, and a food street that never quite closes."
+    },
+    {
+      "slug": "dhaka",
+      "city": "Dhaka",
+      "region": "Asia",
+      "flavor": "Rickshaw art, muslin light, and monsoon rain on a city of rivers."
+    },
+    {
+      "slug": "colombo",
+      "city": "Colombo",
+      "region": "Asia",
+      "flavor": "Cinnamon air, colonial arcades, and the Indian Ocean just past the fort."
+    },
+    {
+      "slug": "kathmandu",
+      "city": "Kathmandu",
+      "region": "Asia",
+      "flavor": "Prayer flags, brick stupas, and snow peaks stacked behind the rooftops."
+    },
+    {
+      "slug": "thimphu",
+      "city": "Thimphu",
+      "region": "Asia",
+      "flavor": "Whitewashed dzongs, red bands, and pine valleys wrapped in prayer flags."
+    },
+    {
+      "slug": "male",
+      "city": "Malé",
+      "region": "Asia",
+      "flavor": "Turquoise shallows, painted dhoni, and a capital the size of a promenade."
+    },
+    {
+      "slug": "dubai",
+      "city": "Dubai",
+      "region": "Asia",
+      "flavor": "Desert gold, glass towers, and a skyline that keeps raising the ceiling."
+    },
+    {
+      "slug": "doha",
+      "city": "Doha",
+      "region": "Asia",
+      "flavor": "Pearl-white towers, wooden dhows, and a corniche that curves into the desert."
+    },
+    {
+      "slug": "riyadh",
+      "city": "Riyadh",
+      "region": "Asia",
+      "flavor": "Mud-brick towers, date palms, and a plateau city turning gold at dusk."
+    },
+    {
+      "slug": "muscat",
+      "city": "Muscat",
+      "region": "Asia",
+      "flavor": "Fort walls, incense smoke, and a harbour folded between bare mountains."
+    },
+    {
+      "slug": "amman",
+      "city": "Amman",
+      "region": "Asia",
+      "flavor": "Limestone hills, Roman columns, and white houses stacked like stairs."
+    },
+    {
+      "slug": "beirut",
+      "city": "Beirut",
+      "region": "Asia",
+      "flavor": "Cedar green, Mediterranean light, and a city that rebuilds its own rhythm."
+    },
+    {
+      "slug": "jerusalem",
+      "city": "Jerusalem",
+      "region": "Asia",
+      "flavor": "Golden stone, olive trees, and layers of prayer in one old city."
+    },
+    {
+      "slug": "baghdad",
+      "city": "Baghdad",
+      "region": "Asia",
+      "flavor": "Tigris light, date palms, and a city that remembers the first libraries."
+    },
+    {
+      "slug": "kuwait-city",
+      "city": "Kuwait City",
+      "region": "Asia",
+      "flavor": "Tiled water towers, Gulf glare, and a corniche built for night walks."
+    },
+    {
+      "slug": "manama",
+      "city": "Manama",
+      "region": "Asia",
+      "flavor": "Pearl-diver light, souq alleys, and a causeway running out to sea."
+    },
+    {
+      "slug": "casablanca",
+      "city": "Casablanca",
+      "region": "Africa",
+      "flavor": "Art-deco streets, Atlantic spray, and a minaret rising over the water."
+    },
+    {
+      "slug": "algiers",
+      "city": "Algiers",
+      "region": "Africa",
+      "flavor": "White casbah walls, blue shutters, and the Mediterranean at the bottom of the hill."
+    },
+    {
+      "slug": "beijing",
+      "city": "Beijing",
+      "region": "Asia",
+      "flavor": "Imperial red, grey brick, and a wall that keeps going past the horizon."
+    },
+    {
+      "slug": "shanghai",
+      "city": "Shanghai",
+      "region": "Asia",
+      "flavor": "Art-deco stone, river haze, and neon climbing the Pudong skyline."
+    },
+    {
+      "slug": "xian",
+      "city": "Xi'an",
+      "region": "Asia",
+      "flavor": "City walls, terracotta soldiers, and the old Silk Road underfoot."
+    },
+    {
+      "slug": "chengdu",
+      "city": "Chengdu",
+      "region": "Asia",
+      "flavor": "Bamboo shade, teahouse chatter, and a city that takes its time."
+    },
+    {
+      "slug": "hong-kong",
+      "city": "Hong Kong",
+      "region": "Asia",
+      "flavor": "Harbour lights, tram bells, and dim sum steam in a vertical city."
+    },
+    {
+      "slug": "hanoi",
+      "city": "Hanoi",
+      "region": "Asia",
+      "flavor": "Indochine yellow, lake mist, and motorbikes weaving past the old quarter."
+    },
+    {
+      "slug": "ho-chi-minh-city",
+      "city": "Ho Chi Minh City",
+      "region": "Asia",
+      "flavor": "Rooftop bars, motorbike rivers, and a city that works after dark."
+    },
+    {
+      "slug": "phnom-penh",
+      "city": "Phnom Penh",
+      "region": "Asia",
+      "flavor": "Laterite stone, Mekong light, and temple towers in the afternoon haze."
+    },
+    {
+      "slug": "vientiane",
+      "city": "Vientiane",
+      "region": "Asia",
+      "flavor": "Gold stupas, Mekong sunsets, and a capital that moves at bicycle speed."
+    },
+    {
+      "slug": "yangon",
+      "city": "Yangon",
+      "region": "Asia",
+      "flavor": "Gold spires, teak balconies, and rain shining on every street."
+    },
+    {
+      "slug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "region": "Asia",
+      "flavor": "Twin towers, rainforest humidity, and hawker lights after the rain."
+    },
+    {
+      "slug": "jakarta",
+      "city": "Jakarta",
+      "region": "Asia",
+      "flavor": "Batik geometry, bajaj horns, and monsoon clouds over the capital."
+    },
+    {
+      "slug": "manila",
+      "city": "Manila",
+      "region": "Asia",
+      "flavor": "Jeepney chrome, sunset over the bay, and a city that sings along."
+    },
+    {
+      "slug": "samarkand",
+      "city": "Samarkand",
+      "region": "Asia",
+      "flavor": "Turquoise domes, lapis tilework, and a square that once held the Silk Road."
+    },
+    {
+      "slug": "almaty",
+      "city": "Almaty",
+      "region": "Asia",
+      "flavor": "Snow peaks, apple orchards, and wide avenues under the Tian Shan."
+    },
+    {
+      "slug": "bishkek",
+      "city": "Bishkek",
+      "region": "Asia",
+      "flavor": "Felt, bazaars, and the Ala-Too range closing the end of every street."
+    },
+    {
+      "slug": "dushanbe",
+      "city": "Dushanbe",
+      "region": "Asia",
+      "flavor": "Pamir blue, poplar avenues, and a city named for Monday."
+    },
+    {
+      "slug": "accra",
+      "city": "Accra",
+      "region": "Africa",
+      "flavor": "Kente colour, Atlantic surf, and highlife drifting from every yard."
+    },
+    {
+      "slug": "abidjan",
+      "city": "Abidjan",
+      "region": "Africa",
+      "flavor": "Lagoon light, skyline glass, and attiéké served at the edge of the water."
+    },
+    {
+      "slug": "kinshasa",
+      "city": "Kinshasa",
+      "region": "Africa",
+      "flavor": "River green, rumba guitars, and a city with its own gravitational pull."
+    },
+    {
+      "slug": "windhoek",
+      "city": "Windhoek",
+      "region": "Africa",
+      "flavor": "Sandstone, camel thorn, and desert light at a mile above the sea."
+    },
+    {
+      "slug": "antananarivo",
+      "city": "Antananarivo",
+      "region": "Africa",
+      "flavor": "Red earth, rice terraces, and baobabs standing in the highland light."
+    },
+    {
+      "slug": "tbilisi",
+      "city": "Tbilisi",
+      "region": "Europe",
+      "flavor": "Carved balconies, sulfur steam, and wine dark as the hills."
+    },
+    {
+      "slug": "mexico-city",
+      "city": "Mexico City",
+      "region": "Latin America",
+      "flavor": "Mural colour, marigold markets, and a city built on a lake."
+    },
+    {
+      "slug": "lima",
+      "city": "Lima",
+      "region": "Latin America",
+      "flavor": "Carved balconies, Pacific mist, and ceviche at the edge of the cliff."
+    },
+    {
+      "slug": "bogota",
+      "city": "Bogotá",
+      "region": "Latin America",
+      "flavor": "Brick, emeralds, and the Andes rising at the end of the avenue."
+    }
+  ]
+}
