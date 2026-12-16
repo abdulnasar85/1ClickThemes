@@ -6,6 +6,7 @@ import Motif from './components/Motif.jsx';
 import DataTable from './components/DataTable.jsx';
 import WorldMap from './components/WorldMap.jsx';
 import DocsPage from './components/DocsPage.jsx';
+import FitTitle from './components/FitTitle.jsx';
 import { assetPath } from './lib/downloads.js';
 
 const PAGE_HASHES = ['home', 'dashboard', 'map', 'docs'];
@@ -37,6 +38,7 @@ export default function App() {
   );
   const [activeScenario, setActiveScenario] = useState(SCENARIOS[0].slug);
   const [mapFilter, setMapFilter] = useState({ type: 'all', value: '' });
+  const [readyHref, setReadyHref] = useState(null);
   const themeLink = useRef(null);
 
   const theme = THEMES.find((item) => item.slug === themeSlug) || THEMES[0];
@@ -124,7 +126,12 @@ export default function App() {
 
   return (
     <>
-      <link ref={themeLink} rel="stylesheet" href={themeHref} />
+      <link
+        ref={themeLink}
+        rel="stylesheet"
+        href={themeHref}
+        onLoad={() => setReadyHref(themeHref)}
+      />
 
       <header>
         <a href="#home" onClick={(event) => { event.preventDefault(); go('home'); }}>
@@ -176,7 +183,9 @@ export default function App() {
               <p>
                 {theme.region} · Theme {String(themeIndex + 1).padStart(2, '0')} of {THEMES.length}
               </p>
-              <h1>{theme.name}</h1>
+              <FitTitle active={readyHref === themeHref} fitKey={`${theme.slug}-${layout}`}>
+                {theme.name}
+              </FitTitle>
               <p>{theme.tagline}</p>
               <p>
                 <a href="#dashboard" onClick={(event) => { event.preventDefault(); go('dashboard'); }}>

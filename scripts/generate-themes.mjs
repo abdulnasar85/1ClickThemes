@@ -773,7 +773,7 @@ main > section > header > p:first-child {
   text-transform: uppercase;
 }
 main > section > header > h1 { max-width: 14ch; overflow-wrap: anywhere; text-wrap: balance; }
-main > section:has(> figure):has(> section > ul) > header > h1 { font-size: clamp(3.4rem, 9.4vw, 9rem); line-height: .88; }
+main > section:has(> figure):has(> section > ul) > header > h1 { max-width: 100%; font-size: clamp(3.4rem, 9.4vw, 9rem); line-height: .88; }
 main > section > header > p { max-width: 62ch; font-size: clamp(.95rem, 1.1vw, 1.08rem); }
 
 main > section > header > p:has(> a) {
