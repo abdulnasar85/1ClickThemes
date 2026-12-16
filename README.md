@@ -1,0 +1,465 @@
+# 1 Click Themes Factory
+
+**Sixty city-born themes for semantic, responsive apps — preview them live, then download or embed the compressed CSS and plugin.**
+
+Every theme is one standalone stylesheet that styles **bare semantic HTML tags** (no classes, no IDs, no attribute or page-specific selectors) through custom properties defined on `html`. Swap one `<link>` and the whole page changes. There is no runtime CSS-in-JS, no framework lock-in, and no build step needed to use a theme.
+
+- **Live showcase** — Home, Dashboard, and an interactive world map, plus a **Docs & downloads** page (`#docs`).
+- **60 themes across 6 regions** — each with its own palette, type pairing, surface treatment, navigation style, and SVG motif.
+- **Instant theme swap** — pick from the grouped `<select>` or hit *Surprise me*; the choice is remembered in `localStorage`.
+- **Top bar or multilevel sidebar** — the same navigation adapts, and the layout preference is remembered too.
+- **Downloadable, MIT-licensed artifacts** — compressed CSS per theme, a dependency-free vanilla plugin, a React hook, and in-browser `.zip` packs.
+- **Zero-dependency generator** — `npm run themes` rebuilds all 60 readable + 60 minified stylesheets, both plugins, and `public/LICENSE.txt`.
+
+---
+
+## Quick start
+
+Requires Node.js 20+ (built and tested with Node 24).
+
+```bash
+npm install        # install React, Vite and the React plugin
+npm run dev        # start the showcase at http://localhost:5173
+npm run themes     # regenerate themes, compressed CSS, plugins and license copy
+npm run build      # production build into dist/
+npm run preview    # serve the production build locally
+```
+
+Open `http://localhost:5173/#docs` for the in-app documentation page. It tracks the active theme: switch themes and every embed snippet, token value, and download updates live.
+
+---
+
+## Using a theme in your app
+
+### Option 1 — Download a pack (from `#docs`)
+
+The Docs page builds the `.zip` files in your browser from static files, so there is no server:
+
+| Download | What's inside |
+| --- | --- |
+| **Starter pack** (`<slug>-theme-pack.zip`) | `<slug>.min.css`, `one-click-themes.js`, `one-click-themes-react.js`, `LICENSE.txt` |
+| **Plugin pack** (`one-click-themes-plugins.zip`) | `one-click-themes.js`, `one-click-themes-react.js`, `LICENSE.txt` (no CSS) |
+| **All 60 themes** (`one-click-themes-all.zip`) | `themes/<slug>.min.css` × 60, both plugins, `LICENSE.txt` |
+
+Every row of the **Theme library** table also has:
+
+- **Preview** — apply that theme to the showcase immediately, without leaving the page.
+- **Starter pack** — download the single-theme zip.
+- **CSS** — download just `<slug>.min.css`.
+- **Copy embed** — copy `<link rel="stylesheet" href="https://your-host/themes/<slug>.min.css">`.
+
+The **Direct links** card exposes the current theme's `.min.css`, both plugin files, and `LICENSE.txt` for inspection.
+
+The downloadable artifacts are **only** the compressed CSS, the plugins, and the license — not the showcase application source.
+
+### Option 2 — Link the hosted CSS
+
+If you deploy this project (or just copy `public/themes/` and `public/plugin/` to any static host / CDN), embed a theme with one tag in `<head>`:
+
+```html
+<link rel="stylesheet" href="https://your-host.example/themes/kyoto.min.css">
+```
+
+To switch themes, swap the `href` to another `<slug>.min.css`. For local files, copy the `.min.css` into your own static folder and use a relative path. The readable `<slug>.css` is the same stylesheet with whitespace and comments — handy while developing.
+
+> Snippets on the Docs page use this site's current origin (`window.location.origin + import.meta.env.BASE_URL`). Replace that origin with your own host when you serve the files elsewhere.
+
+### Option 3 — Vanilla plugin (`one-click-themes.js`)
+
+UMD/IIFE bundle that exposes `window.OneClickThemes` (also works with CommonJS/AMD). It embeds the 60-theme registry, injects a `<link data-one-click-theme>` into `<head>`, persists the visitor's choice, and syncs across tabs via the `storage` event.
+
+```html
+<script src="https://your-host.example/plugin/one-click-themes.js"></script>
+<script>
+  OneClickThemes.init({ theme: 'kyoto' });
+
+  // Later, from any button or <select>:
+  OneClickThemes.setTheme('lisbon');
+</script>
+```
+
+**API**
+
+| Member | Description |
+| --- | --- |
+| `OneClickThemes.init(options?)` | Applies a theme and binds storage sync. Returns the API. Options: `theme`, `baseUrl`, `storageKey`, `persist` (default `true`), `respectSaved` (default `true`). |
+| `OneClickThemes.setTheme(slug)` | Swap to a known slug; returns the slug, or `null` (with a console warning) for unknown slugs. |
+| `OneClickThemes.getTheme()` | Current slug. |
+| `OneClickThemes.getThemeInfo()` | `{ slug, name, region }` for the current theme. |
+| `OneClickThemes.url(slug)` | Resolved URL of `themes/<slug>.min.css` (falls back to the default theme for unknown slugs). |
+| `OneClickThemes.random()` | Apply and return a random theme different from the current one. |
+| `OneClickThemes.onChange(listener)` | Called as `listener(slug, info)` on every change, including cross-tab sync. Returns an unsubscribe function. |
+| `OneClickThemes.themes` | Array of all 60 `{ slug, name, region }` entries. |
+| `OneClickThemes.version` | `'1.0.0'`. |
+
+**Options and resolution order**
+
+- `theme` — initial slug. If the visitor already has a saved theme and `respectSaved` is not `false`, the saved theme wins. Unknown slugs are ignored.
+- `baseUrl` — where `themes/` lives. Defaults to the directory the plugin script was loaded from (auto-detected from `document.currentScript.src`, e.g. `https://your-host.example/`), then `state.baseUrl`, then `/`. A trailing slash is added automatically.
+- `storageKey` — `localStorage` key, default `'one-click-theme'`.
+- `persist` — set `false` to never read or write `localStorage`.
+- `respectSaved` — set `false` to force the supplied `theme` even when a saved value exists.
+
+**Embedding without a build step**
+
+The Docs page shows the exact `<script>` + `init` snippet for the active theme. Example output for Kyoto:
+
+```html
+<script src="http://localhost:5173/plugin/one-click-themes.js"></script>
+<script>
+  OneClickThemes.init({ theme: 'kyoto' });
+</script>
+```
+
+### Option 4 — React hook (`one-click-themes-react.js`)
+
+ES module for React 18+/19. Copy `one-click-themes-react.js` into your project (or import it from the hosted URL if your bundler supports it).
+
+```jsx
+import { useOneClickTheme } from './one-click-themes-react.js';
+
+export default function App() {
+  const { theme, themeInfo, setTheme, randomize, themes } = useOneClickTheme('kyoto', {
+    baseUrl: 'https://your-host.example/',
+  });
+
+  return (
+    <>
+      <select value={theme} onChange={(event) => setTheme(event.target.value)}>
+        {themes.map((item) => (
+          <option key={item.slug} value={item.slug}>{item.name}</option>
+        ))}
+      </select>
+      <main>…</main>
+    </>
+  );
+}
+```
+
+`useOneClickTheme(initialTheme = 'new-orleans', options?)` returns `{ theme, themeInfo, setTheme, randomize, themes }`.
+
+Options: `baseUrl` (default `'/'`), `storageKey` (default `'one-click-theme'`), `persist` (default `true`), `respectSaved` (default `true`). The hook owns a single `<link data-one-click-theme>` element and updates its `href` to `themes/<slug>.min.css`; it does not remove the link on unmount, so the last theme stays applied.
+
+Named exports: `useOneClickTheme` (also default), `THEMES`, `REGIONS`, `DEFAULT_THEME`, `isTheme(slug)`, `normalizeBaseUrl(baseUrl)`, `themeHref(slug, baseUrl)`.
+
+> The React plugin does not listen for cross-tab `storage` events; the vanilla plugin does. Both use the same `localStorage` key by default.
+
+---
+
+## Distribution file map
+
+Generated files live in `public/` and are copied verbatim into `dist/` by Vite:
+
+```
+public/
+├── LICENSE.txt                      # MIT license (copied from root LICENSE)
+├── themes/
+│   ├── <slug>.css                   # 60 readable stylesheets (used by the showcase)
+│   └── <slug>.min.css               # 60 compressed stylesheets (for distribution/embed)
+└── plugin/
+    ├── one-click-themes.js          # vanilla UMD/IIFE plugin (~8 KB)
+    └── one-click-themes-react.js    # React ESM hook + registry (~7.6 KB)
+```
+
+- Compressed CSS starts with a single-line banner: `/*! 1 Click Themes Factory — <Name> (<Region>) | MIT License | see LICENSE */`.
+- The minifier is dependency-free, lives in `scripts/generate-themes.mjs`, and preserves strings and `calc()` spacing. Readable and minified stylesheets were verified to produce identical computed styles across all 60 themes.
+- Each compressed theme is roughly 25 KB uncompressed (much smaller over gzip/brotli). Total readable CSS is ~1.9 MB; minified ~1.5 MB.
+
+---
+
+## Markup contract
+
+Themes target **tags and tag-to-tag relationships only**. There are no class, ID, attribute, or universal (`*`) selectors in any theme rule — about 24,000 selectors across the 120 stylesheets, all audited. That means your markup must use semantic HTML in the expected structure rather than custom class names.
+
+### Skeleton
+
+```html
+<body>
+  <header>
+    <a href="/">Brand</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/">Home</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <header>
+        <h1>Page title</h1>
+        <p>One sentence of context.</p>
+      </header>
+
+      <section>
+        <header><h2>Cards</h2></header>
+        <ul>
+          <li>
+            <article>
+              <span>Label</span>
+              <h3>Card title</h3>
+              <p>Supporting copy.</p>
+              <footer>
+                <button type="button">Act</button>
+              </footer>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <footer><p>Footer text</p></footer>
+</body>
+```
+
+### Conventions the themes expect
+
+- **Header**: `body > header` holds a brand link, a `nav > ul > li > a` menu, and optional controls (`label > select`, `button`). Put the active page label in `<mark>` inside its link (`<a href="#docs"><mark>Docs</mark></a>`).
+- **Sidebar**: an `aside` directly under `body` holding a heading, the same `nav` structure, and a short paragraph.
+- **Navigation**: multilevel menus use nested `<details><summary>…</summary><ul>…</ul></details>` inside an `<li>`.
+- **Page**: a single `main` containing one top-level `section` with a `header` (`p` eyebrow, `h1`, `p` intro) and nested `section`s for each band.
+- **Cards**: `section > ul > li > article`. Cards can contain `span` labels, `h3`, `p`, `pre > code`, `footer` with buttons/links, or a single full-card `button[aria-pressed]` with `span`, `strong`, `b`, `small`, `em`, `mark` (used by the scenario dashboard).
+- **Tables**: `section > table` with `caption`, `thead`, `tbody`, `tfoot`. Action cells contain `button`, `a[download]`, etc.; compact styles apply to `td button`, `td a`, and `td code`.
+- **Status text**: `role="status"` paragraphs with `<mark>` highlight the current selection.
+- **Inline feedback**: `button[aria-pressed="true"]` / `mark` mark active items; `button:disabled` dims busy buttons.
+- **Images / figures**: a `figure` holding inline `<svg>` plus a `figcaption` (with `span` and `strong`) is the hero/motif pattern.
+
+The showcase's `#docs` page runs live on the active theme and demonstrates every one of these patterns.
+
+---
+
+## Custom properties (tokens)
+
+Every theme defines the same tokens on `html`, so overrides stay valid when you switch themes. Example values from **New Orleans** (default):
+
+| Token | Controls | New Orleans value |
+| --- | --- | --- |
+| `--bg` | Page background | `#071a17` |
+| `--surface` | Cards, header, sidebar, table panel | `#0d2822` |
+| `--surface-2` | Nested surfaces, table headers | `#12352d` |
+| `--text` | Headings and primary copy | `#f4ead5` |
+| `--muted` | Body copy and secondary labels | `#b6c4b4` |
+| `--accent` | Primary colour, buttons, active states | `#f2b84b` |
+| `--accent-2` | Secondary highlights and hovers | `#e86a4a` |
+| `--line` | Borders and dividers | `#285247` |
+| `--on-accent` | Text/icons on accent fills | `#1a1305` |
+| `--font-display` | Headings `h1`–`h4`, card titles | `'Fraunces', Georgia, serif` |
+| `--font-body` | Body copy and form controls | `'Work Sans', 'Segoe UI', sans-serif` |
+| `--font-accent` | Labels, buttons, nav, tables, code | `'IBM Plex Mono', 'Courier New', monospace` |
+| `--display-weight` / `--display-case` / `--display-tracking` | Heading weight, text-transform, letter-spacing | `700` / `none` / `-0.02em` |
+| `--radius` / `--radius-sm` | Panel and control corner rounding | `1.2rem 1.2rem .35rem .35rem` / `.35rem` |
+| `--border-w` / `--border-style` | Outline on panels, cards, and inputs | `1px` / `solid` |
+| `--shadow-soft` / `--shadow-hard` | Ambient and offset shadows | `7px 7px 0 rgba(242,184,75,.38)` / `6px 6px 0 rgba(242,184,75,.5)` |
+| `--card-bg` / `--card-border` / `--card-radius` / `--card-shadow` / `--card-clip` | Card surface, outline, rounding, elevation, `clip-path` | `var(--surface)` / `1px solid var(--line)` / `var(--radius)` / `var(--shadow-soft)` / `none` |
+| `--pattern` / `--pattern-size` / `--glow` | Background texture and gradient glows painted on `body` | dots pattern / `22px 22px` / radial gradients |
+| `--nav-link-radius` / `--nav-active-bg` / `--nav-active-color` / `--nav-active-underline` | Navigation link shape and active-state styling | `var(--radius-sm)` / `transparent` / `var(--accent)` / `var(--accent)` |
+| `--map-water` / `--map-land` / `--map-land-2` / `--map-stroke` / `--map-grid` | World-map fills, strokes, and graticule | derived with `color-mix()` |
+
+### Overriding a theme
+
+Load your own stylesheet **after** the theme stylesheet and override tokens on `html`:
+
+```css
+/* Load after the theme stylesheet to re-skin it */
+html {
+  --accent: #c2410c;
+  --accent-2: #0f766e;
+  --font-display: 'Georgia', serif;
+  --radius: .25rem;
+  --card-shadow: none;
+}
+```
+
+Cards, navigation, tables, focus rings, and the map all follow the tokens.
+
+### Webfonts
+
+Theme stylesheets **reference webfont families by name only** (for example `'Cormorant Garamond'`, `'Space Grotesk'`, `'IBM Plex Mono'`) with sensible system fallbacks. They do not bundle or download font files. Load the families you want from your own font provider (or self-host them), or override `--font-display`, `--font-body`, and `--font-accent`. The showcase falls back to local/system fonts unless you add them.
+
+---
+
+## Theme catalog (60)
+
+### United States
+
+| Theme | Slug | Mood |
+| --- | --- | --- |
+| New Orleans | `new-orleans` | Iron balconies, brass horns, and a city that wakes up after dark. |
+| Yosemite | `yosemite` | Granite cathedrals, cold rivers, and a sky that turns amber at five. |
+| Brooklyn | `brooklyn` | Brownstone stoops, fire escapes, and murals that rewrite the block. |
+| Chicago | `chicago` | Steel ribs, river bends, and a lake wind that keeps the city honest. |
+| Santa Fe | `santa-fe` | Sun-baked adobe, turquoise doors, and high-desert light on every wall. |
+| Joshua Tree | `joshua-tree` | Yucca silhouettes, violet dusk, and a sky loud with stars. |
+| Nashville | `nashville` | Neon marquees, front-porch songs, and a little gold-dust glamour. |
+| Seattle | `seattle` | Fern-green rain, ferry horns, and coffee steam on every corner. |
+| Miami | `miami` | Art-deco pastels, salt air, and a neon heartbeat after sunset. |
+| Monument Valley | `monument-valley` | Red mesas, long shadows, and a horizon that feels older than time. |
+
+### Latin America
+
+| Theme | Slug | Mood |
+| --- | --- | --- |
+| Havana | `havana` | Pastel colonnades, rattling chrome, and a song drifting from every door. |
+| Rio de Janeiro | `rio-de-janeiro` | Granite peaks, samba drums, and color that spills down every hillside. |
+| Oaxaca | `oaxaca` | Marigold altars, hand-painted creatures, and mole simmering since dawn. |
+| Cartagena | `cartagena` | Sun-yellow walls, bougainvillea balconies, and Caribbean heat. |
+| Cusco | `cusco` | Inca stonework, mountain air, and woven colors at four thousand metres. |
+| Torres del Paine | `torres-del-paine` | Three granite towers, turquoise ice, and wind that clears the mind. |
+| Valparaíso | `valparaiso` | Cliffside funiculars, stacked houses, and murals on every stair. |
+| Buenos Aires | `buenos-aires` | Belle-époque balconies, late-night cafés, and a tango in the square. |
+| Tulum | `tulum` | Limestone ruins above turquoise water and a jungle that keeps secrets. |
+| Atacama | `atacama` | The driest desert on earth, where the Milky Way feels close enough to touch. |
+
+### Europe
+
+| Theme | Slug | Mood |
+| --- | --- | --- |
+| Lisbon | `lisbon` | Blue azulejo tiles, yellow trams, and sunlight on seven hills. |
+| Barcelona | `barcelona` | Undulating balconies, broken-tile mosaics, and late dinners in the Gothic quarter. |
+| Venice | `venice` | Gold mosaics, tarnished mirrors, and canals that hold the whole sky. |
+| Copenhagen | `copenhagen` | Candlelit rooms, harbour blues, and bicycles gliding through the rain. |
+| Reykjavik | `reykjavik` | Black sand, steaming lagoons, and green fire rippling across the night. |
+| Edinburgh | `edinburgh` | Cobbled closes, gothic stone, and mist curling around the castle rock. |
+| Prague | `prague` | Garnet rooftops, astronomical clocks, and a bridge guarded by stone saints. |
+| Santorini | `santorini` | Whitewashed walls, cobalt domes, and a caldera sunset in slow motion. |
+| Amsterdam | `amsterdam` | Narrow gables, bicycle bells, and canal water doubling the city. |
+| Athens | `athens` | Marble columns, olive trees, and a blue Aegean just beyond the rooftops. |
+
+### Africa
+
+| Theme | Slug | Mood |
+| --- | --- | --- |
+| Marrakech | `marrakech` | Keyhole arches, zellige colour, and mint tea poured from a height. |
+| Cape Town | `cape-town` | A flat-topped mountain, two oceans, and vineyards tucked behind the city. |
+| Cairo | `cairo` | Ancient pyramids, Nile breezes, and a thousand minarets at dusk. |
+| Zanzibar | `zanzibar` | Carved doors, spice markets, and dhows drifting out on a turquoise tide. |
+| Nairobi | `nairobi` | A green city on the edge of the savanna, where lions are a day trip away. |
+| Lagos | `lagos` | Afrobeat basslines, market colour, and a city that never slows down. |
+| Dakar | `dakar` | Pirogues in every colour, Atlantic spray, and music on the corniche. |
+| Addis Ababa | `addis-ababa` | Highland coffee ceremonies, green hills, and the rhythm of the plateau. |
+| Tunis | `tunis` | Blue doors, white walls, and a medina that smells of jasmine and spice. |
+| Serengeti | `serengeti` | Endless golden grass, thunderclouds, and the great migration on the move. |
+
+### Asia
+
+| Theme | Slug | Mood |
+| --- | --- | --- |
+| Kyoto | `kyoto` | Vermilion gates, raked gravel, and maple leaves drifting onto moss. |
+| Tokyo | `tokyo` | Vertical neon, quiet shrines, and a train that arrives to the second. |
+| Seoul | `seoul` | Curved hanok roofs, pastel cafés, and neon across the river. |
+| Bangkok | `bangkok` | Gilded spires, canal boats, and street food smoke at midnight. |
+| Singapore | `singapore` | Garden towers, hawker stalls, and rain that arrives like clockwork. |
+| Jaipur | `jaipur` | Rose-pink façades, latticed windows, and a desert sun on every rooftop. |
+| Istanbul | `istanbul` | Domed skylines, ferry crossings, and the call to prayer over the Bosphorus. |
+| Petra | `petra` | A rose-red city carved into cliffs, reached through a narrow slot canyon. |
+| Hoi An | `hoi-an` | Silk lanterns, mustard-yellow walls, and a river full of reflections. |
+| Bali | `bali` | Rice terraces, temple gates, and offerings set out at first light. |
+
+### Oceania
+
+| Theme | Slug | Mood |
+| --- | --- | --- |
+| Sydney | `sydney` | White sails on the harbour, sandstone headlands, and bright Pacific light. |
+| Melbourne | `melbourne` | Laneway murals, espresso rituals, and a tram rattling through the rain. |
+| Auckland | `auckland` | Volcanic cones, two harbours, and a skyline that rises from the sails. |
+| Queenstown | `queenstown` | Alpine peaks, turquoise lakes, and adrenaline in the mountain air. |
+| Uluru | `uluru` | A single red monolith glowing under an enormous outback sky. |
+| Great Barrier Reef | `great-barrier-reef` | Coral gardens, warm shallows, and a blue that seems to have no bottom. |
+| Tasmania | `tasmania` | Ancient rainforest, cold clear rivers, and a wild west coast. |
+| Fiji | `fiji` | Palm-fringed islands, warm reefs, and a sky that turns to mango and rose. |
+| Bora Bora | `bora-bora` | Overwater bungalows, glassy lagoon, and a volcano folded into cloud. |
+| Milford Sound | `milford-sound` | Sheer fjord walls, ribbon waterfalls, and mist that softens every edge. |
+
+Each theme also has a style recipe: navigation treatment (`line`, `pill`, `block`, `bracket`, `glow`, `ribbon`, `stamp`, `ticket`), card treatment (`raised`, `flat`, `glass`, `cut`, `ticket`, `double`, `neon`, `panel`, …), background texture (`dots`, `grid`, `contour`, `stars`, `stripes`, `waves`, `none`), border/shadow weight, display weight, and letter-spacing. All of it is expressed through the tokens listed above.
+
+---
+
+## Showcase features
+
+- **Home (`#home`)** — hero for the active theme with its generated SVG motif, quick links (Dashboard, Map, Downloads), and four live cards.
+- **Dashboard (`#dashboard`)** — six scenario cards (`button[aria-pressed]`); selecting one updates the summary and the records table below.
+- **Map (`#map`)** — an inline SVG world map with 18 city markers and 6 regional clusters. Select a marker, cluster, or one of the region/city filter buttons to filter the table; a reset button restores all 108 records. On narrow screens the map scrolls horizontally.
+- **Docs (`#docs`)** — download cards, copyable embed snippets (HTML, vanilla plugin, React hook), a 60-row theme library with live Preview, the markup skeleton and token tables, and the MIT license summary.
+- **Theme menu** — grouped by region; *Surprise me* picks a different theme; *Sidebar view* toggles the layout.
+- **Persistence** — `localStorage` keys `one-click-theme` and `one-click-layout`.
+- **Document title** follows the page and theme, e.g. `Kyoto · Docs & downloads · 1 Click Themes Factory`.
+
+### Accessibility & motion
+
+- Landmarks (`header`, `nav`, `main`, `aside`, `footer`), logical heading order, `aria-label`s on ambiguous controls, `aria-pressed` on toggle and preview buttons, `role="status"` live text for selection changes, and visible focus rings themed per palette.
+- Map markers and clusters are focusable (`tabindex="0"`, `role="button"`) and activate with **Enter** or **Space** as well as click.
+- `prefers-reduced-motion: reduce` removes transitions/animations and switches smooth scrolling to instant jumps, both in the showcase and in every theme stylesheet.
+- Responsive breakpoints at 1180 px and 760 px collapse navigation, card grids, and tables cleanly down to 390 px viewports.
+
+### Browser support
+
+Themes rely on modern CSS: `:has()`, `color-mix()`, custom properties, `clamp()`, and `text-wrap: balance`. Current Chrome, Edge, Safari, and Firefox all support these. Older browsers will still render a readable page but may miss advanced surface treatments.
+
+---
+
+## Regenerating themes & plugins
+
+```bash
+npm run themes                                  # themes, minified CSS, plugins, license copy
+node scripts/generate-themes.mjs                # only the CSS + LICENSE.txt
+node scripts/generate-plugins.mjs               # only the two plugin files
+```
+
+- **`scripts/generate-themes.mjs`** reads `src/data/themes.js`, builds the shared tag-only stylesheet and each theme's palette/variant layers, writes `public/themes/<slug>.css` and `public/themes/<slug>.min.css`, and copies `LICENSE` → `public/LICENSE.txt`. Edit the shared selectors, variant recipes, or minifier here.
+- **`scripts/generate-plugins.mjs`** embeds the theme registry and writes `public/plugin/one-click-themes.js` and `public/plugin/one-click-themes-react.js`. Edit the plugin templates here.
+- **`src/data/themes.js`** is the single source of truth for the 60 themes: region, tagline, motif, seed, 9-colour palette, font trio, and style recipe.
+
+After changing a theme, run `npm run themes` and commit the regenerated files in `public/` so the downloadable artifacts stay in sync with the showcase.
+
+> If you deploy under a subpath (for example `https://example.com/themes/`), set Vite's `base` in `vite.config.js` (e.g. `base: '/themes/'`). The showcase, docs snippets, and download URLs all derive from `import.meta.env.BASE_URL`; the vanilla plugin auto-detects its own directory from its `<script src>`.
+
+---
+
+## Project structure
+
+```
+.
+├── LICENSE                         # MIT license (source for public/LICENSE.txt)
+├── README.md
+├── index.html                      # Vite HTML entry (root mount via src/main.jsx)
+├── package.json
+├── vite.config.js
+├── public/
+│   ├── LICENSE.txt                 # generated copy of LICENSE
+│   ├── themes/                     # generated: 60 readable + 60 minified CSS files
+│   └── plugin/                     # generated: vanilla + React plugins
+├── scripts/
+│   ├── generate-themes.mjs         # theme CSS generator + minifier
+│   └── generate-plugins.mjs        # plugin generator
+└── src/
+    ├── main.jsx                    # React root
+    ├── App.jsx                     # routing (hash), theme/layout state, Home/Dashboard/Map, footer
+    ├── index.css                   # mounting/box-sizing reset only
+    ├── components/
+    │   ├── SiteNav.jsx             # top/sidebar multilevel navigation
+    │   ├── DocsPage.jsx            # #docs documentation, library, downloads, snippets
+    │   ├── Motif.jsx               # per-theme SVG hero artwork
+    │   ├── WorldMap.jsx            # interactive SVG map with filters
+    │   ├── DataTable.jsx           # records table with summary cards
+    │   ├── CopyButton.jsx          # clipboard button with fallback + feedback
+    │   └── DownloadButton.jsx      # async download button with busy/error states
+    ├── data/
+    │   ├── themes.js               # 60-theme registry, regions, font stacks
+    │   └── mock.js                 # 108 mock records, 6 scenarios, map filters
+    └── lib/
+        ├── zip.js                  # dependency-free ZIP writer (STORE method)
+        └── downloads.js            # asset URLs, embed snippets, pack builders
+```
+
+The showcase is a client-side app: hash routes (`#home`, `#dashboard`, `#map`, `#docs`) need no server rewrites. `dist/` is fully static and can be hosted on any static host or CDN.
+
+---
+
+## License
+
+**MIT** © 2026 1 Click Themes Factory contributors. See [`LICENSE`](LICENSE) (also shipped as `public/LICENSE.txt` and included in every download pack).
+
+You may use, copy, modify, merge, publish, distribute, sublicense, and sell copies of the themes, plugins, and showcase; include the copyright and permission notice in all copies or substantial portions. The software is provided “as is”, without warranty of any kind.
+
+Each generated stylesheet and plugin begins with a one-line banner pointing back to the license. Webfont families are referenced by name only and are not bundled, so review your font provider's terms separately if you load them.

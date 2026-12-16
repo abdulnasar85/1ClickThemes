@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Build output (regenerate with `npm run build`)
+dist/
+
+# Local tooling / OS noise
+.vite/
+.DS_Store
+*.log
+*.local
