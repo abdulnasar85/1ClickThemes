@@ -1,4 +1,4 @@
-/*! 1 Click Themes Factory React plugin v1.0.0 | MIT License | 60 city-born themes */
+/*! 1 Click Themes Factory React plugin v1.0.0 | MIT License | 110 city-born themes */
 import { useCallback, useEffect, useState } from 'react';
 
 export const THEMES = [
@@ -301,6 +301,256 @@ export const THEMES = [
     "slug": "milford-sound",
     "name": "Milford Sound",
     "region": "Oceania"
+  },
+  {
+    "slug": "chennai",
+    "name": "Chennai",
+    "region": "Asia"
+  },
+  {
+    "slug": "coimbatore",
+    "name": "Coimbatore",
+    "region": "Asia"
+  },
+  {
+    "slug": "delhi",
+    "name": "Delhi",
+    "region": "Asia"
+  },
+  {
+    "slug": "mumbai",
+    "name": "Mumbai",
+    "region": "Asia"
+  },
+  {
+    "slug": "varanasi",
+    "name": "Varanasi",
+    "region": "Asia"
+  },
+  {
+    "slug": "karachi",
+    "name": "Karachi",
+    "region": "Asia"
+  },
+  {
+    "slug": "lahore",
+    "name": "Lahore",
+    "region": "Asia"
+  },
+  {
+    "slug": "dhaka",
+    "name": "Dhaka",
+    "region": "Asia"
+  },
+  {
+    "slug": "colombo",
+    "name": "Colombo",
+    "region": "Asia"
+  },
+  {
+    "slug": "kathmandu",
+    "name": "Kathmandu",
+    "region": "Asia"
+  },
+  {
+    "slug": "thimphu",
+    "name": "Thimphu",
+    "region": "Asia"
+  },
+  {
+    "slug": "male",
+    "name": "Malé",
+    "region": "Asia"
+  },
+  {
+    "slug": "dubai",
+    "name": "Dubai",
+    "region": "Asia"
+  },
+  {
+    "slug": "doha",
+    "name": "Doha",
+    "region": "Asia"
+  },
+  {
+    "slug": "riyadh",
+    "name": "Riyadh",
+    "region": "Asia"
+  },
+  {
+    "slug": "muscat",
+    "name": "Muscat",
+    "region": "Asia"
+  },
+  {
+    "slug": "amman",
+    "name": "Amman",
+    "region": "Asia"
+  },
+  {
+    "slug": "beirut",
+    "name": "Beirut",
+    "region": "Asia"
+  },
+  {
+    "slug": "jerusalem",
+    "name": "Jerusalem",
+    "region": "Asia"
+  },
+  {
+    "slug": "baghdad",
+    "name": "Baghdad",
+    "region": "Asia"
+  },
+  {
+    "slug": "kuwait-city",
+    "name": "Kuwait City",
+    "region": "Asia"
+  },
+  {
+    "slug": "manama",
+    "name": "Manama",
+    "region": "Asia"
+  },
+  {
+    "slug": "casablanca",
+    "name": "Casablanca",
+    "region": "Africa"
+  },
+  {
+    "slug": "algiers",
+    "name": "Algiers",
+    "region": "Africa"
+  },
+  {
+    "slug": "beijing",
+    "name": "Beijing",
+    "region": "Asia"
+  },
+  {
+    "slug": "shanghai",
+    "name": "Shanghai",
+    "region": "Asia"
+  },
+  {
+    "slug": "xian",
+    "name": "Xi'an",
+    "region": "Asia"
+  },
+  {
+    "slug": "chengdu",
+    "name": "Chengdu",
+    "region": "Asia"
+  },
+  {
+    "slug": "hong-kong",
+    "name": "Hong Kong",
+    "region": "Asia"
+  },
+  {
+    "slug": "hanoi",
+    "name": "Hanoi",
+    "region": "Asia"
+  },
+  {
+    "slug": "ho-chi-minh-city",
+    "name": "Ho Chi Minh City",
+    "region": "Asia"
+  },
+  {
+    "slug": "phnom-penh",
+    "name": "Phnom Penh",
+    "region": "Asia"
+  },
+  {
+    "slug": "vientiane",
+    "name": "Vientiane",
+    "region": "Asia"
+  },
+  {
+    "slug": "yangon",
+    "name": "Yangon",
+    "region": "Asia"
+  },
+  {
+    "slug": "kuala-lumpur",
+    "name": "Kuala Lumpur",
+    "region": "Asia"
+  },
+  {
+    "slug": "jakarta",
+    "name": "Jakarta",
+    "region": "Asia"
+  },
+  {
+    "slug": "manila",
+    "name": "Manila",
+    "region": "Asia"
+  },
+  {
+    "slug": "samarkand",
+    "name": "Samarkand",
+    "region": "Asia"
+  },
+  {
+    "slug": "almaty",
+    "name": "Almaty",
+    "region": "Asia"
+  },
+  {
+    "slug": "bishkek",
+    "name": "Bishkek",
+    "region": "Asia"
+  },
+  {
+    "slug": "dushanbe",
+    "name": "Dushanbe",
+    "region": "Asia"
+  },
+  {
+    "slug": "accra",
+    "name": "Accra",
+    "region": "Africa"
+  },
+  {
+    "slug": "abidjan",
+    "name": "Abidjan",
+    "region": "Africa"
+  },
+  {
+    "slug": "kinshasa",
+    "name": "Kinshasa",
+    "region": "Africa"
+  },
+  {
+    "slug": "windhoek",
+    "name": "Windhoek",
+    "region": "Africa"
+  },
+  {
+    "slug": "antananarivo",
+    "name": "Antananarivo",
+    "region": "Africa"
+  },
+  {
+    "slug": "tbilisi",
+    "name": "Tbilisi",
+    "region": "Europe"
+  },
+  {
+    "slug": "mexico-city",
+    "name": "Mexico City",
+    "region": "Latin America"
+  },
+  {
+    "slug": "lima",
+    "name": "Lima",
+    "region": "Latin America"
+  },
+  {
+    "slug": "bogota",
+    "name": "Bogotá",
+    "region": "Latin America"
   }
 ];
 

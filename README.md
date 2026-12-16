@@ -1,15 +1,15 @@
 # 1 Click Themes Factory
 
-**Sixty city-born themes for semantic, responsive apps — preview them live, then download or embed the compressed CSS and plugin.**
+**110 city-born themes for semantic, responsive apps — preview them live, then download or embed the compressed CSS and plugin.**
 
 Every theme is one standalone stylesheet that styles **bare semantic HTML tags** (no classes, no IDs, no attribute or page-specific selectors) through custom properties defined on `html`. Swap one `<link>` and the whole page changes. There is no runtime CSS-in-JS, no framework lock-in, and no build step needed to use a theme.
 
 - **Live showcase** — Home, Dashboard, and an interactive world map, plus a **Docs & downloads** page (`#docs`).
-- **60 themes across 6 regions** — each with its own palette, type pairing, surface treatment, navigation style, and SVG motif.
+- **110 themes across six continents** — from Chennai and Coimbatore to Dubai, Riyadh, Beijing, Hanoi, Samarkand, Accra, and beyond — each with its own palette, type pairing, surface treatment, navigation style, and SVG motif.
 - **Instant theme swap** — pick from the grouped `<select>` or hit *Surprise me*; the choice is remembered in `localStorage`.
 - **Top bar or multilevel sidebar** — the same navigation adapts, and the layout preference is remembered too.
 - **Downloadable, MIT-licensed artifacts** — compressed CSS per theme, a dependency-free vanilla plugin, a React hook, and in-browser `.zip` packs.
-- **Zero-dependency generator** — `npm run themes` rebuilds all 60 readable + 60 minified stylesheets, both plugins, and `public/LICENSE.txt`.
+- **Zero-dependency generator** — `npm run themes` rebuilds all 110 readable + 110 minified stylesheets, both plugins, and `public/LICENSE.txt`.
 
 ---
 
@@ -39,7 +39,7 @@ The Docs page builds the `.zip` files in your browser from static files, so ther
 | --- | --- |
 | **Starter pack** (`<slug>-theme-pack.zip`) | `<slug>.min.css`, `one-click-themes.js`, `one-click-themes-react.js`, `LICENSE.txt` |
 | **Plugin pack** (`one-click-themes-plugins.zip`) | `one-click-themes.js`, `one-click-themes-react.js`, `LICENSE.txt` (no CSS) |
-| **All 60 themes** (`one-click-themes-all.zip`) | `themes/<slug>.min.css` × 60, both plugins, `LICENSE.txt` |
+| **All 110 themes** (`one-click-themes-all.zip`) | `themes/<slug>.min.css` × 110, both plugins, `LICENSE.txt` |
 
 Every row of the **Theme library** table also has:
 
@@ -66,7 +66,7 @@ To switch themes, swap the `href` to another `<slug>.min.css`. For local files, 
 
 ### Option 3 — Vanilla plugin (`one-click-themes.js`)
 
-UMD/IIFE bundle that exposes `window.OneClickThemes` (also works with CommonJS/AMD). It embeds the 60-theme registry, injects a `<link data-one-click-theme>` into `<head>`, persists the visitor's choice, and syncs across tabs via the `storage` event.
+UMD/IIFE bundle that exposes `window.OneClickThemes` (also works with CommonJS/AMD). It embeds the 110-theme registry, injects a `<link data-one-click-theme>` into `<head>`, persists the visitor's choice, and syncs across tabs via the `storage` event.
 
 ```html
 <script src="https://your-host.example/plugin/one-click-themes.js"></script>
@@ -89,7 +89,7 @@ UMD/IIFE bundle that exposes `window.OneClickThemes` (also works with CommonJS/A
 | `OneClickThemes.url(slug)` | Resolved URL of `themes/<slug>.min.css` (falls back to the default theme for unknown slugs). |
 | `OneClickThemes.random()` | Apply and return a random theme different from the current one. |
 | `OneClickThemes.onChange(listener)` | Called as `listener(slug, info)` on every change, including cross-tab sync. Returns an unsubscribe function. |
-| `OneClickThemes.themes` | Array of all 60 `{ slug, name, region }` entries. |
+| `OneClickThemes.themes` | Array of all 110 `{ slug, name, region }` entries. |
 | `OneClickThemes.version` | `'1.0.0'`. |
 
 **Options and resolution order**
@@ -154,22 +154,22 @@ Generated files live in `public/` and are copied verbatim into `dist/` by Vite:
 public/
 ├── LICENSE.txt                      # MIT license (copied from root LICENSE)
 ├── themes/
-│   ├── <slug>.css                   # 60 readable stylesheets (used by the showcase)
-│   └── <slug>.min.css               # 60 compressed stylesheets (for distribution/embed)
+│   ├── <slug>.css                   # 110 readable stylesheets (used by the showcase)
+│   └── <slug>.min.css               # 110 compressed stylesheets (for distribution/embed)
 └── plugin/
     ├── one-click-themes.js          # vanilla UMD/IIFE plugin (~8 KB)
     └── one-click-themes-react.js    # React ESM hook + registry (~7.6 KB)
 ```
 
 - Compressed CSS starts with a single-line banner: `/*! 1 Click Themes Factory — <Name> (<Region>) | MIT License | see LICENSE */`.
-- The minifier is dependency-free, lives in `scripts/generate-themes.mjs`, and preserves strings and `calc()` spacing. Readable and minified stylesheets were verified to produce identical computed styles across all 60 themes.
-- Each compressed theme is roughly 25 KB uncompressed (much smaller over gzip/brotli). Total readable CSS is ~1.9 MB; minified ~1.5 MB.
+- The minifier is dependency-free, lives in `scripts/generate-themes.mjs`, and preserves strings and `calc()` spacing. Readable and minified stylesheets were verified to produce identical computed styles across all 110 themes.
+- Each compressed theme is roughly 25 KB uncompressed (much smaller over gzip/brotli). Total readable CSS is ~3.4 MB; minified ~2.7 MB.
 
 ---
 
 ## Markup contract
 
-Themes target **tags and tag-to-tag relationships only**. There are no class, ID, attribute, or universal (`*`) selectors in any theme rule — about 24,000 selectors across the 120 stylesheets, all audited. That means your markup must use semantic HTML in the expected structure rather than custom class names.
+Themes target **tags and tag-to-tag relationships only**. There are no class, ID, attribute, or universal (`*`) selectors in any theme rule — about 22,000 selector rules per readable/minified set (~44,000 across the 220 stylesheets), all audited. That means your markup must use semantic HTML in the expected structure rather than custom class names.
 
 ### Skeleton
 
@@ -279,9 +279,11 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 
 ---
 
-## Theme catalog (60)
+## Theme catalog (110)
 
-### United States
+> The in-app theme picker groups by the six continent values in `region` (United States, Latin America, Europe, Africa, Asia, Oceania). The catalog below uses cultural regions for easier browsing.
+
+### United States (10)
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
@@ -296,7 +298,7 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 | Miami | `miami` | Art-deco pastels, salt air, and a neon heartbeat after sunset. |
 | Monument Valley | `monument-valley` | Red mesas, long shadows, and a horizon that feels older than time. |
 
-### Latin America
+### Latin America (13)
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
@@ -310,8 +312,11 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 | Buenos Aires | `buenos-aires` | Belle-époque balconies, late-night cafés, and a tango in the square. |
 | Tulum | `tulum` | Limestone ruins above turquoise water and a jungle that keeps secrets. |
 | Atacama | `atacama` | The driest desert on earth, where the Milky Way feels close enough to touch. |
+| Mexico City | `mexico-city` | Mural colour, marigold markets, and a city built on a lake. |
+| Lima | `lima` | Carved balconies, Pacific mist, and ceviche at the edge of the cliff. |
+| Bogotá | `bogota` | Brick, emeralds, and the Andes rising at the end of the avenue. |
 
-### Europe
+### Europe (11)
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
@@ -325,8 +330,9 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 | Santorini | `santorini` | Whitewashed walls, cobalt domes, and a caldera sunset in slow motion. |
 | Amsterdam | `amsterdam` | Narrow gables, bicycle bells, and canal water doubling the city. |
 | Athens | `athens` | Marble columns, olive trees, and a blue Aegean just beyond the rooftops. |
+| Tbilisi | `tbilisi` | Carved balconies, sulfur steam, and wine dark as the hills. |
 
-### Africa
+### Africa (17)
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
@@ -340,23 +346,89 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 | Addis Ababa | `addis-ababa` | Highland coffee ceremonies, green hills, and the rhythm of the plateau. |
 | Tunis | `tunis` | Blue doors, white walls, and a medina that smells of jasmine and spice. |
 | Serengeti | `serengeti` | Endless golden grass, thunderclouds, and the great migration on the move. |
+| Casablanca | `casablanca` | Art-deco streets, Atlantic spray, and a minaret rising over the water. |
+| Algiers | `algiers` | White casbah walls, blue shutters, and the Mediterranean at the bottom of the hill. |
+| Accra | `accra` | Kente colour, Atlantic surf, and highlife drifting from every yard. |
+| Abidjan | `abidjan` | Lagoon light, skyline glass, and attiéké served at the edge of the water. |
+| Kinshasa | `kinshasa` | River green, rumba guitars, and a city with its own gravitational pull. |
+| Windhoek | `windhoek` | Sandstone, camel thorn, and desert light at a mile above the sea. |
+| Antananarivo | `antananarivo` | Red earth, rice terraces, and baobabs standing in the highland light. |
 
-### Asia
+### Middle East (12)
+
+| Theme | Slug | Mood |
+| --- | --- | --- |
+| Istanbul | `istanbul` | Domed skylines, ferry crossings, and the call to prayer over the Bosphorus. |
+| Petra | `petra` | A rose-red city carved into cliffs, reached through a narrow slot canyon. |
+| Dubai | `dubai` | Desert gold, glass towers, and a skyline that keeps raising the ceiling. |
+| Doha | `doha` | Pearl-white towers, wooden dhows, and a corniche that curves into the desert. |
+| Riyadh | `riyadh` | Mud-brick towers, date palms, and a plateau city turning gold at dusk. |
+| Muscat | `muscat` | Fort walls, incense smoke, and a harbour folded between bare mountains. |
+| Amman | `amman` | Limestone hills, Roman columns, and white houses stacked like stairs. |
+| Beirut | `beirut` | Cedar green, Mediterranean light, and a city that rebuilds its own rhythm. |
+| Jerusalem | `jerusalem` | Golden stone, olive trees, and layers of prayer in one old city. |
+| Baghdad | `baghdad` | Tigris light, date palms, and a city that remembers the first libraries. |
+| Kuwait City | `kuwait-city` | Tiled water towers, Gulf glare, and a corniche built for night walks. |
+| Manama | `manama` | Pearl-diver light, souq alleys, and a causeway running out to sea. |
+
+### South Asia (13)
+
+| Theme | Slug | Mood |
+| --- | --- | --- |
+| Jaipur | `jaipur` | Rose-pink façades, latticed windows, and a desert sun on every rooftop. |
+| Chennai | `chennai` | Filter coffee, Marina breezes, and a temple tower rising over the Bay. |
+| Coimbatore | `coimbatore` | Cotton mills, coconut shade, and the blue Nilgiri hills at the edge of town. |
+| Delhi | `delhi` | Red sandstone, Mughal gardens, and a city layered seven times over. |
+| Mumbai | `mumbai` | Art-deco curves, local trains, and the Arabian Sea at the end of every street. |
+| Varanasi | `varanasi` | Stone steps, floating diyas, and a river that has watched everything. |
+| Karachi | `karachi` | Sea breeze, mango stalls, and white marble rising over a restless port. |
+| Lahore | `lahore` | Mughal gardens, brick arcades, and a food street that never quite closes. |
+| Dhaka | `dhaka` | Rickshaw art, muslin light, and monsoon rain on a city of rivers. |
+| Colombo | `colombo` | Cinnamon air, colonial arcades, and the Indian Ocean just past the fort. |
+| Kathmandu | `kathmandu` | Prayer flags, brick stupas, and snow peaks stacked behind the rooftops. |
+| Thimphu | `thimphu` | Whitewashed dzongs, red bands, and pine valleys wrapped in prayer flags. |
+| Malé | `male` | Turquoise shallows, painted dhoni, and a capital the size of a promenade. |
+
+### East Asia (8)
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
 | Kyoto | `kyoto` | Vermilion gates, raked gravel, and maple leaves drifting onto moss. |
 | Tokyo | `tokyo` | Vertical neon, quiet shrines, and a train that arrives to the second. |
 | Seoul | `seoul` | Curved hanok roofs, pastel cafés, and neon across the river. |
+| Beijing | `beijing` | Imperial red, grey brick, and a wall that keeps going past the horizon. |
+| Shanghai | `shanghai` | Art-deco stone, river haze, and neon climbing the Pudong skyline. |
+| Xi'an | `xian` | City walls, terracotta soldiers, and the old Silk Road underfoot. |
+| Chengdu | `chengdu` | Bamboo shade, teahouse chatter, and a city that takes its time. |
+| Hong Kong | `hong-kong` | Harbour lights, tram bells, and dim sum steam in a vertical city. |
+
+### Southeast Asia (12)
+
+| Theme | Slug | Mood |
+| --- | --- | --- |
 | Bangkok | `bangkok` | Gilded spires, canal boats, and street food smoke at midnight. |
 | Singapore | `singapore` | Garden towers, hawker stalls, and rain that arrives like clockwork. |
-| Jaipur | `jaipur` | Rose-pink façades, latticed windows, and a desert sun on every rooftop. |
-| Istanbul | `istanbul` | Domed skylines, ferry crossings, and the call to prayer over the Bosphorus. |
-| Petra | `petra` | A rose-red city carved into cliffs, reached through a narrow slot canyon. |
 | Hoi An | `hoi-an` | Silk lanterns, mustard-yellow walls, and a river full of reflections. |
 | Bali | `bali` | Rice terraces, temple gates, and offerings set out at first light. |
+| Hanoi | `hanoi` | Indochine yellow, lake mist, and motorbikes weaving past the old quarter. |
+| Ho Chi Minh City | `ho-chi-minh-city` | Rooftop bars, motorbike rivers, and a city that works after dark. |
+| Phnom Penh | `phnom-penh` | Laterite stone, Mekong light, and temple towers in the afternoon haze. |
+| Vientiane | `vientiane` | Gold stupas, Mekong sunsets, and a capital that moves at bicycle speed. |
+| Yangon | `yangon` | Gold spires, teak balconies, and rain shining on every street. |
+| Kuala Lumpur | `kuala-lumpur` | Twin towers, rainforest humidity, and hawker lights after the rain. |
+| Jakarta | `jakarta` | Batik geometry, bajaj horns, and monsoon clouds over the capital. |
+| Manila | `manila` | Jeepney chrome, sunset over the bay, and a city that sings along. |
 
-### Oceania
+### Central Asia (4)
+
+| Theme | Slug | Mood |
+| --- | --- | --- |
+| Samarkand | `samarkand` | Turquoise domes, lapis tilework, and a square that once held the Silk Road. |
+| Almaty | `almaty` | Snow peaks, apple orchards, and wide avenues under the Tian Shan. |
+| Bishkek | `bishkek` | Felt, bazaars, and the Ala-Too range closing the end of every street. |
+| Dushanbe | `dushanbe` | Pamir blue, poplar avenues, and a city named for Monday. |
+
+### Oceania (10)
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
@@ -380,7 +452,7 @@ Each theme also has a style recipe: navigation treatment (`line`, `pill`, `block
 - **Home (`#home`)** — hero for the active theme with its generated SVG motif, quick links (Dashboard, Map, Downloads), and four live cards.
 - **Dashboard (`#dashboard`)** — six scenario cards (`button[aria-pressed]`); selecting one updates the summary and the records table below.
 - **Map (`#map`)** — an inline SVG world map with 18 city markers and 6 regional clusters. Select a marker, cluster, or one of the region/city filter buttons to filter the table; a reset button restores all 108 records. On narrow screens the map scrolls horizontally.
-- **Docs (`#docs`)** — download cards, copyable embed snippets (HTML, vanilla plugin, React hook), a 60-row theme library with live Preview, the markup skeleton and token tables, and the MIT license summary.
+- **Docs (`#docs`)** — download cards, copyable embed snippets (HTML, vanilla plugin, React hook), a 110-row theme library with live Preview, the markup skeleton and token tables, and the MIT license summary.
 - **Theme menu** — grouped by region; *Surprise me* picks a different theme; *Sidebar view* toggles the layout.
 - **Persistence** — `localStorage` keys `one-click-theme` and `one-click-layout`.
 - **Document title** follows the page and theme, e.g. `Kyoto · Docs & downloads · 1 Click Themes Factory`.
@@ -408,7 +480,7 @@ node scripts/generate-plugins.mjs               # only the two plugin files
 
 - **`scripts/generate-themes.mjs`** reads `src/data/themes.js`, builds the shared tag-only stylesheet and each theme's palette/variant layers, writes `public/themes/<slug>.css` and `public/themes/<slug>.min.css`, and copies `LICENSE` → `public/LICENSE.txt`. Edit the shared selectors, variant recipes, or minifier here.
 - **`scripts/generate-plugins.mjs`** embeds the theme registry and writes `public/plugin/one-click-themes.js` and `public/plugin/one-click-themes-react.js`. Edit the plugin templates here.
-- **`src/data/themes.js`** is the single source of truth for the 60 themes: region, tagline, motif, seed, 9-colour palette, font trio, and style recipe.
+- **`src/data/themes.js`** is the single source of truth for the 110 themes: region, tagline, motif, seed, 9-colour palette, font trio, and style recipe.
 
 After changing a theme, run `npm run themes` and commit the regenerated files in `public/` so the downloadable artifacts stay in sync with the showcase.
 
@@ -427,7 +499,7 @@ After changing a theme, run `npm run themes` and commit the regenerated files in
 ├── vite.config.js
 ├── public/
 │   ├── LICENSE.txt                 # generated copy of LICENSE
-│   ├── themes/                     # generated: 60 readable + 60 minified CSS files
+│   ├── themes/                     # generated: 110 readable + 110 minified CSS files
 │   └── plugin/                     # generated: vanilla + React plugins
 ├── scripts/
 │   ├── generate-themes.mjs         # theme CSS generator + minifier
@@ -445,7 +517,7 @@ After changing a theme, run `npm run themes` and commit the regenerated files in
     │   ├── CopyButton.jsx          # clipboard button with fallback + feedback
     │   └── DownloadButton.jsx      # async download button with busy/error states
     ├── data/
-    │   ├── themes.js               # 60-theme registry, regions, font stacks
+    │   ├── themes.js               # 110-theme registry, regions, font stacks
     │   └── mock.js                 # 108 mock records, 6 scenarios, map filters
     └── lib/
         ├── zip.js                  # dependency-free ZIP writer (STORE method)

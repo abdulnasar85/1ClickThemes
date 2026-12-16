@@ -1229,6 +1229,594 @@ function tram(seed) {
   );
 }
 
+function gopuram(seed) {
+  const r = makeRandom(seed);
+  const tiers = 5;
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={590} cy={104} r={36} fill={B} opacity="0.75" />
+      <path d="M 0 446 Q 180 424 360 438 Q 540 424 720 446 L 720 500 L 0 500 Z" fill={A} opacity="0.24" />
+      <rect x="140" y="404" width="440" height="40" fill={A} opacity="0.86" />
+      <rect x="160" y="444" width="400" height="10" fill={B} opacity="0.55" />
+      {seq(tiers).map((i) => {
+        const w = 306 - i * 48;
+        const y = 404 - i * 48;
+        return (
+          <g key={i}>
+            <path d={`M ${360 - w / 2} ${y} L ${360 + w / 2} ${y} L ${360 + w / 2 - 16} ${y - 40} L ${360 - w / 2 + 16} ${y - 40} Z`} fill={i % 2 ? B : A} opacity="0.88" />
+            {seq(5).map((k) => (
+              <rect key={k} x={360 - w / 2 + 22 + k * ((w - 44) / 5)} y={y - 32} width="10" height="20" rx="3" fill={S} opacity="0.4" />
+            ))}
+          </g>
+        );
+      })}
+      <path d="M 292 164 Q 360 136 428 164 L 416 196 Q 360 174 304 196 Z" fill={A} opacity="0.95" />
+      {[316, 360, 404].map((x, i) => (
+        <g key={i}>
+          <path d={`M ${x} 148 L ${x} 112`} stroke={A} strokeWidth="4" />
+          <circle cx={x} cy="108" r="6" fill={B} />
+        </g>
+      ))}
+      <path d="M 312 404 L 312 340 Q 360 296 408 340 L 408 404 Z" fill={BG} opacity="0.84" />
+      <path d="M 328 404 L 328 350 Q 360 322 392 350 L 392 404 Z" fill={A} opacity="0.5" />
+      {seq(4).map((i) => (
+        <circle key={i} cx={104 + r() * 512} cy={68 + r() * 46} r={2} fill={T} opacity="0.45" />
+      ))}
+    </>
+  );
+}
+
+function gateway(seed) {
+  const r = makeRandom(seed);
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={574} cy={108} r={42} fill={B} opacity="0.76" />
+      <path d="M 0 410 Q 180 394 360 404 Q 540 394 720 410 L 720 500 L 0 500 Z" fill={B} opacity="0.3" />
+      <rect x="196" y="250" width="328" height="164" fill={A} opacity="0.9" />
+      <path d="M 196 250 L 360 184 L 524 250 Z" fill={A} opacity="0.95" />
+      <path d="M 236 250 L 360 206 L 484 250 Z" fill={S} opacity="0.28" />
+      {[150, 510].map((x, i) => (
+        <g key={i}>
+          <rect x={x} y="210" width="60" height="204" fill={A} opacity="0.88" />
+          <path d={`M ${x - 8} 210 L ${x + 30} 162 L ${x + 68} 210 Z`} fill={A} opacity="0.95" />
+          <rect x={x + 14} y="240" width="32" height="8" fill={B} opacity="0.8" />
+          <rect x={x + 14} y="292" width="32" height="8" fill={B} opacity="0.8" />
+          <path d={`M ${x + 30} 162 L ${x + 30} 138`} stroke={A} strokeWidth="3" />
+          <circle cx={x + 30} cy="136" r="4" fill={B} />
+        </g>
+      ))}
+      <path d="M 250 414 L 250 318 Q 360 220 470 318 L 470 414 Z" fill={BG} opacity="0.86" />
+      <path d="M 286 414 L 286 330 Q 360 262 434 330 L 434 414 Z" fill={A} opacity="0.45" />
+      <rect x="192" y="414" width="336" height="10" fill={A} opacity="0.6" />
+      <rect x="176" y="424" width="368" height="8" fill={A} opacity="0.42" />
+      <path d="M 60 452 Q 360 434 660 452" fill="none" stroke={S} strokeWidth="3" opacity="0.3" />
+      {seq(4).map((i) => (
+        <circle key={i} cx={92 + r() * 536} cy={66 + r() * 44} r={1.8} fill={T} opacity="0.45" />
+      ))}
+    </>
+  );
+}
+
+function ghats(seed) {
+  const r = makeRandom(seed);
+  const temples = [
+    { x: 168, h: 166, w: 66 },
+    { x: 360, h: 224, w: 82 },
+    { x: 552, h: 166, w: 66 },
+  ];
+  const base = 356;
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={578} cy={108} r={44} fill={B} opacity="0.8" />
+      {seq(4).map((i) => (
+        <rect
+          key={i}
+          x={120 - i * 30}
+          y={base + 4 + i * 18}
+          width={480 + i * 60}
+          height="18"
+          rx="2"
+          fill={i % 2 ? B : A}
+          opacity={0.28 + i * 0.09}
+        />
+      ))}
+      <path d="M 0 430 Q 180 418 360 428 Q 540 418 720 430 L 720 500 L 0 500 Z" fill={B} opacity="0.42" />
+      {temples.map((t, i) => {
+        const shoulder = base - 58 - t.h * 0.36;
+        const top = base - 58 - t.h;
+        return (
+          <g key={i}>
+            <rect x={t.x - t.w * 0.7} y={base - 12} width={t.w * 1.4} height="12" rx="2" fill={A} opacity="0.62" />
+            <rect x={t.x - t.w / 2} y={shoulder} width={t.w} height={base - 12 - shoulder} fill={A} opacity="0.86" />
+            <path d={`M ${t.x - t.w / 2 + 15} ${shoulder} L ${t.x - t.w / 2 + 15} ${shoulder + 26} Q ${t.x} ${shoulder - 8} ${t.x + t.w / 2 - 15} ${shoulder + 26} L ${t.x + t.w / 2 - 15} ${shoulder} Z`} fill={BG} opacity="0.72" />
+            <path d={`M ${t.x - t.w * 0.56} ${shoulder} Q ${t.x - t.w * 0.34} ${top + t.h * 0.42} ${t.x} ${top} Q ${t.x + t.w * 0.34} ${top + t.h * 0.42} ${t.x + t.w * 0.56} ${shoulder} Z`} fill={A} opacity="0.92" />
+            {seq(5).map((k) => {
+              const frac = 0.12 + k * 0.17;
+              const y = shoulder - (shoulder - top) * frac;
+              const half = t.w * 0.5 * (1 - frac * 0.82);
+              return <rect key={k} x={t.x - half} y={y} width={half * 2} height="3" fill={S} opacity="0.42" />;
+            })}
+            <ellipse cx={t.x} cy={top + 4} rx={t.w * 0.15} ry="5" fill={A} opacity="0.94" />
+            <path d={`M ${t.x} ${top + 2} L ${t.x} ${top - 28}`} stroke={A} strokeWidth="3" />
+            <circle cx={t.x} cy={top - 8} r="5" fill={B} />
+            <path d={`M ${t.x} ${top - 28} l 18 6 l -18 6 Z`} fill={B} opacity="0.86" />
+          </g>
+        );
+      })}
+      <path d="M 300 430 Q 340 414 384 422 Q 428 412 468 430 L 448 452 L 322 452 Z" fill={A} opacity="0.9" />
+      <rect x="352" y="392" width="38" height="30" rx="4" fill={B} opacity="0.75" />
+      <path d="M 366 392 L 366 372" stroke={A} strokeWidth="3" />
+      {seq(7).map((i) => {
+        const cx = 130 + i * 76 + r() * 18;
+        const cy = 448 + r() * 26;
+        return (
+          <g key={i}>
+            <circle cx={cx} cy={cy} r="5" fill={B} opacity="0.9" />
+            <circle cx={cx} cy={cy} r="11" fill="none" stroke={B} strokeWidth="1.5" opacity="0.45" />
+          </g>
+        );
+      })}
+      {seq(4).map((i) => (
+        <path key={i} d={`M ${90 + i * 170} ${472 + (i % 2) * 8} q 34 -10 68 0`} fill="none" stroke={A} strokeWidth="2" opacity="0.32" />
+      ))}
+    </>
+  );
+}
+
+function stupa(seed) {
+  const r = makeRandom(seed);
+  const flagY = [0, 50, -8, 50, -8, 50, -8, 50, 0];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={574} cy={108} r={40} fill={B} opacity="0.76" />
+      <path d="M 20 100 L 200 150 L 360 92 L 520 150 L 700 100" fill="none" stroke={A} strokeWidth="2" opacity="0.55" />
+      {seq(9).map((i) => (
+        <path key={i} d={`M ${28 + i * 78} ${100 + flagY[i]} l 14 22 l 14 -22 Z`} fill={i % 3 === 0 ? B : i % 3 === 1 ? A : S} opacity="0.8" />
+      ))}
+      <rect x="154" y="394" width="412" height="54" fill={A} opacity="0.82" />
+      <rect x="178" y="382" width="364" height="14" fill={B} opacity="0.7" />
+      <path d="M 198 382 Q 198 262 360 248 Q 522 262 522 382 Z" fill={S} opacity="0.94" />
+      <path d="M 198 382 Q 198 262 360 248 Q 522 262 522 382 Z" fill="none" stroke={A} strokeWidth="3" opacity="0.5" />
+      <rect x="322" y="188" width="76" height="64" fill={A} opacity="0.88" />
+      <path d="M 304 188 L 360 128 L 416 188 Z" fill={A} opacity="0.94" />
+      {seq(4).map((i) => (
+        <rect key={i} x="338" y={198 + i * 12} width="44" height="5" fill={B} opacity="0.8" />
+      ))}
+      <path d="M 360 128 L 360 70" stroke={A} strokeWidth="4" />
+      <circle cx="360" cy="64" r="8" fill={B} />
+      <path d="M 360 54 L 360 36 M 348 46 L 372 46" stroke={A} strokeWidth="3" />
+      {seq(6).map((i) => (
+        <path key={i} d={`M ${248 + i * 18} 374 L ${248 + i * 18} 398`} stroke={A} strokeWidth="3" opacity="0.5" />
+      ))}
+      <rect x="126" y="448" width="468" height="10" fill={A} opacity="0.5" />
+      {seq(4).map((i) => (
+        <circle key={i} cx={100 + r() * 520} cy={60 + r() * 34} r={2} fill={T} opacity="0.45" />
+      ))}
+    </>
+  );
+}
+
+function dzong(seed) {
+  const r = makeRandom(seed);
+  const flagYs = [0, 34, -6, 34, -6, 34, -6, 34, 0];
+  const windows = [
+    { x: 236, y: 362 },
+    { x: 298, y: 362 },
+    { x: 422, y: 362 },
+    { x: 484, y: 362 },
+    { x: 236, y: 404 },
+    { x: 484, y: 404 },
+  ];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={576} cy={104} r={38} fill={B} opacity="0.75" />
+      <path d="M 0 332 L 120 234 L 230 300 L 360 206 L 500 300 L 600 228 L 720 322 L 720 448 L 0 448 Z" fill={B} opacity="0.32" />
+      <path d="M 24 108 L 196 152 L 360 112 L 524 152 L 696 108" fill="none" stroke={A} strokeWidth="2" opacity="0.5" />
+      {seq(9).map((i) => (
+        <path key={i} d={`M ${32 + i * 78} ${110 + flagYs[i]} l 22 6 l -22 8 Z`} fill={i % 3 === 0 ? B : i % 3 === 1 ? A : S} opacity="0.82" />
+      ))}
+      <path d="M 200 302 L 520 302 L 570 448 L 150 448 Z" fill={S} opacity="0.96" />
+      <path d="M 200 302 L 520 302 L 530 348 L 190 348 Z" fill={A} opacity="0.92" />
+      <rect x="190" y="348" width="340" height="6" fill={B} opacity="0.72" />
+      <path d="M 160 302 L 210 258 L 510 258 L 560 302 Z" fill={A} opacity="0.95" />
+      <path d="M 204 258 L 244 228 L 476 228 L 516 258 Z" fill={A} opacity="0.88" />
+      <path d="M 244 228 L 266 212 L 454 212 L 476 228 Z" fill={B} opacity="0.62" />
+      <rect x="320" y="166" width="80" height="58" fill={S} opacity="0.96" />
+      <rect x="320" y="166" width="80" height="17" fill={A} opacity="0.92" />
+      <path d="M 308 166 L 360 128 L 412 166 Z" fill={A} opacity="0.96" />
+      <path d="M 320 166 L 360 140 L 400 166 Z" fill={B} opacity="0.42" />
+      <path d="M 360 128 L 360 102" stroke={A} strokeWidth="4" />
+      <circle cx="360" cy="98" r="6" fill={B} />
+      {seq(3).map((k) => (
+        <rect key={k} x="342" y={186 + k * 13} width="36" height="4" fill={B} opacity="0.7" />
+      ))}
+      {windows.map((w, i) => (
+        <path key={i} d={`M ${w.x - 7} ${w.y} L ${w.x + 7} ${w.y} L ${w.x + 10} ${w.y + 24} L ${w.x - 10} ${w.y + 24} Z`} fill={A} opacity="0.42" />
+      ))}
+      <path d="M 336 448 L 336 414 Q 360 392 384 414 L 384 448 Z" fill={A} opacity="0.62" />
+      <path d="M 348 448 L 348 420 Q 360 406 372 420 L 372 448 Z" fill={BG} opacity="0.62" />
+      <rect x="132" y="448" width="456" height="12" rx="2" fill={A} opacity="0.58" />
+      <rect x="150" y="460" width="420" height="6" fill={B} opacity="0.35" />
+      {seq(3).map((i) => (
+        <circle key={i} cx={100 + r() * 520} cy={60 + r() * 34} r={1.8} fill={T} opacity="0.4" />
+      ))}
+    </>
+  );
+}
+
+function burj(seed) {
+  const r = makeRandom(seed);
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={560} cy={112} r={46} fill={B} opacity="0.7" />
+      <path d="M 0 430 Q 180 396 360 418 Q 540 392 720 430 L 720 500 L 0 500 Z" fill={A} opacity="0.26" />
+      <path d="M 0 454 Q 200 430 360 446 Q 540 430 720 454 L 720 500 L 0 500 Z" fill={B} opacity="0.22" />
+      <path d="M 318 438 L 330 230 L 346 168 L 360 74 L 374 168 L 390 230 L 402 438 Z" fill={A} opacity="0.9" />
+      <path d="M 342 168 L 360 74 L 378 168 Z" fill={B} opacity="0.75" />
+      <path d="M 360 74 L 360 30" stroke={A} strokeWidth="3" />
+      {seq(7).map((i) => (
+        <rect key={i} x={342 + (i % 2) * 10} y={200 + i * 32} width="26" height="12" fill={BG} opacity="0.55" />
+      ))}
+      <path d="M 240 438 L 248 310 L 266 260 L 284 310 L 292 438 Z" fill={B} opacity="0.62" />
+      <path d="M 436 438 L 444 330 L 462 286 L 480 330 L 488 438 Z" fill={B} opacity="0.55" />
+      <path d="M 520 438 L 526 372 L 542 340 L 558 372 L 564 438 Z" fill={A} opacity="0.55" />
+      <rect x="160" y="438" width="400" height="10" fill={A} opacity="0.5" />
+      <path d="M 96 476 Q 360 456 624 476" fill="none" stroke={B} strokeWidth="2" opacity="0.4" />
+      {seq(5).map((i) => (
+        <circle key={i} cx={80 + r() * 560} cy={56 + r() * 90} r={1.8} fill={T} opacity="0.5" />
+      ))}
+    </>
+  );
+}
+
+function mudbrick(seed) {
+  const r = makeRandom(seed);
+  const towers = [
+    { x: 96, w: 92, h: 190 },
+    { x: 210, w: 112, h: 250 },
+    { x: 344, w: 104, h: 210 },
+    { x: 470, w: 124, h: 268 },
+    { x: 614, w: 84, h: 176 },
+  ];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={570} cy={112} r={44} fill={B} opacity="0.76" />
+      {towers.map((t, i) => {
+        const top = 438 - t.h;
+        const wTop = t.w * 0.8;
+        const inset = (t.w - wTop) / 2;
+        const tone = i % 2 ? B : A;
+        const rows = Math.floor(t.h / 62);
+        return (
+          <g key={i}>
+            <path d={`M ${t.x} 438 L ${t.x + inset} ${top} L ${t.x + inset + wTop} ${top} L ${t.x + t.w} 438 Z`} fill={tone} opacity="0.84" />
+            <rect x={t.x + inset - 4} y={top - 8} width={wTop + 8} height="10" rx="2" fill={tone} opacity="0.95" />
+            <rect x={t.x - 2} y="422" width={t.w + 4} height="16" fill={A} opacity="0.5" />
+            {seq(rows).map((row) => {
+              const y = top + 36 + row * 58;
+              const shrink = 1 - ((y - top) / t.h) * 0.16;
+              return (
+                <g key={row}>
+                  {seq(3).map((col) => {
+                    const wx = t.x + t.w * 0.5 + (col - 1) * (wTop * 0.27);
+                    return (
+                      <path key={col} d={`M ${wx - 7} ${y} L ${wx} ${y - 14 * shrink} L ${wx + 7} ${y} Z`} fill={BG} opacity="0.74" />
+                    );
+                  })}
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+      <rect x="40" y="438" width="640" height="10" fill={A} opacity="0.5" />
+      <path d="M 62 470 Q 360 452 658 470" fill="none" stroke={B} strokeWidth="2" opacity="0.35" />
+      {seq(4).map((i) => (
+        <circle key={i} cx={90 + r() * 540} cy={60 + r() * 34} r={1.8} fill={T} opacity="0.4" />
+      ))}
+    </>
+  );
+}
+
+function mosque(seed) {
+  const r = makeRandom(seed);
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={568} cy={110} r={42} fill={B} opacity="0.76" />
+      <path d="M 0 420 Q 180 404 360 414 Q 540 404 720 420 L 720 500 L 0 500 Z" fill={B} opacity="0.34" />
+      <rect x="160" y="316" width="400" height="104" fill={A} opacity="0.9" />
+      <path d="M 240 316 Q 240 228 360 212 Q 480 228 480 316 Z" fill={A} opacity="0.95" />
+      <path d="M 286 316 Q 286 252 360 236 Q 434 252 434 316 Z" fill={B} opacity="0.62" />
+      <path d="M 360 212 L 360 178" stroke={A} strokeWidth="4" />
+      <circle cx="360" cy="174" r="6" fill={B} />
+      <rect x="510" y="176" width="54" height="244" fill={A} opacity="0.94" />
+      <path d="M 508 176 L 537 110 L 566 176 Z" fill={A} opacity="0.96" />
+      <path d="M 537 110 L 537 84" stroke={A} strokeWidth="4" />
+      <circle cx="537" cy="80" r="6" fill={B} />
+      {seq(3).map((i) => (
+        <rect key={i} x="522" y={200 + i * 56} width="30" height="40" fill={BG} opacity="0.5" />
+      ))}
+      {seq(5).map((i) => (
+        <path key={i} d={`M ${188 + i * 68} 420 L ${188 + i * 68} 348 Q ${214 + i * 68} 316 ${240 + i * 68} 348 L ${240 + i * 68} 420 Z`} fill={BG} opacity="0.74" />
+      ))}
+      <rect x="150" y="420" width="420" height="10" fill={A} opacity="0.54" />
+      <path d="M 90 456 Q 360 438 630 456" fill="none" stroke={S} strokeWidth="2" opacity="0.3" />
+      {seq(4).map((i) => (
+        <circle key={i} cx={90 + r() * 520} cy={64 + r() * 34} r={1.8} fill={T} opacity="0.4" />
+      ))}
+    </>
+  );
+}
+
+function cedar(seed) {
+  const r = makeRandom(seed);
+  const trees = [200, 360, 530];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={566} cy={106} r={44} fill={B} opacity="0.78" />
+      <path d="M 0 402 Q 160 388 360 398 Q 560 388 720 402 L 720 500 L 0 500 Z" fill={B} opacity="0.3" />
+      {trees.map((x, i) => {
+        const s = 1 - i * 0.16;
+        return (
+          <g key={i} transform={`translate(${x} 402) scale(${s})`}>
+            <rect x="-16" y="-150" width="32" height="150" fill={A} opacity="0.85" />
+            {[0, 1, 2, 3].map((k) => (
+              <path
+                key={k}
+                d={`M ${-120 + k * 14} ${-120 - k * 52} Q 0 ${-150 - k * 52} ${120 - k * 14} ${-120 - k * 52} Q 60 ${-128 - k * 52} 0 ${-110 - k * 52} Q -60 ${-128 - k * 52} ${-120 + k * 14} ${-120 - k * 52} Z`}
+                fill={k % 2 ? B : A}
+                opacity="0.88"
+              />
+            ))}
+          </g>
+        );
+      })}
+      <path d="M 60 452 Q 360 434 660 452" fill="none" stroke={A} strokeWidth="2" opacity="0.4" />
+      {seq(4).map((i) => (
+        <circle key={i} cx={90 + r() * 540} cy={60 + r() * 34} r={1.8} fill={T} opacity="0.4" />
+      ))}
+    </>
+  );
+}
+
+function greatwall(seed) {
+  const r = makeRandom(seed);
+  const towers = [
+    { x: 230, y: 300 },
+    { x: 468, y: 274 },
+    { x: 660, y: 292 },
+  ];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={566} cy={112} r={46} fill={B} opacity="0.8" />
+      <path d="M 0 380 L 130 250 L 240 330 L 360 210 L 500 328 L 610 244 L 720 358 L 720 500 L 0 500 Z" fill={B} opacity="0.34" />
+      <path d="M 0 430 L 150 314 L 280 386 L 420 268 L 560 380 L 720 300 L 720 500 L 0 500 Z" fill={A} opacity="0.6" />
+      <path d="M 0 414 Q 130 330 250 372 Q 370 300 480 356 Q 600 300 720 372" fill="none" stroke={S} strokeWidth="12" opacity="0.95" />
+      <path d="M 0 402 Q 130 318 250 360 Q 370 288 480 344 Q 600 288 720 360" fill="none" stroke={A} strokeWidth="4" opacity="0.8" />
+      {seq(13).map((i) => {
+        const x = 20 + i * 56;
+        const y = 400 - Math.sin(i * 0.55) * 36 - Math.sin(i * 0.23) * 10;
+        return <rect key={i} x={x} y={y - 12} width="18" height="18" fill={S} opacity="0.95" />;
+      })}
+      {towers.map((t, i) => (
+        <g key={i}>
+          <rect x={t.x} y={t.y} width="58" height="74" fill={A} opacity="0.96" />
+          <path d={`M ${t.x - 8} ${t.y} L ${t.x + 29} ${t.y - 26} L ${t.x + 66} ${t.y} Z`} fill={A} opacity="0.98" />
+          <rect x={t.x + 16} y={t.y + 24} width="12" height="18" fill={BG} opacity="0.7" />
+          <rect x={t.x + 34} y={t.y + 24} width="12" height="18" fill={BG} opacity="0.7" />
+          {seq(3).map((k) => (
+            <rect key={k} x={t.x + k * 22} y={t.y - 8} width="10" height="10" fill={A} opacity="0.95" />
+          ))}
+        </g>
+      ))}
+      <path d="M 40 474 Q 360 452 680 474" fill="none" stroke={S} strokeWidth="2" opacity="0.3" />
+      {seq(4).map((i) => (
+        <circle key={i} cx={90 + r() * 520} cy={58 + r() * 42} r={1.8} fill={T} opacity="0.4" />
+      ))}
+    </>
+  );
+}
+
+function bamboo(seed) {
+  const r = makeRandom(seed);
+  const stalks = [
+    [120, 0.9, 0],
+    [190, 1.1, 40],
+    [260, 0.8, 10],
+    [470, 1.05, 30],
+    [550, 0.85, 0],
+    [620, 1.0, 50],
+  ];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={566} cy={110} r={40} fill={B} opacity="0.75" />
+      <path d="M 0 436 Q 180 420 360 430 Q 540 420 720 436 L 720 500 L 0 500 Z" fill={A} opacity="0.26" />
+      {stalks.map(([x, s, off], i) => (
+        <g key={i} transform={`translate(${x} 436) scale(${s})`}>
+          <rect x="-7" y={-360 + off} width="14" height={360 - off} fill={i % 2 ? B : A} opacity="0.72" />
+          {seq(7).map((k) => (
+            <rect key={k} x="-10" y={-330 + off + k * 46} width="20" height="4" rx="2" fill={S} opacity="0.55" />
+          ))}
+          {seq(4).map((k) => (
+            <path
+              key={k}
+              d={`M 7 ${-280 + k * 52} Q 50 ${-296 + k * 52} 64 ${-246 + k * 52} Q 34 ${-258 + k * 52} 7 ${-280 + k * 52} Z`}
+              fill={k % 2 ? A : B}
+              opacity="0.72"
+            />
+          ))}
+        </g>
+      ))}
+      <rect x="292" y="344" width="136" height="86" fill={A} opacity="0.88" />
+      <path d="M 272 344 Q 360 292 448 344 Z" fill={B} opacity="0.82" />
+      <rect x="322" y="374" width="34" height="56" fill={BG} opacity="0.72" />
+      <rect x="366" y="374" width="34" height="56" fill={BG} opacity="0.72" />
+      <rect x="266" y="430" width="188" height="10" fill={A} opacity="0.6" />
+      <path d="M 70 466 Q 360 448 650 466" fill="none" stroke={B} strokeWidth="2" opacity="0.35" />
+      {seq(4).map((i) => (
+        <circle key={i} cx={90 + r() * 520} cy={58 + r() * 42} r={1.8} fill={T} opacity="0.4" />
+      ))}
+    </>
+  );
+}
+
+function angkor(seed) {
+  const r = makeRandom(seed);
+  const towers = [
+    { x: 180, w: 52, h: 150 },
+    { x: 264, w: 56, h: 190 },
+    { x: 360, w: 64, h: 236 },
+    { x: 456, w: 56, h: 190 },
+    { x: 540, w: 52, h: 150 },
+  ];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={566} cy={112} r={44} fill={B} opacity="0.78" />
+      <rect x="140" y="344" width="440" height="100" fill={A} opacity="0.88" />
+      <rect x="120" y="392" width="480" height="52" fill={A} opacity="0.72" />
+      {towers.map((t, i) => (
+        <g key={i}>
+          <rect x={t.x} y={444 - t.h} width={t.w} height={t.h} fill={A} opacity="0.92" />
+          <path d={`M ${t.x - 8} ${444 - t.h} Q ${t.x + t.w / 2} ${444 - t.h - 34} ${t.x + t.w + 8} ${444 - t.h} Z`} fill={A} opacity="0.95" />
+          <path d={`M ${t.x + t.w * 0.34} ${444 - t.h + 2} Q ${t.x + t.w / 2} ${444 - t.h - 18} ${t.x + t.w * 0.66} ${444 - t.h + 2} Z`} fill={B} opacity="0.7" />
+          {seq(Math.floor(t.h / 44)).map((k) => (
+            <rect key={k} x={t.x + t.w * 0.36} y={444 - t.h + 28 + k * 40} width={t.w * 0.28} height="18" fill={BG} opacity="0.62" />
+          ))}
+        </g>
+      ))}
+      {seq(5).map((i) => (
+        <path key={i} d={`M ${200 + i * 64} 444 L ${200 + i * 64} 380 Q ${232 + i * 64} 344 ${264 + i * 64} 380 L ${264 + i * 64} 444 Z`} fill={BG} opacity="0.72" />
+      ))}
+      <path d="M 0 462 Q 180 450 360 458 Q 540 450 720 462" fill="none" stroke={B} strokeWidth="3" opacity="0.4" />
+      {seq(4).map((i) => (
+        <path key={i} d={`M ${110 + i * 150} 476 h 80`} stroke={B} strokeWidth="2" opacity="0.2" />
+      ))}
+      {seq(4).map((i) => (
+        <circle key={i} cx={90 + r() * 520} cy={58 + r() * 34} r={1.8} fill={T} opacity="0.4" />
+      ))}
+    </>
+  );
+}
+
+function registan(seed) {
+  const r = makeRandom(seed);
+  const portals = [
+    { x: 88, w: 128, h: 190 },
+    { x: 282, w: 156, h: 236 },
+    { x: 500, w: 132, h: 196 },
+  ];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={574} cy={108} r={42} fill={B} opacity="0.78" />
+      <rect x="56" y="396" width="608" height="46" fill={A} opacity="0.72" />
+      {portals.map((p, i) => (
+        <g key={i}>
+          <rect x={p.x} y={396 - p.h} width={p.w} height={p.h} fill={A} opacity="0.88" />
+          <rect x={p.x - 8} y={396 - p.h - 14} width={p.w + 16} height="18" fill={A} opacity="0.94" />
+          <path d={`M ${p.x + p.w * 0.2} 396 L ${p.x + p.w * 0.2} ${396 - p.h * 0.42} Q ${p.x + p.w / 2} ${396 - p.h * 0.86} ${p.x + p.w * 0.8} ${396 - p.h * 0.42} L ${p.x + p.w * 0.8} 396 Z`} fill={BG} opacity="0.76" />
+          <path d={`M ${p.x + p.w * 0.28} 396 L ${p.x + p.w * 0.28} ${396 - p.h * 0.36} Q ${p.x + p.w / 2} ${396 - p.h * 0.72} ${p.x + p.w * 0.72} ${396 - p.h * 0.36} L ${p.x + p.w * 0.72} 396 Z`} fill={B} opacity="0.4" />
+          {i === 1 && (
+            <g>
+              <path d={`M ${p.x + p.w * 0.22} ${396 - p.h} Q ${p.x + p.w / 2} ${396 - p.h - 94} ${p.x + p.w * 0.78} ${396 - p.h} Z`} fill={B} opacity="0.82" />
+              <path d={`M ${p.x + p.w / 2} ${396 - p.h - 68} L ${p.x + p.w / 2} ${396 - p.h - 96}`} stroke={A} strokeWidth="4" />
+              <circle cx={p.x + p.w / 2} cy={396 - p.h - 100} r="6" fill={B} />
+            </g>
+          )}
+        </g>
+      ))}
+      {seq(11).map((i) => (
+        <rect key={i} x={92 + i * 52} y="428" width="12" height="12" fill={i % 2 ? B : S} opacity="0.42" />
+      ))}
+      <rect x="36" y="442" width="648" height="10" fill={A} opacity="0.5" />
+      {seq(4).map((i) => (
+        <circle key={i} cx={90 + r() * 520} cy={56 + r() * 34} r={1.8} fill={T} opacity="0.4" />
+      ))}
+    </>
+  );
+}
+
+function baobab(seed) {
+  const r = makeRandom(seed);
+  const trees = [
+    { x: 190, s: 1 },
+    { x: 360, s: 1.25 },
+    { x: 540, s: 0.9 },
+  ];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={566} cy={112} r={50} fill={B} opacity="0.8" />
+      <path d="M 0 448 Q 180 430 360 440 Q 540 430 720 448 L 720 500 L 0 500 Z" fill={A} opacity="0.3" />
+      {trees.map((t, i) => (
+        <g key={i} transform={`translate(${t.x} 448) scale(${t.s})`}>
+          <path d="M -30 0 Q -26 -80 -18 -168 Q -10 -230 0 -260 Q 10 -230 18 -168 Q 26 -80 30 0 Z" fill={A} opacity="0.88" />
+          <path d="M -18 -150 Q -50 -178 -76 -214 M -12 -170 Q 0 -214 6 -248 M 16 -150 Q 44 -180 72 -208 M 0 -210 Q 24 -240 40 -250 M -10 -120 Q -40 -140 -64 -150" fill="none" stroke={A} strokeWidth="12" strokeLinecap="round" opacity="0.86" />
+          {seq(3).map((k) => (
+            <path key={k} d={`M ${-66 + k * 54} ${-204 - (k % 2) * 14} q 16 -14 32 0`} fill="none" stroke={B} strokeWidth="4" strokeLinecap="round" opacity="0.7" />
+          ))}
+        </g>
+      ))}
+      {seq(5).map((i) => (
+        <path key={i} d={`M ${70 + i * 138} 474 q 26 -12 52 0`} fill="none" stroke={B} strokeWidth="3" strokeLinecap="round" opacity="0.35" />
+      ))}
+      {seq(4).map((i) => (
+        <circle key={i} cx={90 + r() * 520} cy={56 + r() * 34} r={1.8} fill={T} opacity="0.4" />
+      ))}
+    </>
+  );
+}
+
+function balconies(seed) {
+  const r = makeRandom(seed);
+  const houses = [
+    { x: 70, w: 130, h: 190, tone: A },
+    { x: 210, w: 140, h: 230, tone: B },
+    { x: 360, w: 150, h: 200, tone: A },
+    { x: 520, w: 130, h: 240, tone: B },
+  ];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={222} />
+      <circle cx={568} cy={108} r={42} fill={B} opacity="0.76" />
+      <path d="M 0 356 L 150 236 L 280 320 L 420 214 L 560 306 L 720 226 L 720 448 L 0 448 Z" fill={B} opacity="0.3" />
+      {houses.map((h, i) => (
+        <g key={i}>
+          <rect x={h.x} y={448 - h.h} width={h.w} height={h.h} fill={h.tone} opacity="0.78" />
+          <path d={`M ${h.x - 10} ${448 - h.h} L ${h.x + h.w * 0.25} ${448 - h.h - 34} L ${h.x + h.w * 0.75} ${448 - h.h - 34} L ${h.x + h.w + 10} ${448 - h.h} Z`} fill={A} opacity="0.9" />
+          {seq(3).map((k) => (
+            <g key={k}>
+              <rect x={h.x + 18 + k * (h.w * 0.3)} y={448 - h.h + 26 + k * 52} width="18" height="24" fill={BG} opacity="0.55" />
+              <rect x={h.x + 12} y={448 - h.h + 48 + k * 52} width={h.w - 24} height="10" fill={A} opacity="0.55" />
+              {seq(5).map((b) => (
+                <rect key={b} x={h.x + 18 + b * ((h.w - 36) / 5)} y={448 - h.h + 58 + k * 52} width="7" height="20" fill={A} opacity="0.5" />
+              ))}
+            </g>
+          ))}
+        </g>
+      ))}
+      <path d="M 360 330 L 360 288" stroke={A} strokeWidth="4" />
+      <circle cx="360" cy="284" r="7" fill={B} />
+      <rect x="0" y="448" width="720" height="10" fill={A} opacity="0.5" />
+      {seq(4).map((i) => (
+        <circle key={i} cx={90 + r() * 520} cy={58 + r() * 34} r={1.8} fill={T} opacity="0.4" />
+      ))}
+    </>
+  );
+}
+
 const RENDERERS = {
   arches,
   peaks,
@@ -1266,6 +1854,21 @@ const RENDERERS = {
   stilt,
   fjord,
   treasury,
+  gopuram,
+  gateway,
+  ghats,
+  stupa,
+  dzong,
+  burj,
+  mudbrick,
+  mosque,
+  cedar,
+  greatwall,
+  bamboo,
+  angkor,
+  registan,
+  baobab,
+  balconies,
 };
 
 export default function Motif({ theme }) {
