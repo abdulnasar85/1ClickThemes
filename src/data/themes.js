@@ -22,6 +22,9 @@ const F = {
   rubik: "'Rubik', 'Segoe UI', sans-serif",
   plex: "'IBM Plex Mono', 'Courier New', monospace",
   alfa: "'Alfa Slab One', Georgia, serif",
+  amiri: "'Amiri', Georgia, serif",
+  cairo: "'Cairo', 'Segoe UI', sans-serif",
+  reemKufi: "'Reem Kufi', 'Segoe UI', sans-serif",
   unbounded: "'Unbounded', 'Trebuchet MS', sans-serif",
   epilogue: "'Epilogue', 'Segoe UI', sans-serif",
   merriweather: "'Merriweather', Georgia, serif",
@@ -80,6 +83,30 @@ const makeTheme = (
 
 export const THEMES = [
   // ── United States ──────────────────────────────────────────────────────────
+  makeTheme(
+    'san-francisco', 'San Francisco', 'United States',
+    'Fog rolling under the Golden Gate and pastel houses climbing the hills.',
+    'goldengate', 'Golden Gate Bridge in the fog', 619,
+    ['#eaf0f1', '#fbfdfd', '#dde8ea', '#172a36', '#536b78', '#c94f38', '#2a7d8c', '#b9cdd2', '#fffaf6'],
+    ['baskerville', 'outfit', 'plex'],
+    { nav: 'pill', card: 'arch', texture: 'waves', radius: '1.35rem 1.35rem .45rem .45rem', r2: '.5rem', border: '1px solid', shadow: 'soft', weight: 700, display: 'none', tracking: '-0.02em' },
+  ),
+  makeTheme(
+    'new-york', 'New York', 'United States',
+    'Subway mosaic, taxi yellow, and a skyline that never really sleeps.',
+    'manhattan', 'Midtown towers and a yellow cab', 631,
+    ['#111214', '#1a1c20', '#262a30', '#f7f3e8', '#aba79d', '#f4c430', '#4b9fd6', '#3c4048', '#191409'],
+    ['bodoni', 'work', 'plex'],
+    { nav: 'bracket', card: 'ledger', texture: 'grid', radius: '.12rem', r2: '.1rem', border: '1px solid', shadow: 'hard', weight: 700, display: 'uppercase', tracking: '.01em' },
+  ),
+  makeTheme(
+    'los-angeles', 'Los Angeles', 'United States',
+    'Palm-lined boulevards, hillside letters, and golden-hour cinema.',
+    'hollywood', 'Hillside sign and palms at sunset', 641,
+    ['#f8e7d2', '#fff8ed', '#f0d6b8', '#2a1f2b', '#725f68', '#d8506c', '#2c7d78', '#d9bea1', '#fff8f2'],
+    ['poppins', 'dmSans', 'space'],
+    { nav: 'glow', card: 'ticket', texture: 'stripes', radius: '1rem', r2: '.55rem', border: '1px solid', shadow: 'hard', weight: 700, display: 'uppercase', tracking: '-0.03em' },
+  ),
   makeTheme(
     'new-orleans', 'New Orleans', 'United States',
     'Iron balconies, brass horns, and a city that wakes up after dark.',
@@ -323,6 +350,14 @@ export const THEMES = [
     ['#f3eee2', '#fbf7ee', '#e5dece', '#262a24', '#62685d', '#3d6b8c', '#b58b3a', '#c9c0ad', '#fffdf6'],
     ['cinzel', 'lora', 'plex'],
     { nav: 'stamp', card: 'double', texture: 'stripes', radius: '0rem', r2: '0rem', border: '1px solid', shadow: 'none', weight: 700, display: 'uppercase', tracking: '.03em' },
+  ),
+  makeTheme(
+    'rome', 'Rome', 'Europe',
+    'Travertine arches, umbrella pines, and twenty-eight centuries on one street.',
+    'colosseum', 'The Colosseum at golden hour', 653,
+    ['#f2e9da', '#fdf8ef', '#e5d7c0', '#2a211a', '#6d5f52', '#b33a2f', '#3f7a63', '#cebda3', '#fff9f1'],
+    ['cinzel', 'lora', 'space'],
+    { nav: 'block', card: 'double', texture: 'contour', radius: '.25rem', r2: '.18rem', border: '1px solid', shadow: 'hard', weight: 700, display: 'uppercase', tracking: '.035em' },
   ),
 
   // ── Africa ─────────────────────────────────────────────────────────────────
@@ -749,6 +784,30 @@ export const THEMES = [
     ['#eaf2ef', '#f7fbf8', '#d7e6df', '#172c2a', '#55706a', '#c99a2e', '#1f7a86', '#bfd5cd', '#2a1c05'],
     ['marcellus', 'dmSans', 'plex'],
     { nav: 'line', card: 'glass', texture: 'waves', radius: '1rem', r2: '.6rem', border: '1px solid', shadow: 'soft', weight: 700, display: 'none', tracking: '-0.02em' },
+  ),
+  makeTheme(
+    'mecca', 'Mecca', 'Asia',
+    'The Sacred Mosque at dusk, gold thread on black stone, and desert stars.',
+    'kaaba', 'The Kaaba and minarets under a crescent', 643,
+    ['#12100c', '#1b1812', '#28231a', '#fbf4e6', '#b9ac95', '#d7a84a', '#3f8f7a', '#3b3225', '#1b1408'],
+    ['amiri', 'cairo', 'plex'],
+    { nav: 'stamp', card: 'double', texture: 'stars', radius: '.45rem', r2: '.3rem', border: '1px solid', shadow: 'glow', weight: 700, display: 'none', tracking: '0em' },
+  ),
+  makeTheme(
+    'medina', 'Medina', 'Asia',
+    'The Green Dome above white marble courtyards and date palms in warm light.',
+    'greendome', 'The Green Dome and minarets', 647,
+    ['#f4eee0', '#fffdf6', '#e8deca', '#1f2b24', '#617065', '#1e7a5b', '#b3893e', '#d1c4ac', '#fffdf7'],
+    ['reemKufi', 'work', 'space'],
+    { nav: 'pill', card: 'raised', texture: 'dots', radius: '1.6rem 1.6rem .4rem .4rem', r2: '.45rem', border: '1px solid', shadow: 'soft', weight: 600, display: 'none', tracking: '-0.01em' },
+  ),
+  makeTheme(
+    'gaza-city', 'Gaza City', 'Asia',
+    "Palestine's Mediterranean shore, olive groves, and tatreez woven into daily life.",
+    'gazashore', 'Olive tree, fishing boats, and tatreez by the sea', 659,
+    ['#0b1d21', '#11292d', '#18383b', '#faf3e4', '#a9c0bd', '#e56b4f', '#c7b25c', '#2b4b4f', '#1c0c07'],
+    ['merriweather', 'manrope', 'plex'],
+    { nav: 'ticket', card: 'cut', texture: 'stripes', radius: '0rem', r2: '0rem', border: '2px solid', shadow: 'none', weight: 700, display: 'none', tracking: '-0.015em' },
   ),
   makeTheme(
     'casablanca', 'Casablanca', 'Africa',

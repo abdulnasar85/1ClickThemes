@@ -1,7 +1,22 @@
-/*! 1 Click Themes Factory React plugin v1.0.0 | MIT License | 110 city-born themes */
+/*! 1 Click Themes Factory React plugin v1.0.0 | MIT License | 117 city-born themes */
 import { useCallback, useEffect, useState } from 'react';
 
 export const THEMES = [
+  {
+    "slug": "san-francisco",
+    "name": "San Francisco",
+    "region": "United States"
+  },
+  {
+    "slug": "new-york",
+    "name": "New York",
+    "region": "United States"
+  },
+  {
+    "slug": "los-angeles",
+    "name": "Los Angeles",
+    "region": "United States"
+  },
   {
     "slug": "new-orleans",
     "name": "New Orleans",
@@ -150,6 +165,11 @@ export const THEMES = [
   {
     "slug": "athens",
     "name": "Athens",
+    "region": "Europe"
+  },
+  {
+    "slug": "rome",
+    "name": "Rome",
     "region": "Europe"
   },
   {
@@ -410,6 +430,21 @@ export const THEMES = [
   {
     "slug": "manama",
     "name": "Manama",
+    "region": "Asia"
+  },
+  {
+    "slug": "mecca",
+    "name": "Mecca",
+    "region": "Asia"
+  },
+  {
+    "slug": "medina",
+    "name": "Medina",
+    "region": "Asia"
+  },
+  {
+    "slug": "gaza-city",
+    "name": "Gaza City",
     "region": "Asia"
   },
   {

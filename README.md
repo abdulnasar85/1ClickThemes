@@ -1,15 +1,15 @@
 # 1 Click Themes Factory
 
-**110 city-born themes for semantic, responsive apps — preview them live, then download or embed the compressed CSS and plugin.**
+**City-born themes for semantic, responsive apps — preview them live, then download or embed the compressed CSS and plugin.**
 
 Every theme is one standalone stylesheet that styles **bare semantic HTML tags** (no classes, no IDs, no attribute or page-specific selectors) through custom properties defined on `html`. Swap one `<link>` and the whole page changes. There is no runtime CSS-in-JS, no framework lock-in, and no build step needed to use a theme.
 
-- **Live showcase** — Home, Dashboard, and an interactive world map, plus a **Docs & downloads** page (`#docs`).
-- **110 themes across six continents** — from Chennai and Coimbatore to Dubai, Riyadh, Beijing, Hanoi, Samarkand, Accra, and beyond — each with its own palette, type pairing, surface treatment, navigation style, and SVG motif.
+- **Live showcase** — Home, Dashboard, and an interactive world map, plus a **Docs & downloads** page (`#docs`). It opens with **San Francisco** as the landing theme.
+- **Themes across six continents** — from San Francisco and New York to Rio de Janeiro and Buenos Aires, Rome and Lisbon, Cairo and Cape Town, Mecca and Tokyo, Sydney and Auckland — each with its own palette, type pairing, surface treatment, navigation style, and SVG motif.
 - **Smooth theme swap** — pick from the grouped `<select>` or hit *Surprise me*; the next stylesheet and its webfonts preload behind the current theme, then cross-fade in via the View Transitions API (instant under reduced motion). The choice is remembered in `localStorage`.
 - **Top bar or multilevel sidebar** — the same navigation adapts, and the layout preference is remembered too.
 - **Downloadable, MIT-licensed artifacts** — compressed CSS per theme, a dependency-free vanilla plugin, a React hook, and in-browser `.zip` packs.
-- **Zero-dependency generator** — `npm run themes` rebuilds all 110 readable + 110 minified stylesheets, both plugins, and `public/LICENSE.txt`.
+- **Zero-dependency generator** — `npm run themes` rebuilds every readable and minified stylesheet, both plugins, and `public/LICENSE.txt`.
 
 ---
 
@@ -54,7 +54,7 @@ The Docs page builds the `.zip` files in your browser from static files, so ther
 | --- | --- |
 | **Starter pack** (`<slug>-theme-pack.zip`) | `<slug>.min.css`, `one-click-themes.js`, `one-click-themes-react.js`, `LICENSE.txt` |
 | **Plugin pack** (`one-click-themes-plugins.zip`) | `one-click-themes.js`, `one-click-themes-react.js`, `LICENSE.txt` (no CSS) |
-| **All 110 themes** (`one-click-themes-all.zip`) | `themes/<slug>.min.css` × 110, both plugins, `LICENSE.txt` |
+| **All themes** (`one-click-themes-all.zip`) | `themes/<slug>.min.css` for every theme, both plugins, `LICENSE.txt` |
 
 Every row of the **Theme library** table also has:
 
@@ -81,7 +81,7 @@ To switch themes, swap the `href` to another `<slug>.min.css`. For local files, 
 
 ### Option 3 — Vanilla plugin (`one-click-themes.js`)
 
-UMD/IIFE bundle that exposes `window.OneClickThemes` (also works with CommonJS/AMD). It embeds the 110-theme registry, injects a `<link data-one-click-theme>` into `<head>`, persists the visitor's choice, and syncs across tabs via the `storage` event.
+UMD/IIFE bundle that exposes `window.OneClickThemes` (also works with CommonJS/AMD). It embeds the theme registry, injects a `<link data-one-click-theme>` into `<head>`, persists the visitor's choice, and syncs across tabs via the `storage` event.
 
 ```html
 <script src="https://your-host.example/plugin/one-click-themes.js"></script>
@@ -104,7 +104,7 @@ UMD/IIFE bundle that exposes `window.OneClickThemes` (also works with CommonJS/A
 | `OneClickThemes.url(slug)` | Resolved URL of `themes/<slug>.min.css` (falls back to the default theme for unknown slugs). |
 | `OneClickThemes.random()` | Apply and return a random theme different from the current one. |
 | `OneClickThemes.onChange(listener)` | Called as `listener(slug, info)` on every change, including cross-tab sync. Returns an unsubscribe function. |
-| `OneClickThemes.themes` | Array of all 110 `{ slug, name, region }` entries. |
+| `OneClickThemes.themes` | Array of all `{ slug, name, region }` entries. |
 | `OneClickThemes.version` | `'1.0.0'`. |
 
 **Options and resolution order**
@@ -151,7 +151,7 @@ export default function App() {
 }
 ```
 
-`useOneClickTheme(initialTheme = 'new-orleans', options?)` returns `{ theme, themeInfo, setTheme, randomize, themes }`.
+`useOneClickTheme(initialTheme = 'san-francisco', options?)` returns `{ theme, themeInfo, setTheme, randomize, themes }`.
 
 Options: `baseUrl` (default `'/'`), `storageKey` (default `'one-click-theme'`), `persist` (default `true`), `respectSaved` (default `true`). The hook owns a single `<link data-one-click-theme>` element and updates its `href` to `themes/<slug>.min.css`; it does not remove the link on unmount, so the last theme stays applied.
 
@@ -169,22 +169,22 @@ Generated files live in `public/` and are copied verbatim into `dist/` by Vite:
 public/
 ├── LICENSE.txt                      # MIT license (copied from root LICENSE)
 ├── themes/
-│   ├── <slug>.css                   # 110 readable stylesheets (used by the showcase)
-│   └── <slug>.min.css               # 110 compressed stylesheets (for distribution/embed)
+│   ├── <slug>.css                   # readable stylesheets (used by the showcase)
+│   └── <slug>.min.css               # compressed stylesheets (for distribution/embed)
 └── plugin/
-    ├── one-click-themes.js          # vanilla UMD/IIFE plugin (~8 KB)
-    └── one-click-themes-react.js    # React ESM hook + registry (~7.6 KB)
+    ├── one-click-themes.js          # vanilla UMD/IIFE plugin (~11 KB)
+    └── one-click-themes-react.js    # React ESM hook + registry (~12 KB)
 ```
 
 - Compressed CSS starts with a single-line banner: `/*! 1 Click Themes Factory — <Name> (<Region>) | MIT License | see LICENSE */`.
-- The minifier is dependency-free, lives in `scripts/generate-themes.mjs`, and preserves strings and `calc()` spacing. Readable and minified stylesheets were verified to produce identical computed styles across all 110 themes.
-- Each compressed theme is roughly 25 KB uncompressed (much smaller over gzip/brotli). Total readable CSS is ~3.4 MB; minified ~2.7 MB.
+- The minifier is dependency-free, lives in `scripts/generate-themes.mjs`, and preserves strings and `calc()` spacing. Readable and minified stylesheets were verified to produce identical computed styles across all themes.
+- Each compressed theme is roughly 25 KB uncompressed (much smaller over gzip/brotli). Total readable CSS is ~3.8 MB; minified ~3.0 MB.
 
 ---
 
 ## Markup contract
 
-Themes target **tags and tag-to-tag relationships only**. There are no class, ID, attribute, or universal (`*`) selectors in any theme rule — about 22,000 selector rules per readable/minified set (~44,000 across the 220 stylesheets), all audited. That means your markup must use semantic HTML in the expected structure rather than custom class names.
+Themes target **tags and tag-to-tag relationships only**. There are no class, ID, attribute, or universal (`*`) selectors in any theme rule; all readable and minified stylesheets are audited. That means your markup must use semantic HTML in the expected structure rather than custom class names.
 
 ### Skeleton
 
@@ -246,28 +246,28 @@ The showcase's `#docs` page runs live on the active theme and demonstrates every
 
 ## Custom properties (tokens)
 
-Every theme defines the same tokens on `html`, so overrides stay valid when you switch themes. Example values from **New Orleans** (default):
+Every theme defines the same tokens on `html`, so overrides stay valid when you switch themes. Example values from **San Francisco** (default):
 
-| Token | Controls | New Orleans value |
+| Token | Controls | San Francisco value |
 | --- | --- | --- |
-| `--bg` | Page background | `#071a17` |
-| `--surface` | Cards, header, sidebar, table panel | `#0d2822` |
-| `--surface-2` | Nested surfaces, table headers | `#12352d` |
-| `--text` | Headings and primary copy | `#f4ead5` |
-| `--muted` | Body copy and secondary labels | `#b6c4b4` |
-| `--accent` | Primary colour, buttons, active states | `#f2b84b` |
-| `--accent-2` | Secondary highlights and hovers | `#e86a4a` |
-| `--line` | Borders and dividers | `#285247` |
-| `--on-accent` | Text/icons on accent fills | `#1a1305` |
-| `--font-display` | Headings `h1`–`h4`, card titles | `'Fraunces', Georgia, serif` |
-| `--font-body` | Body copy and form controls | `'Work Sans', 'Segoe UI', sans-serif` |
+| `--bg` | Page background | `#eaf0f1` |
+| `--surface` | Cards, header, sidebar, table panel | `#fbfdfd` |
+| `--surface-2` | Nested surfaces, table headers | `#dde8ea` |
+| `--text` | Headings and primary copy | `#172a36` |
+| `--muted` | Body copy and secondary labels | `#536b78` |
+| `--accent` | Primary colour, buttons, active states | `#c94f38` |
+| `--accent-2` | Secondary highlights and hovers | `#2a7d8c` |
+| `--line` | Borders and dividers | `#b9cdd2` |
+| `--on-accent` | Text/icons on accent fills | `#fffaf6` |
+| `--font-display` | Headings `h1`–`h4`, card titles | `'Libre Baskerville', Georgia, serif` |
+| `--font-body` | Body copy and form controls | `'Outfit', 'Segoe UI', sans-serif` |
 | `--font-accent` | Labels, buttons, nav, tables, code | `'IBM Plex Mono', 'Courier New', monospace` |
 | `--display-weight` / `--display-case` / `--display-tracking` | Heading weight, text-transform, letter-spacing | `700` / `none` / `-0.02em` |
-| `--radius` / `--radius-sm` | Panel and control corner rounding | `1.2rem 1.2rem .35rem .35rem` / `.35rem` |
+| `--radius` / `--radius-sm` | Panel and control corner rounding | `1.35rem 1.35rem .45rem .45rem` / `.5rem` |
 | `--border-w` / `--border-style` | Outline on panels, cards, and inputs | `1px` / `solid` |
-| `--shadow-soft` / `--shadow-hard` | Ambient and offset shadows | `7px 7px 0 rgba(242,184,75,.38)` / `6px 6px 0 rgba(242,184,75,.5)` |
+| `--shadow-soft` / `--shadow-hard` | Ambient and offset shadows | `0 18px 42px rgba(40, 28, 16, .13)` / `6px 6px 0 rgba(201, 79, 56, 0.42)` |
 | `--card-bg` / `--card-border` / `--card-radius` / `--card-shadow` / `--card-clip` | Card surface, outline, rounding, elevation, `clip-path` | `var(--surface)` / `1px solid var(--line)` / `var(--radius)` / `var(--shadow-soft)` / `none` |
-| `--pattern` / `--pattern-size` / `--glow` | Background texture and gradient glows painted on `body` | dots pattern / `22px 22px` / radial gradients |
+| `--pattern` / `--pattern-size` / `--glow` | Background texture and gradient glows painted on `body` | concentric wave rings / `auto` / radial gradients |
 | `--nav-link-radius` / `--nav-active-bg` / `--nav-active-color` / `--nav-active-underline` | Navigation link shape and active-state styling | `var(--radius-sm)` / `transparent` / `var(--accent)` / `var(--accent)` |
 | `--map-water` / `--map-land` / `--map-land-2` / `--map-stroke` / `--map-grid` | World-map fills, strokes, and graticule | derived with `color-mix()` |
 
@@ -294,14 +294,17 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 
 ---
 
-## Theme catalog (110)
+## Theme catalog
 
-> The in-app theme picker groups by the six continent values in `region` (United States, Latin America, Europe, Africa, Asia, Oceania). The catalog below uses cultural regions for easier browsing.
+> The in-app theme picker groups by the six continent values in `region` (United States, Latin America, Europe, Africa, Asia, Oceania). San Francisco is the landing theme. The catalog below uses cultural regions for easier browsing.
 
-### United States (10)
+### United States
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
+| San Francisco | `san-francisco` | Fog rolling under the Golden Gate and pastel houses climbing the hills. |
+| New York | `new-york` | Subway mosaic, taxi yellow, and a skyline that never really sleeps. |
+| Los Angeles | `los-angeles` | Palm-lined boulevards, hillside letters, and golden-hour cinema. |
 | New Orleans | `new-orleans` | Iron balconies, brass horns, and a city that wakes up after dark. |
 | Yosemite | `yosemite` | Granite cathedrals, cold rivers, and a sky that turns amber at five. |
 | Brooklyn | `brooklyn` | Brownstone stoops, fire escapes, and murals that rewrite the block. |
@@ -313,7 +316,7 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 | Miami | `miami` | Art-deco pastels, salt air, and a neon heartbeat after sunset. |
 | Monument Valley | `monument-valley` | Red mesas, long shadows, and a horizon that feels older than time. |
 
-### Latin America (13)
+### Latin America
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
@@ -331,7 +334,7 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 | Lima | `lima` | Carved balconies, Pacific mist, and ceviche at the edge of the cliff. |
 | Bogotá | `bogota` | Brick, emeralds, and the Andes rising at the end of the avenue. |
 
-### Europe (11)
+### Europe
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
@@ -346,8 +349,9 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 | Amsterdam | `amsterdam` | Narrow gables, bicycle bells, and canal water doubling the city. |
 | Athens | `athens` | Marble columns, olive trees, and a blue Aegean just beyond the rooftops. |
 | Tbilisi | `tbilisi` | Carved balconies, sulfur steam, and wine dark as the hills. |
+| Rome | `rome` | Travertine arches, umbrella pines, and twenty-eight centuries on one street. |
 
-### Africa (17)
+### Africa
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
@@ -369,7 +373,7 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 | Windhoek | `windhoek` | Sandstone, camel thorn, and desert light at a mile above the sea. |
 | Antananarivo | `antananarivo` | Red earth, rice terraces, and baobabs standing in the highland light. |
 
-### Middle East (12)
+### Middle East
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
@@ -385,8 +389,11 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 | Baghdad | `baghdad` | Tigris light, date palms, and a city that remembers the first libraries. |
 | Kuwait City | `kuwait-city` | Tiled water towers, Gulf glare, and a corniche built for night walks. |
 | Manama | `manama` | Pearl-diver light, souq alleys, and a causeway running out to sea. |
+| Mecca | `mecca` | The Sacred Mosque at dusk, gold thread on black stone, and desert stars. |
+| Medina | `medina` | The Green Dome above white marble courtyards and date palms in warm light. |
+| Gaza City (Palestine) | `gaza-city` | Palestine's Mediterranean shore, olive groves, and tatreez woven into daily life. |
 
-### South Asia (13)
+### South Asia
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
@@ -404,7 +411,7 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 | Thimphu | `thimphu` | Whitewashed dzongs, red bands, and pine valleys wrapped in prayer flags. |
 | Malé | `male` | Turquoise shallows, painted dhoni, and a capital the size of a promenade. |
 
-### East Asia (8)
+### East Asia
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
@@ -417,7 +424,7 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 | Chengdu | `chengdu` | Bamboo shade, teahouse chatter, and a city that takes its time. |
 | Hong Kong | `hong-kong` | Harbour lights, tram bells, and dim sum steam in a vertical city. |
 
-### Southeast Asia (12)
+### Southeast Asia
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
@@ -434,7 +441,7 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 | Jakarta | `jakarta` | Batik geometry, bajaj horns, and monsoon clouds over the capital. |
 | Manila | `manila` | Jeepney chrome, sunset over the bay, and a city that sings along. |
 
-### Central Asia (4)
+### Central Asia
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
@@ -443,7 +450,7 @@ Theme stylesheets **reference webfont families by name only** (for example `'Cor
 | Bishkek | `bishkek` | Felt, bazaars, and the Ala-Too range closing the end of every street. |
 | Dushanbe | `dushanbe` | Pamir blue, poplar avenues, and a city named for Monday. |
 
-### Oceania (10)
+### Oceania
 
 | Theme | Slug | Mood |
 | --- | --- | --- |
@@ -464,10 +471,10 @@ Each theme also has a style recipe: navigation treatment (`line`, `pill`, `block
 
 ## Showcase features
 
-- **Home (`#home`)** — hero for the active theme with its generated SVG motif, quick links (Dashboard, Map, Downloads), and four live cards. The city name is auto-fitted to the space available to it, so it stays on one line without clipping.
+- **Home (`#home`)** — hero for the active theme (San Francisco by default) with its generated SVG motif, quick links (Dashboard, Map, Downloads), and four live cards. The city name is auto-fitted to the space available to it, so it stays on one line without clipping.
 - **Dashboard (`#dashboard`)** — six scenario cards (`button[aria-pressed]`); selecting one updates the summary and the records table below.
 - **Map (`#map`)** — an inline SVG world map with 18 city markers and 6 regional clusters. Select a marker, cluster, or one of the region/city filter buttons to filter the table; a reset button restores all 108 records. On narrow screens the map scrolls horizontally.
-- **Docs (`#docs`)** — download cards, copyable embed snippets (HTML, vanilla plugin, React hook), a 110-row theme library with live Preview, the markup skeleton and token tables, and the MIT license summary.
+- **Docs (`#docs`)** — download cards, copyable embed snippets (HTML, vanilla plugin, React hook), a complete theme library with live Preview, the markup skeleton and token tables, and the MIT license summary.
 - **Theme menu** — grouped by region; *Surprise me* picks a different theme; *Sidebar view* toggles the layout.
 - **Smooth theme switching** — `themeTransition.js` preloads the target theme stylesheet and its display/body/accent webfonts while the current theme stays visible, cancels stale preloads when selections change rapidly, then commits the swap through a 220 ms View Transitions cross-fade (or instantly when the API is unavailable or reduced motion is requested). This keeps the showcase smooth without changing the distributed tag-only theme CSS.
 - **Responsive hero title** — `FitTitle` measures the header column and scales the active city name down only when needed. It re-fits on window resize, sidebar toggles, theme changes, and webfont loads; variable fonts with optical sizing are re-measured iteratively so long names never overflow or wrap mid-word. This is a showcase enhancement — the distributed theme CSS remains tag-only and standalone.
@@ -497,7 +504,7 @@ node scripts/generate-plugins.mjs               # only the two plugin files
 
 - **`scripts/generate-themes.mjs`** reads `src/data/themes.js`, builds the shared tag-only stylesheet and each theme's palette/variant layers, writes `public/themes/<slug>.css` and `public/themes/<slug>.min.css`, and copies `LICENSE` → `public/LICENSE.txt`. Edit the shared selectors, variant recipes, or minifier here.
 - **`scripts/generate-plugins.mjs`** embeds the theme registry and writes `public/plugin/one-click-themes.js` and `public/plugin/one-click-themes-react.js`. Edit the plugin templates here.
-- **`src/data/themes.js`** is the single source of truth for the 110 themes: region, tagline, motif, seed, 9-colour palette, font trio, and style recipe.
+- **`src/data/themes.js`** is the single source of truth for the themes: region, tagline, motif, seed, 9-colour palette, font trio, and style recipe.
 
 After changing a theme, run `npm run themes` and commit the regenerated files in `public/` so the downloadable artifacts stay in sync with the showcase.
 
@@ -518,7 +525,7 @@ After changing a theme, run `npm run themes` and commit the regenerated files in
 ├── vite.config.js
 ├── public/
 │   ├── LICENSE.txt                 # generated copy of LICENSE
-│   ├── themes/                     # generated: 110 readable + 110 minified CSS files
+│   ├── themes/                     # generated: readable + minified CSS files
 │   └── plugin/                     # generated: vanilla + React plugins
 ├── scripts/
 │   ├── generate-themes.mjs         # theme CSS generator + minifier
@@ -537,7 +544,7 @@ After changing a theme, run `npm run themes` and commit the regenerated files in
     │   ├── CopyButton.jsx          # clipboard button with fallback + feedback
     │   └── DownloadButton.jsx      # async download button with busy/error states
     ├── data/
-    │   ├── themes.js               # 110-theme registry, regions, font stacks
+    │   ├── themes.js               # theme registry, regions, font stacks
     │   └── mock.js                 # 108 mock records, 6 scenarios, map filters
     └── lib/
         ├── themeTransition.js      # stylesheet/font preloading + View Transitions swap

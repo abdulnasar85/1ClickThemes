@@ -1817,6 +1817,557 @@ function balconies(seed) {
   );
 }
 
+function goldengate(seed) {
+  const r = makeRandom(seed);
+  const cableY = (x) => {
+    if (x < 214) {
+      const t = Math.min(1, Math.max(0, (x - 24) / 190));
+      return (1 - t) ** 2 * 324 + 2 * (1 - t) * t * 216 + t ** 2 * 128;
+    }
+    if (x > 506) {
+      const t = Math.min(1, Math.max(0, (x - 506) / 190));
+      return (1 - t) ** 2 * 128 + 2 * (1 - t) * t * 216 + t ** 2 * 324;
+    }
+    const t = (x - 214) / 292;
+    return 128 + 436 * t * (1 - t);
+  };
+  const suspenders = [
+    ...seq(7).map((i) => 42 + i * 27),
+    ...seq(12).map((i) => 240 + i * 22),
+    ...seq(7).map((i) => 542 + i * 27),
+  ].filter((x) => x > 24 && x < 696);
+  return (
+    <>
+      <Halo cx={360} cy={250} r={224} />
+      <circle cx={586} cy={96} r={38} fill={B} opacity="0.55" />
+      <path d="M 0 360 Q 110 320 230 352 L 230 430 L 0 430 Z" fill={B} opacity="0.16" />
+      <path d="M 720 360 Q 610 326 500 352 L 500 430 L 720 430 Z" fill={B} opacity="0.16" />
+      <path d="M 0 414 Q 180 398 360 410 Q 540 422 720 404 L 720 500 L 0 500 Z" fill={B} opacity="0.24" />
+      {seq(5).map((i) => (
+        <path key={i} d={`M ${20 + i * 28} ${438 + i * 15} q 42 -12 84 0 t 84 0 t 84 0`} fill="none" stroke={i % 2 ? A : B} strokeWidth="2" opacity="0.3" />
+      ))}
+      <ellipse cx="168" cy="354" rx={150 + r() * 30} ry="22" fill={S} opacity="0.45" />
+      <ellipse cx="576" cy="368" rx={142 + r() * 26} ry="24" fill={S} opacity="0.42" />
+      <path d="M 24 324 Q 112 214 214 128" fill="none" stroke={A} strokeWidth="7" strokeLinecap="round" opacity="0.96" />
+      <path d="M 506 128 Q 598 214 696 324" fill="none" stroke={A} strokeWidth="7" strokeLinecap="round" opacity="0.96" />
+      <path d="M 214 128 Q 360 346 506 128" fill="none" stroke={A} strokeWidth="8" strokeLinecap="round" opacity="0.96" />
+      {suspenders.map((x) => (
+        <g key={x}>
+          <path d={`M ${x} ${cableY(x).toFixed(1)} V 318`} stroke={A} strokeWidth="2" opacity="0.72" />
+          <circle cx={x} cy={cableY(x)} r="2.6" fill={B} opacity="0.75" />
+        </g>
+      ))}
+      <rect x="18" y="314" width="684" height="12" rx="3" fill={A} opacity="0.96" />
+      <path d="M 30 320 H 690" stroke={S} strokeWidth="1.6" strokeDasharray="16 14" opacity="0.45" />
+      {[214, 506].map((x, i) => (
+        <g key={i}>
+          <rect x={x - 12} y="172" width="24" height="250" fill={A} opacity="0.96" />
+          <rect x={x - 7} y="112" width="14" height="64" fill={A} opacity="0.94" />
+          {[154, 198, 250, 300, 352, 400].map((y) => (
+            <rect key={y} x={x - 19} y={y} width="38" height="8" rx="2" fill={A} opacity="0.95" />
+          ))}
+          {seq(4).map((k) => (
+            <rect key={k} x={x - 4} y={210 + k * 52} width="8" height="22" fill={S} opacity="0.35" />
+          ))}
+          <path d={`M ${x} 112 V 96`} stroke={A} strokeWidth="4" />
+          <circle cx={x} cy="94" r="4" fill={B} />
+        </g>
+      ))}
+      <ellipse cx="360" cy="336" rx={256 + r() * 20} ry="16" fill={S} opacity="0.34" />
+      <path d="M 110 404 L 148 386 L 144 404 Z" fill={S} opacity="0.86" />
+      <path d="M 142 384 L 142 404" stroke={A} strokeWidth="2" />
+      <path d="M 102 408 Q 128 414 154 406" fill="none" stroke={A} strokeWidth="3" opacity="0.8" />
+      <rect x="0" y="472" width="720" height="10" fill={A} opacity="0.34" />
+      {seq(6).map((i) => (
+        <circle key={i} cx={80 + r() * 560} cy={56 + r() * 60} r={1.8} fill={T} opacity="0.35" />
+      ))}
+    </>
+  );
+}
+
+function manhattan(seed) {
+  const r = makeRandom(seed);
+  const towers = [
+    { x: 18, w: 44, h: 126, tone: S2 },
+    { x: 66, w: 52, h: 190, tone: B },
+    { x: 122, w: 42, h: 150, tone: A },
+    { x: 170, w: 48, h: 216, tone: S2 },
+    { x: 224, w: 46, h: 144, tone: B },
+    { x: 384, w: 44, h: 176, tone: B },
+    { x: 432, w: 44, h: 204, tone: S2 },
+    { x: 552, w: 52, h: 172, tone: A },
+    { x: 610, w: 46, h: 206, tone: B },
+    { x: 662, w: 42, h: 138, tone: S2 },
+  ];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={224} />
+      <circle cx="582" cy="92" r="34" fill={B} opacity="0.86" />
+      <circle cx="596" cy="82" r="30" fill={BG} opacity="0.96" />
+      {seq(14).map((i) => (
+        <circle key={i} cx={40 + r() * 660} cy={30 + r() * 170} r={1.5 + r() * 1.2} fill={T} opacity={0.28 + r() * 0.35} />
+      ))}
+      <path d="M 0 430 Q 180 414 360 424 Q 540 414 720 430 L 720 500 L 0 500 Z" fill={S2} opacity="0.5" />
+      {towers.map((b, i) => {
+        const top = 430 - b.h;
+        const cols = Math.max(2, Math.floor((b.w - 10) / 12));
+        const rows = Math.max(2, Math.floor((b.h - 18) / 20));
+        return (
+          <g key={i}>
+            <rect x={b.x} y={top} width={b.w} height={b.h} fill={b.tone} opacity="0.9" />
+            <rect x={b.x} y={top} width={b.w} height="5" fill={A} opacity="0.55" />
+            {seq(rows).map((row) =>
+              seq(cols).map((col) => {
+                const lit = r() > 0.38;
+                return (
+                  <rect
+                    key={`${row}-${col}`}
+                    x={b.x + 8 + col * 12}
+                    y={top + 16 + row * 20}
+                    width="6"
+                    height="9"
+                    fill={lit ? A : BG}
+                    opacity={lit ? 0.9 : 0.5}
+                  />
+                );
+              }),
+            )}
+          </g>
+        );
+      })}
+      <g>
+        <rect x="302" y="222" width="72" height="208" fill={S2} opacity="0.96" />
+        <rect x="315" y="172" width="46" height="54" fill={S2} opacity="0.96" />
+        <rect x="328" y="132" width="20" height="44" fill={A} opacity="0.9" />
+        <path d="M 338 132 V 82" stroke={A} strokeWidth="3" />
+        <circle cx="338" cy="80" r="3.5" fill={A} />
+        {seq(9).map((row) =>
+          seq(4).map((col) => (
+            <rect
+              key={`${row}-${col}`}
+              x={312 + col * 15}
+              y={242 + row * 20}
+              width="7"
+              height="10"
+              fill={row % 3 === 0 || col % 2 === 0 ? A : BG}
+              opacity={row % 3 === 0 || col % 2 === 0 ? 0.84 : 0.55}
+            />
+          )),
+        )}
+      </g>
+      <g>
+        <path d="M 170 430 L 170 224 L 194 192 L 218 224 L 218 430 Z" fill={S2} opacity="0.95" />
+        <path d="M 180 208 L 194 148 L 208 208 Z" fill={A} opacity="0.86" />
+        <path d="M 194 148 V 118" stroke={B} strokeWidth="3" />
+        {seq(4).map((i) => (
+          <path key={i} d={`M ${188 - i * 3} ${238 + i * 22} Q 194 ${232 + i * 22} ${200 + i * 3} ${238 + i * 22}`} fill="none" stroke={A} strokeWidth="2.5" opacity="0.8" />
+        ))}
+      </g>
+      <g>
+        <path d="M 486 430 L 486 214 L 514 138 L 542 214 L 542 430 Z" fill={B} opacity="0.84" />
+        <path d="M 514 138 V 92" stroke={A} strokeWidth="3.5" />
+        <circle cx="514" cy="90" r="4" fill={A} />
+        {seq(11).map((i) => (
+          <rect key={i} x="500" y={228 + i * 18} width="28" height="5" fill={BG} opacity="0.35" />
+        ))}
+      </g>
+      <path d="M 0 448 H 720" stroke={A} strokeWidth="2" opacity="0.38" />
+      {seq(7).map((i) => (
+        <rect key={i} x={30 + i * 104} y="486" width="52" height="4" rx="2" fill={S} opacity="0.28" />
+      ))}
+      <g>
+        <ellipse cx="360" cy="470" rx="86" ry="10" fill={BG} opacity="0.5" />
+        <rect x="288" y="434" width="146" height="32" rx="11" fill={A} />
+        <path d="M 320 438 L 340 414 L 386 414 L 406 438 Z" fill={A} />
+        <path d="M 332 434 L 345 420 L 362 420 L 362 434 Z" fill={BG} opacity="0.88" />
+        <path d="M 368 420 L 394 420 L 398 434 L 368 434 Z" fill={BG} opacity="0.88" />
+        <rect x="350" y="402" width="26" height="12" rx="3" fill={T} opacity="0.92" />
+        <rect x="358" y="406" width="10" height="4" rx="1" fill={A} />
+        <rect x="288" y="446" width="12" height="10" fill={BG} opacity="0.32" />
+        {seq(3).map((i) => (
+          <rect key={i} x={316 + i * 28} y="453" width="14" height="5" fill={BG} opacity="0.45" />
+        ))}
+        <circle cx="320" cy="466" r="14" fill={BG} stroke={S} strokeWidth="2" opacity="0.96" />
+        <circle cx="404" cy="466" r="14" fill={BG} stroke={S} strokeWidth="2" opacity="0.96" />
+        <circle cx="320" cy="466" r="5" fill={A} />
+        <circle cx="404" cy="466" r="5" fill={A} />
+        <circle cx="434" cy="448" r="5" fill={T} opacity="0.95" />
+        <circle cx="288" cy="448" r="4" fill={B} opacity="0.9" />
+      </g>
+    </>
+  );
+}
+
+function hollywood(seed) {
+  const r = makeRandom(seed);
+  const palms = [
+    { x: 78, base: 492, top: 272, lean: 26 },
+    { x: 648, base: 498, top: 256, lean: -24 },
+  ];
+  const fronds = [
+    [-96, -30],
+    [-78, 6],
+    [-52, -38],
+    [-28, -12],
+    [0, 24],
+    [30, 8],
+    [58, 28],
+    [82, -12],
+    [98, 16],
+  ];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={224} />
+      <circle cx="360" cy="228" r="124" fill={B} opacity="0.18" />
+      <circle cx="360" cy="228" r="88" fill={A} opacity="0.78" />
+      <circle cx="360" cy="228" r="56" fill={B} opacity="0.34" />
+      <ellipse cx={170 + r() * 20} cy="128" rx="52" ry="10" fill={S} opacity="0.46" />
+      <ellipse cx={540 + r() * 20} cy="164" rx="46" ry="9" fill={S} opacity="0.4" />
+      <path d="M 0 334 Q 130 280 262 304 Q 404 270 544 302 Q 640 286 720 330 L 720 500 L 0 500 Z" fill={B} opacity="0.28" />
+      <path d="M 0 396 Q 140 330 290 356 Q 430 324 570 360 Q 650 342 720 380 L 720 500 L 0 500 Z" fill={A} opacity="0.82" />
+      <g transform="rotate(-3 360 348)">
+        <text x="360" y="354" textAnchor="middle" fontFamily="Arial Black, Impact, sans-serif" fontWeight="900" fontSize="27" letterSpacing="3.4" fill={S} opacity="0.96">
+          HOLLYWOOD
+        </text>
+      </g>
+      <path d="M 0 470 Q 180 450 360 466 Q 540 482 720 462 L 720 520 L 0 520 Z" fill={S2} opacity="0.78" />
+      {palms.map((p, i) => {
+        const topX = p.x + p.lean;
+        return (
+          <g key={i}>
+            <path d={`M ${p.x} ${p.base} Q ${p.x + p.lean * 0.25} ${(p.base + p.top) / 2} ${topX} ${p.top}`} fill="none" stroke={T} strokeWidth="8" strokeLinecap="round" opacity="0.88" />
+            {fronds.map(([dx, dy], k) => (
+              <path
+                key={k}
+                d={`M ${topX} ${p.top} Q ${topX + dx * 0.55} ${p.top + dy * 0.12 - 14} ${topX + dx} ${p.top + dy}`}
+                fill="none"
+                stroke={T}
+                strokeWidth="5"
+                strokeLinecap="round"
+                opacity="0.86"
+              />
+            ))}
+            <circle cx={topX} cy={p.top + 4} r="6" fill={T} opacity="0.88" />
+          </g>
+        );
+      })}
+      {seq(3).map((i) => (
+        <path key={i} d={`M ${232 + i * 66} ${150 + (i % 2) * 18} q 9 -8 18 0 q 9 -8 18 0`} fill="none" stroke={T} strokeWidth="2.4" strokeLinecap="round" opacity="0.35" />
+      ))}
+      <circle cx="538" cy="116" r="4" fill={S} opacity="0.5" />
+      <circle cx="566" cy="94" r="2.5" fill={S} opacity="0.42" />
+    </>
+  );
+}
+
+function kaaba(seed) {
+  const r = makeRandom(seed);
+  const minarets = [
+    { x: 76, top: 152, w: 34 },
+    { x: 610, top: 132, w: 34 },
+  ];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={226} />
+      <path d="M 578 64 A 34 34 0 1 0 618 116 A 27 27 0 1 1 578 64 Z" fill={B} opacity="0.9" />
+      <circle cx="616" cy="66" r="4" fill={A} />
+      {seq(18).map((i) => (
+        <circle key={i} cx={34 + r() * 650} cy={28 + r() * 168} r={1.5 + r() * 1.2} fill={T} opacity={0.3 + r() * 0.35} />
+      ))}
+      <path d="M 0 414 Q 180 398 360 406 Q 540 398 720 414 L 720 500 L 0 500 Z" fill={B} opacity="0.22" />
+      <g fill={S2} opacity="0.9">
+        <rect x="28" y="332" width="220" height="88" />
+        <rect x="472" y="332" width="220" height="88" />
+      </g>
+      <rect x="32" y="330" width="212" height="5" fill={A} opacity="0.5" />
+      <rect x="476" y="330" width="212" height="5" fill={A} opacity="0.5" />
+      {[...seq(4).map((i) => 44 + i * 50), ...seq(4).map((i) => 488 + i * 50)].map((x, i) => (
+        <path key={i} d={`M ${x} 420 L ${x} 372 Q ${x + 19} 348 ${x + 38} 372 L ${x + 38} 420 Z`} fill={BG} opacity="0.62" />
+      ))}
+      {minarets.map((m, i) => (
+        <g key={i}>
+          <rect x={m.x} y={m.top + 44} width={m.w} height={414 - m.top - 44} fill={S2} opacity="0.94" />
+          <rect x={m.x + 8} y={m.top + 18} width={m.w - 16} height="34" fill={S2} opacity="0.96" />
+          <path d={`M ${m.x + 1} ${m.top + 18} Q ${m.x + m.w / 2} ${m.top - 16} ${m.x + m.w - 1} ${m.top + 18} Z`} fill={A} opacity="0.92" />
+          <path d={`M ${m.x + m.w / 2} ${m.top - 12} V ${m.top - 38}`} stroke={A} strokeWidth="3" />
+          <circle cx={m.x + m.w / 2} cy={m.top - 40} r="4.5" fill={B} />
+          <rect x={m.x - 6} y={m.top + 74} width={m.w + 12} height="8" rx="2" fill={A} opacity="0.9" />
+          <rect x={m.x - 4} y={m.top + 102} width={m.w + 8} height="6" rx="2" fill={A} opacity="0.62" />
+          {seq(3).map((k) => (
+            <rect key={k} x={m.x + m.w / 2 - 3} y={m.top + 128 + k * 58} width="6" height="24" rx="3" fill={A} opacity="0.58" />
+          ))}
+        </g>
+      ))}
+      <ellipse cx="360" cy="412" rx="330" ry="68" fill={B} opacity="0.14" />
+      {[240, 200, 160].map((rx, i) => (
+        <ellipse key={i} cx="360" cy="412" rx={rx} ry={rx * 0.22} fill="none" stroke={i % 2 ? B : S} strokeWidth="1.4" opacity="0.26" />
+      ))}
+      <path d="M 296 236 L 346 210 L 480 258 L 428 236 Z" fill={S2} opacity="0.72" />
+      <path d="M 428 236 L 480 258 L 480 400 L 428 398 Z" fill={S2} opacity="0.96" />
+      <rect x="296" y="236" width="132" height="162" fill={BG} stroke={A} strokeWidth="1.4" opacity="0.98" />
+      <path d="M 428 236 V 398" stroke={A} strokeWidth="1.2" opacity="0.55" />
+      <rect x="296" y="260" width="132" height="18" fill={A} />
+      <path d="M 428 260 L 480 282 L 480 300 L 428 278 Z" fill={A} opacity="0.82" />
+      {seq(6).map((i) => (
+        <rect key={i} x={306 + i * 20} y="265" width="8" height="8" fill={BG} opacity="0.32" />
+      ))}
+      <rect x="388" y="322" width="24" height="60" rx="2" fill={A} />
+      <rect x="393" y="330" width="14" height="44" rx="1" fill="none" stroke={BG} strokeWidth="1.4" opacity="0.5" />
+      <rect x="304" y="384" width="116" height="5" fill={A} opacity="0.72" />
+      <path d="M 318 218 L 360 202 L 450 238" fill="none" stroke={T} strokeWidth="1.4" opacity="0.25" />
+      {seq(28).map((i) => (
+        <circle key={i} cx={104 + r() * 512} cy={416 + r() * 42} r={1.8 + r() * 1.6} fill={T} opacity={0.45 + r() * 0.3} />
+      ))}
+      {seq(4).map((i) => (
+        <circle key={i} cx={120 + r() * 480} cy={458 + r() * 18} r="2" fill={A} opacity="0.5" />
+      ))}
+    </>
+  );
+}
+
+function greendome(seed) {
+  const r = makeRandom(seed);
+  const minarets = [
+    { x: 84, top: 188, w: 30 },
+    { x: 606, top: 170, w: 30 },
+  ];
+  const archesLeft = [132, 176, 220];
+  const archesRight = [456, 500, 544];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={224} />
+      <circle cx="580" cy="104" r="48" fill={B} opacity="0.5" />
+      <path d="M 0 356 Q 160 330 320 350 Q 500 328 720 360 L 720 500 L 0 500 Z" fill={B} opacity="0.14" />
+      <path d="M 0 432 Q 360 414 720 432 L 720 500 L 0 500 Z" fill={S2} opacity="0.8" />
+      {seq(5).map((i) => (
+        <path key={i} d={`M ${60 + i * 30} ${462 + i * 5} H ${660 - i * 30}`} stroke={B} strokeWidth="1.4" opacity="0.22" />
+      ))}
+      {minarets.map((m, i) => (
+        <g key={i}>
+          <rect x={m.x} y={m.top + 44} width={m.w} height={430 - m.top - 44} fill={S} stroke={L} strokeWidth="1.6" />
+          <rect x={m.x + 7} y={m.top + 18} width={m.w - 14} height="34" fill={S} stroke={L} strokeWidth="1.4" />
+          <path d={`M ${m.x + 1} ${m.top + 18} Q ${m.x + m.w / 2} ${m.top - 14} ${m.x + m.w - 1} ${m.top + 18} Z`} fill={A} />
+          <path d={`M ${m.x + m.w / 2} ${m.top - 12} V ${m.top - 38}`} stroke={B} strokeWidth="3" />
+          <circle cx={m.x + m.w / 2} cy={m.top - 40} r="4.5" fill={B} />
+          <rect x={m.x - 7} y={m.top + 72} width={m.w + 14} height="9" rx="2" fill={B} opacity="0.9" />
+          <rect x={m.x - 4} y={m.top + 100} width={m.w + 8} height="6" rx="2" fill={B} opacity="0.55" />
+          {[m.top + 128, m.top + 188, m.top + 244].map((y) => (
+            <path key={y} d={`M ${m.x + m.w / 2 - 5} ${y + 22} L ${m.x + m.w / 2 - 5} ${y + 8} Q ${m.x + m.w / 2} ${y} ${m.x + m.w / 2 + 5} ${y + 8} L ${m.x + m.w / 2 + 5} ${y + 22} Z`} fill={S2} />
+          ))}
+        </g>
+      ))}
+      <rect x="118" y="334" width="174" height="98" fill={S} stroke={L} strokeWidth="1.6" />
+      <rect x="428" y="334" width="174" height="98" fill={S} stroke={L} strokeWidth="1.6" />
+      <rect x="240" y="286" width="240" height="146" fill={S} stroke={L} strokeWidth="1.6" />
+      <rect x="118" y="330" width="174" height="5" fill={B} opacity="0.44" />
+      <rect x="428" y="330" width="174" height="5" fill={B} opacity="0.44" />
+      <rect x="240" y="282" width="240" height="5" fill={B} opacity="0.44" />
+      {[...archesLeft, ...archesRight].map((x, i) => (
+        <path key={i} d={`M ${x} 430 L ${x} 396 Q ${x + 16} 368 ${x + 32} 396 L ${x + 32} 430 Z`} fill={S2} opacity="0.92" />
+      ))}
+      <path d="M 326 432 L 326 378 Q 360 328 394 378 L 394 432 Z" fill={S2} opacity="0.92" />
+      <path d="M 340 432 L 340 388 Q 360 356 380 388 L 380 432 Z" fill={B} opacity="0.66" />
+      <rect x="256" y="354" width="28" height="46" rx="14" fill={S2} opacity="0.75" />
+      <rect x="436" y="354" width="28" height="46" rx="14" fill={S2} opacity="0.75" />
+      <rect x="110" y="430" width="500" height="10" fill={S2} stroke={L} strokeWidth="1.3" />
+      <rect x="96" y="440" width="528" height="10" fill={S} stroke={L} strokeWidth="1.3" />
+      <rect x="294" y="248" width="132" height="46" fill={S} stroke={L} strokeWidth="1.5" />
+      {seq(5).map((i) => (
+        <path key={i} d={`M ${306 + i * 24} 288 L ${306 + i * 24} 272 Q ${312 + i * 24} 264 ${318 + i * 24} 272 L ${318 + i * 24} 288 Z`} fill={S2} opacity="0.86" />
+      ))}
+      <path d="M 282 250 Q 282 176 360 132 Q 438 176 438 250 Z" fill={A} />
+      <path d="M 308 246 Q 310 194 352 156" fill="none" stroke={S} strokeWidth="9" strokeLinecap="round" opacity="0.22" />
+      <path d="M 360 132 Q 330 180 322 248 M 360 132 Q 390 180 398 248" fill="none" stroke={S} strokeWidth="1.5" opacity="0.18" />
+      <path d="M 360 132 V 96" stroke={B} strokeWidth="4" />
+      <path d="M 360 76 A 15 15 0 1 0 374 102 A 12 12 0 1 1 360 76 Z" fill={B} />
+      <circle cx="382" cy="80" r="3.2" fill={B} />
+      {[
+        { x: 36, base: 486, top: 352, lean: 12 },
+        { x: 684, base: 490, top: 340, lean: -12 },
+      ].map((p, i) => {
+        const topX = p.x + p.lean;
+        return (
+          <g key={i}>
+            <path d={`M ${p.x} ${p.base} Q ${p.x + p.lean * 0.2} ${(p.base + p.top) / 2} ${topX} ${p.top}`} fill="none" stroke={B} strokeWidth="7" strokeLinecap="round" opacity="0.9" />
+            {[-86, -58, -24, 18, 52, 84].map((dx, k) => (
+              <path key={k} d={`M ${topX} ${p.top} Q ${topX + dx * 0.55} ${p.top - 16} ${topX + dx} ${p.top + (k % 2 ? 12 : 2)}`} fill="none" stroke={A} strokeWidth="4.5" strokeLinecap="round" opacity="0.82" />
+            ))}
+            <circle cx={topX} cy={p.top + 4} r="5" fill={A} opacity="0.86" />
+          </g>
+        );
+      })}
+      {seq(4).map((i) => (
+        <circle key={i} cx={120 + r() * 480} cy={64 + r() * 46} r={1.6} fill={T} opacity="0.2" />
+      ))}
+    </>
+  );
+}
+
+function colosseum(seed) {
+  const r = makeRandom(seed);
+  const arch = (x, y, w, h, fill, opacity = 0.86) => (
+    <path
+      d={`M ${x} ${y + h} L ${x} ${y + w / 2} Q ${x} ${y} ${x + w / 2} ${y} Q ${x + w} ${y} ${x + w} ${y + w / 2} L ${x + w} ${y + h} Z`}
+      fill={fill}
+      opacity={opacity}
+    />
+  );
+  return (
+    <>
+      <Halo cx={360} cy={250} r={224} />
+      <circle cx="576" cy="104" r="44" fill={B} opacity="0.72" />
+      <path d="M 0 356 Q 180 314 360 338 Q 540 308 720 352 L 720 480 L 0 480 Z" fill={B} opacity="0.18" />
+      <path d="M 0 444 Q 180 422 360 436 Q 540 450 720 426 L 720 520 L 0 520 Z" fill={S2} opacity="0.62" />
+      <path d="M 104 430 L 104 244 Q 154 184 320 180 Q 338 182 350 196 L 350 254 L 390 254 L 404 238 L 418 254 L 452 254 L 468 242 L 482 254 L 612 254 L 612 430 Q 360 462 104 430 Z" fill={A} opacity="0.9" />
+      <path d="M 104 272 H 612 M 104 342 H 612" stroke={S} strokeWidth="3" opacity="0.36" />
+      <path d="M 104 430 Q 360 462 612 430" fill="none" stroke={S} strokeWidth="3" opacity="0.3" />
+      {seq(5).map((i) => (
+        <g key={i}>
+          {arch(132 + i * 46, 216, 32, 48, BG, 0.82)}
+          {arch(132 + i * 46, 284, 32, 52, BG, 0.8)}
+          {arch(132 + i * 46, 350, 32, 60, BG, 0.8)}
+        </g>
+      ))}
+      {seq(10)
+        .filter((i) => i >= 5)
+        .map((i) => (
+          <g key={i}>
+            {arch(132 + i * 46, 284, 32, 52, BG, 0.8)}
+            {arch(132 + i * 46, 350, 32, 60, BG, 0.8)}
+          </g>
+        ))}
+      {seq(10).map((i) => (
+        <path
+          key={i}
+          d={`M ${166 + i * 46} 284 V 336 M ${166 + i * 46} 350 V 412`}
+          stroke={S}
+          strokeWidth="2"
+          opacity="0.24"
+        />
+      ))}
+      {seq(4).map((i) => (
+        <path key={i} d={`M ${126 + i * 46} 214 V 340`} stroke={S} strokeWidth="1.6" opacity="0.2" />
+      ))}
+      <g fill={B} opacity="0.88">
+        <path d="M 64 446 Q 48 370 58 294 Q 64 250 74 292 Q 84 370 68 446 Z" />
+        <path d="M 650 452 Q 636 380 646 306 Q 652 266 662 304 Q 672 380 656 452 Z" />
+      </g>
+      <rect x="66" y="436" width="6" height="28" fill={T} opacity="0.5" />
+      <rect x="650" y="442" width="6" height="28" fill={T} opacity="0.5" />
+      {seq(9).map((i) => (
+        <ellipse key={i} cx={120 + r() * 500} cy={472 + r() * 30} rx={12 + r() * 10} ry="4" fill={S} opacity="0.28" />
+      ))}
+      <path d="M 80 180 Q 92 168 104 180 Q 116 168 128 180" fill="none" stroke={T} strokeWidth="2.2" strokeLinecap="round" opacity="0.3" />
+      <path d="M 240 140 Q 250 130 260 140 Q 270 130 280 140" fill="none" stroke={T} strokeWidth="2" strokeLinecap="round" opacity="0.24" />
+    </>
+  );
+}
+
+function gazashore(seed) {
+  const r = makeRandom(seed);
+  const leafClusters = [
+    [92, 340],
+    [116, 318],
+    [220, 334],
+    [192, 308],
+    [144, 302],
+    [200, 280],
+    [112, 276],
+    [160, 286],
+  ];
+  return (
+    <>
+      <Halo cx={360} cy={250} r={228} />
+      <circle cx="360" cy="256" r="104" fill={B} opacity="0.16" />
+      <circle cx="360" cy="256" r="82" fill={A} opacity="0.82" />
+      <circle cx="360" cy="256" r="52" fill={B} opacity="0.32" />
+      {seq(20).map((i) => (
+        <circle key={i} cx={30 + r() * 660} cy={24 + r() * 190} r={1.4 + r() * 1.2} fill={T} opacity={0.22 + r() * 0.36} />
+      ))}
+      <path d="M 0 366 Q 180 356 360 364 Q 540 372 720 358 L 720 500 L 0 500 Z" fill={B} opacity="0.17" />
+      <g fill={S2} opacity="0.94">
+        <rect x="22" y="326" width="48" height="40" />
+        <rect x="70" y="304" width="40" height="62" />
+        <path d="M 116 366 L 116 330 Q 130 300 144 330 L 144 366 Z" />
+        <rect x="152" y="274" width="12" height="92" />
+        <path d="M 150 274 L 158 248 L 166 274 Z" />
+        <rect x="500" y="322" width="52" height="44" />
+        <rect x="552" y="298" width="44" height="68" />
+        <rect x="598" y="336" width="58" height="30" />
+      </g>
+      <g fill={A} opacity="0.55">
+        {seq(7).map((i) => (
+          <rect key={i} x={32 + i * 92} y={338 + (i % 3) * 12} width="6" height="8" />
+        ))}
+      </g>
+      {seq(6).map((i) => (
+        <rect key={i} x={360 - (54 - i * 7)} y={380 + i * 14} width={108 - i * 14} height="3.4" rx="1.7" fill={A} opacity={0.5 - i * 0.045} />
+      ))}
+      {seq(6).map((i) => (
+        <path key={i} d={`M ${-24 + (i % 2) * 30} ${394 + i * 17} q 28 -8 56 0 t 56 0 t 56 0 t 56 0 t 56 0 t 56 0 t 56 0 t 56 0 t 56 0 t 56 0 t 56 0 t 56 0 t 56 0`} fill="none" stroke={i % 2 ? B : S} strokeWidth="2" opacity={i % 2 ? 0.35 : 0.16} />
+      ))}
+      <g>
+        <path d="M 242 390 Q 278 410 314 388 L 304 378 L 252 378 Z" fill={A} opacity="0.9" />
+        <path d="M 280 382 V 320" stroke={B} strokeWidth="3" />
+        <path d="M 282 326 L 282 378 L 246 378 Z" fill={S} opacity="0.9" />
+        <path d="M 286 336 L 286 378 L 314 378 Z" fill={A} opacity="0.82" />
+        <path d="M 240 398 Q 276 408 312 396" fill="none" stroke={A} strokeWidth="2" opacity="0.35" />
+      </g>
+      <g transform="translate(428 32) scale(0.8)">
+        <path d="M 242 390 Q 278 410 314 388 L 304 378 L 252 378 Z" fill={B} opacity="0.86" />
+        <path d="M 280 382 V 324" stroke={S} strokeWidth="3" opacity="0.7" />
+        <path d="M 282 330 L 282 378 L 250 378 Z" fill={S} opacity="0.74" />
+        <path d="M 286 338 L 286 378 L 312 378 Z" fill={B} opacity="0.74" />
+      </g>
+      <path d="M 160 484 Q 140 432 152 388 Q 162 348 144 304" fill="none" stroke={B} strokeWidth="10" strokeLinecap="round" opacity="0.9" />
+      <path d="M 152 388 Q 118 362 92 340 M 154 364 Q 190 344 220 334 M 146 324 Q 122 302 112 276 M 150 316 Q 182 302 200 280" fill="none" stroke={B} strokeWidth="6" strokeLinecap="round" opacity="0.86" />
+      {leafClusters.map(([cx, cy], i) =>
+        seq(5).map((k) => {
+          const angle = (k / 5) * Math.PI * 2 + i;
+          const lx = cx + Math.cos(angle) * (11 + (k % 2) * 5);
+          const ly = cy + Math.sin(angle) * (8 + (i % 3) * 2);
+          return (
+            <ellipse
+              key={`${i}-${k}`}
+              cx={lx}
+              cy={ly}
+              rx={10 + (k % 2) * 2}
+              ry="4.2"
+              transform={`rotate(${(angle * 180) / Math.PI} ${lx} ${ly})`}
+              fill={k % 2 ? A : B}
+              opacity={0.58 + (k % 3) * 0.1}
+            />
+          );
+        }),
+      )}
+      <path d="M 720 474 Q 650 442 578 432" fill="none" stroke={B} strokeWidth="5" strokeLinecap="round" opacity="0.74" />
+      {seq(7).map((i) => {
+        const x = 594 + i * 19;
+        const y = 430 - i * 3.2;
+        return <ellipse key={i} cx={x} cy={y} rx={11} ry="4.4" transform={`rotate(${i % 2 ? -34 : 28} ${x} ${y})`} fill={i % 2 ? A : B} opacity="0.72" />;
+      })}
+      {seq(3).map((i) => (
+        <path key={i} d={`M ${462 + i * 44} ${142 - i * 14} q 10 -8 20 0 q 10 -8 20 0`} fill="none" stroke={S} strokeWidth="2.4" strokeLinecap="round" opacity="0.4" />
+      ))}
+      <rect x="0" y="484" width="720" height="36" fill={S2} opacity="0.97" />
+      <path d="M 0 486 H 720" stroke={A} strokeWidth="1.6" opacity="0.6" />
+      <path d="M 0 496 H 720" stroke={B} strokeWidth="1" opacity="0.35" />
+      {seq(18).map((i) => {
+        const x = 20 + i * 40;
+        return <path key={i} d={`M ${x} 494 L ${x + 10} 504 L ${x} 514 L ${x - 10} 504 Z`} fill={i % 3 === 0 ? A : i % 3 === 1 ? B : S} opacity={0.82} />;
+      })}
+      {seq(17).map((i) => {
+        const x = 40 + i * 40;
+        return (
+          <g key={i} stroke={i % 2 ? S : A} strokeWidth="1.8" opacity="0.62">
+            <path d={`M ${x - 5} 504 H ${x + 5} M ${x} 499 V 509`} />
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
 const RENDERERS = {
   arches,
   peaks,
@@ -1869,6 +2420,13 @@ const RENDERERS = {
   registan,
   baobab,
   balconies,
+  goldengate,
+  manhattan,
+  hollywood,
+  kaaba,
+  greendome,
+  colosseum,
+  gazashore,
 };
 
 export default function Motif({ theme }) {
