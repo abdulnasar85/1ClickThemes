@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { REGIONS, THEMES } from './data/themes.js';
 import { RECORDS, SCENARIOS, filterRecords, scenarioSummary } from './data/mock.js';
 import SiteNav from './components/SiteNav.jsx';
@@ -7,6 +8,7 @@ import DataTable from './components/DataTable.jsx';
 import WorldMap from './components/WorldMap.jsx';
 import DocsPage from './components/DocsPage.jsx';
 import FitTitle from './components/FitTitle.jsx';
+import { preloadThemeFonts, runThemeTransition, themeStylesheetHref } from './lib/themeTransition.js';
 import { assetPath } from './lib/downloads.js';
 
 const PAGE_HASHES = ['home', 'dashboard', 'map', 'docs'];
@@ -29,29 +31,65 @@ function randomSlug(current) {
 
 export default function App() {
   const [page, setPage] = useState(pageFromHash);
-  const [themeSlug, setThemeSlug] = useState(() => {
+  const [selectedSlug, setSelectedSlug] = useState(() => {
     const saved = window.localStorage.getItem('one-click-theme');
     return THEMES.some((theme) => theme.slug === saved) ? saved : THEMES[0].slug;
   });
+  const [appliedSlug, setAppliedSlug] = useState(selectedSlug);
+  const [readySlug, setReadySlug] = useState(null);
   const [layout, setLayout] = useState(() =>
     window.localStorage.getItem('one-click-layout') === 'side' ? 'side' : 'top',
   );
   const [activeScenario, setActiveScenario] = useState(SCENARIOS[0].slug);
   const [mapFilter, setMapFilter] = useState({ type: 'all', value: '' });
-  const [readyHref, setReadyHref] = useState(null);
-  const themeLink = useRef(null);
 
-  const theme = THEMES.find((item) => item.slug === themeSlug) || THEMES[0];
+  const theme = THEMES.find((item) => item.slug === appliedSlug) || THEMES[0];
   const themeIndex = THEMES.findIndex((item) => item.slug === theme.slug);
-  const themeHref = `${import.meta.env.BASE_URL}themes/${theme.slug}.css`;
+  const themeHref = themeStylesheetHref(theme.slug);
 
   useEffect(() => {
-    if (themeLink.current) themeLink.current.href = themeHref;
-  }, [themeHref]);
+    if (selectedSlug === appliedSlug) return undefined;
+    const slug = selectedSlug;
+    const nextTheme = THEMES.find((item) => item.slug === slug);
+    if (!nextTheme) return undefined;
+
+    let cancelled = false;
+    const preload = document.createElement('link');
+    preload.rel = 'preload';
+    preload.as = 'style';
+    preload.href = themeStylesheetHref(slug);
+    preload.dataset.oneClickThemePreload = slug;
+
+    const apply = () => {
+      if (cancelled) return;
+      const commit = () => {
+        if (cancelled) return;
+        flushSync(() => {
+          setAppliedSlug(slug);
+          setReadySlug(slug);
+        });
+      };
+      runThemeTransition(commit);
+    };
+
+    const ready = () => {
+      if (cancelled) return;
+      preloadThemeFonts(nextTheme).then(apply, apply);
+    };
+
+    preload.addEventListener('load', ready, { once: true });
+    preload.addEventListener('error', ready, { once: true });
+    document.head.appendChild(preload);
+
+    return () => {
+      cancelled = true;
+      preload.remove();
+    };
+  }, [selectedSlug, appliedSlug]);
 
   useEffect(() => {
-    window.localStorage.setItem('one-click-theme', theme.slug);
-  }, [theme.slug]);
+    window.localStorage.setItem('one-click-theme', selectedSlug);
+  }, [selectedSlug]);
 
   useEffect(() => {
     document.title = `${theme.name} · ${PAGE_TITLES[page]} · 1 Click Themes Factory`;
@@ -127,10 +165,11 @@ export default function App() {
   return (
     <>
       <link
-        ref={themeLink}
+        key={theme.slug}
         rel="stylesheet"
         href={themeHref}
-        onLoad={() => setReadyHref(themeHref)}
+        onLoad={() => setReadySlug(theme.slug)}
+        onError={() => setReadySlug(theme.slug)}
       />
 
       <header>
@@ -142,8 +181,8 @@ export default function App() {
           <label>
             Theme
             <select
-              value={theme.slug}
-              onChange={(event) => setThemeSlug(event.target.value)}
+              value={selectedSlug}
+              onChange={(event) => setSelectedSlug(event.target.value)}
               aria-label="Choose a theme"
             >
               {REGIONS.map((region) => (
@@ -157,7 +196,7 @@ export default function App() {
               ))}
             </select>
           </label>
-          <button type="button" onClick={() => setThemeSlug(randomSlug(theme.slug))}>
+          <button type="button" onClick={() => setSelectedSlug(randomSlug(selectedSlug))}>
             Surprise me
           </button>
           <button type="button" onClick={toggleLayout}>
@@ -183,7 +222,7 @@ export default function App() {
               <p>
                 {theme.region} · Theme {String(themeIndex + 1).padStart(2, '0')} of {THEMES.length}
               </p>
-              <FitTitle active={readyHref === themeHref} fitKey={`${theme.slug}-${layout}`}>
+              <FitTitle active={readySlug === theme.slug} fitKey={`${theme.slug}-${layout}`}>
                 {theme.name}
               </FitTitle>
               <p>{theme.tagline}</p>
@@ -243,7 +282,7 @@ export default function App() {
                       themes.
                     </p>
                     <footer>
-                      <button type="button" onClick={() => setThemeSlug(randomSlug(theme.slug))}>
+                      <button type="button" onClick={() => setSelectedSlug(randomSlug(selectedSlug))}>
                         Surprise me
                       </button>
                     </footer>
@@ -360,7 +399,7 @@ export default function App() {
         </main>
       )}
 
-      {page === 'docs' && <DocsPage theme={theme} onPreview={setThemeSlug} />}
+      {page === 'docs' && <DocsPage theme={theme} onPreview={setSelectedSlug} />}
 
       <footer>
         <p>

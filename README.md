@@ -6,7 +6,7 @@ Every theme is one standalone stylesheet that styles **bare semantic HTML tags**
 
 - **Live showcase** — Home, Dashboard, and an interactive world map, plus a **Docs & downloads** page (`#docs`).
 - **110 themes across six continents** — from Chennai and Coimbatore to Dubai, Riyadh, Beijing, Hanoi, Samarkand, Accra, and beyond — each with its own palette, type pairing, surface treatment, navigation style, and SVG motif.
-- **Instant theme swap** — pick from the grouped `<select>` or hit *Surprise me*; the choice is remembered in `localStorage`.
+- **Smooth theme swap** — pick from the grouped `<select>` or hit *Surprise me*; the next stylesheet and its webfonts preload behind the current theme, then cross-fade in via the View Transitions API (instant under reduced motion). The choice is remembered in `localStorage`.
 - **Top bar or multilevel sidebar** — the same navigation adapts, and the layout preference is remembered too.
 - **Downloadable, MIT-licensed artifacts** — compressed CSS per theme, a dependency-free vanilla plugin, a React hook, and in-browser `.zip` packs.
 - **Zero-dependency generator** — `npm run themes` rebuilds all 110 readable + 110 minified stylesheets, both plugins, and `public/LICENSE.txt`.
@@ -469,6 +469,7 @@ Each theme also has a style recipe: navigation treatment (`line`, `pill`, `block
 - **Map (`#map`)** — an inline SVG world map with 18 city markers and 6 regional clusters. Select a marker, cluster, or one of the region/city filter buttons to filter the table; a reset button restores all 108 records. On narrow screens the map scrolls horizontally.
 - **Docs (`#docs`)** — download cards, copyable embed snippets (HTML, vanilla plugin, React hook), a 110-row theme library with live Preview, the markup skeleton and token tables, and the MIT license summary.
 - **Theme menu** — grouped by region; *Surprise me* picks a different theme; *Sidebar view* toggles the layout.
+- **Smooth theme switching** — `themeTransition.js` preloads the target theme stylesheet and its display/body/accent webfonts while the current theme stays visible, cancels stale preloads when selections change rapidly, then commits the swap through a 220 ms View Transitions cross-fade (or instantly when the API is unavailable or reduced motion is requested). This keeps the showcase smooth without changing the distributed tag-only theme CSS.
 - **Responsive hero title** — `FitTitle` measures the header column and scales the active city name down only when needed. It re-fits on window resize, sidebar toggles, theme changes, and webfont loads; variable fonts with optical sizing are re-measured iteratively so long names never overflow or wrap mid-word. This is a showcase enhancement — the distributed theme CSS remains tag-only and standalone.
 - **Persistence** — `localStorage` keys `one-click-theme` and `one-click-layout`.
 - **Document title** follows the page and theme, e.g. `Kyoto · Docs & downloads · 1 Click Themes Factory`.
@@ -477,12 +478,12 @@ Each theme also has a style recipe: navigation treatment (`line`, `pill`, `block
 
 - Landmarks (`header`, `nav`, `main`, `aside`, `footer`), logical heading order, `aria-label`s on ambiguous controls, `aria-pressed` on toggle and preview buttons, `role="status"` live text for selection changes, and visible focus rings themed per palette.
 - Map markers and clusters are focusable (`tabindex="0"`, `role="button"`) and activate with **Enter** or **Space** as well as click.
-- `prefers-reduced-motion: reduce` removes transitions/animations and switches smooth scrolling to instant jumps, both in the showcase and in every theme stylesheet.
+- `prefers-reduced-motion: reduce` removes transitions/animations, disables the theme-swap cross-fade (swaps apply instantly after preloading), and switches smooth scrolling to instant jumps, both in the showcase and in every theme stylesheet.
 - Responsive breakpoints at 1180 px and 760 px collapse navigation, card grids, and tables cleanly down to 320 px viewports, with hero titles fitted to their available width at every size.
 
 ### Browser support
 
-Themes rely on modern CSS: `:has()`, `color-mix()`, custom properties, `clamp()`, and `text-wrap: balance`. Current Chrome, Edge, Safari, and Firefox all support these. Older browsers will still render a readable page but may miss advanced surface treatments.
+Themes rely on modern CSS: `:has()`, `color-mix()`, custom properties, `clamp()`, and `text-wrap: balance`. Theme swaps preload the next stylesheet and fonts, then use the View Transitions API for the cross-fade where available (Chrome/Edge and newer Safari); browsers without it apply the swap directly. Current Chrome, Edge, Safari, and Firefox all support these. Older browsers will still render a readable page but may miss advanced surface treatments.
 
 ---
 
@@ -525,7 +526,7 @@ After changing a theme, run `npm run themes` and commit the regenerated files in
 └── src/
     ├── main.jsx                    # React root
     ├── App.jsx                     # routing (hash), theme/layout state, Home/Dashboard/Map, footer
-    ├── index.css                   # mounting/box-sizing reset only
+    ├── index.css                   # mounting reset + View Transition cross-fade keyframes
     ├── components/
     │   ├── SiteNav.jsx             # top/sidebar multilevel navigation
     │   ├── DocsPage.jsx            # #docs documentation, library, downloads, snippets
@@ -539,6 +540,7 @@ After changing a theme, run `npm run themes` and commit the regenerated files in
     │   ├── themes.js               # 110-theme registry, regions, font stacks
     │   └── mock.js                 # 108 mock records, 6 scenarios, map filters
     └── lib/
+        ├── themeTransition.js      # stylesheet/font preloading + View Transitions swap
         ├── zip.js                  # dependency-free ZIP writer (STORE method)
         └── downloads.js            # asset URLs, embed snippets, pack builders
 ```
