@@ -21,8 +21,10 @@ The same showcase in both navigation layouts — the **top bar** keeps navigatio
 | --- | --- |
 | ![Chennai theme in the top-bar layout](docs/screenshots/top-bar-chennai.jpg) | ![Beijing theme in the sidebar layout](docs/screenshots/sidebar-beijing.jpg) |
 | ![Dubai theme in the top-bar layout](docs/screenshots/top-bar-dubai.jpg) | ![Rio de Janeiro theme in the sidebar layout](docs/screenshots/sidebar-rio-de-janeiro.jpg) |
+| ![Chicago theme in the top-bar layout](docs/screenshots/top-bar-chicago.jpg) | ![Lisbon theme in the sidebar layout](docs/screenshots/sidebar-lisbon.jpg) |
+| ![Amsterdam theme in the top-bar layout](docs/screenshots/top-bar-amsterdam.jpg) | ![Seattle theme in the sidebar layout](docs/screenshots/sidebar-seattle.jpg) |
 
-Top row: Chennai and Beijing · Bottom row: Dubai and Rio de Janeiro. Every theme keeps its own palette, typography, motif, and tag-only CSS in both layouts.
+Top row: Chennai and Beijing · Second row: Dubai and Rio de Janeiro · Third row: Chicago (United States) and Lisbon (Europe) · Bottom row: Amsterdam (Europe) and Seattle (United States). Every theme keeps its own palette, typography, motif, and tag-only CSS in both layouts.
 
 ---
 
