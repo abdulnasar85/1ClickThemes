@@ -8,8 +8,8 @@ Every theme is one standalone stylesheet that styles **bare semantic HTML tags**
 - **Themes across six continents** — from San Francisco and New York to Rio de Janeiro and Buenos Aires, Rome and Lisbon, Cairo and Cape Town, Mecca and Tokyo, Sydney and Auckland — each with its own palette, type pairing, surface treatment, navigation style, and SVG motif.
 - **Smooth theme swap** — pick from the grouped `<select>` or hit *Surprise me*; the next stylesheet and its webfonts preload behind the current theme, then cross-fade in via the View Transitions API (instant under reduced motion). The choice is remembered in `localStorage`.
 - **Top bar or multilevel sidebar** — the same navigation adapts, and the layout preference is remembered too.
-- **Downloadable, MIT-licensed artifacts** — compressed CSS per theme, a dependency-free vanilla plugin, a React hook, and in-browser `.zip` packs.
-- **Zero-dependency generator** — `npm run themes` rebuilds every readable and minified stylesheet, both plugins, and `public/LICENSE.txt`.
+- **Downloadable, MIT-licensed artifacts** — compressed CSS per theme, a dependency-free vanilla plugin, a React hook, in-browser `.zip` packs, and a Chrome extension.
+- **Zero-dependency generator** — `npm run themes` rebuilds every readable and minified stylesheet, both plugins, the extension's bundled themes and registry, and `public/LICENSE.txt`.
 
 ---
 
@@ -161,6 +161,19 @@ Named exports: `useOneClickTheme` (also default), `THEMES`, `REGIONS`, `DEFAULT_
 
 ---
 
+## Chrome extension
+
+The repo ships a Manifest V3 Chrome extension in [`extension/`](extension/) that applies any bundled theme to any website and lets you switch or toggle it from the toolbar.
+
+```bash
+npm run extension       # sync themes, registry and license into extension/
+npm run extension:zip   # sync, then package dist-extension/one-click-themes-extension.zip
+```
+
+Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and choose `extension/`. Pick a theme in the popup to turn it on across all open web tabs; every newly loaded page is themed automatically. Use the switch or `Ctrl+Shift+Y` / `⌘⇧Y` to turn the theme off and restore the pages, or back on. The selection is remembered in `chrome.storage.sync`. See [`extension/README.md`](extension/README.md) for permissions, behavior, and limitations.
+
+---
+
 ## Distribution file map
 
 Generated files live in `public/` and are copied verbatim into `dist/` by Vite:
@@ -179,6 +192,19 @@ public/
 - Compressed CSS starts with a single-line banner: `/*! 1 Click Themes Factory — <Name> (<Region>) | MIT License | see LICENSE */`.
 - The minifier is dependency-free, lives in `scripts/generate-themes.mjs`, and preserves strings and `calc()` spacing. Readable and minified stylesheets were verified to produce identical computed styles across all themes.
 - Each compressed theme is roughly 25 KB uncompressed (much smaller over gzip/brotli). Total readable CSS is ~3.8 MB; minified ~3.0 MB.
+
+The Chrome extension bundles generated copies of the minified stylesheets plus a compact registry, so it works offline without a build step:
+
+```
+extension/
+├── manifest.json                    # MV3 manifest (storage, scripting, <all_urls>)
+├── background.js                    # service worker: state, injection, navigation, shortcut
+├── popup.html / popup.css / popup.js
+├── theme-data.js                    # generated registry (slug, name, region, tagline, colors)
+├── LICENSE.txt                      # generated MIT license copy
+├── icons/                           # toolbar and store icons
+└── themes/<slug>.min.css            # generated bundled stylesheets
+```
 
 ---
 
@@ -497,13 +523,16 @@ Themes rely on modern CSS: `:has()`, `color-mix()`, custom properties, `clamp()`
 ## Regenerating themes & plugins
 
 ```bash
-npm run themes                                  # themes, minified CSS, plugins, license copy
+npm run themes                                  # themes, minified CSS, plugins, extension sync, license copy
+npm run extension                               # only sync the extension's themes, registry and license
+npm run extension:zip                           # sync the extension, then package dist-extension/*.zip
 node scripts/generate-themes.mjs                # only the CSS + LICENSE.txt
 node scripts/generate-plugins.mjs               # only the two plugin files
 ```
 
 - **`scripts/generate-themes.mjs`** reads `src/data/themes.js`, builds the shared tag-only stylesheet and each theme's palette/variant layers, writes `public/themes/<slug>.css` and `public/themes/<slug>.min.css`, and copies `LICENSE` → `public/LICENSE.txt`. Edit the shared selectors, variant recipes, or minifier here.
 - **`scripts/generate-plugins.mjs`** embeds the theme registry and writes `public/plugin/one-click-themes.js` and `public/plugin/one-click-themes-react.js`. Edit the plugin templates here.
+- **`scripts/generate-extension.mjs`** syncs the minified themes into `extension/themes/`, generates `extension/theme-data.js`, and copies `LICENSE` → `extension/LICENSE.txt`; **`scripts/package-extension.mjs`** zips the folder into `dist-extension/one-click-themes-extension.zip` using the same dependency-free ZIP writer as the browser packs.
 - **`src/data/themes.js`** is the single source of truth for the themes: region, tagline, motif, seed, 9-colour palette, font trio, and style recipe.
 
 After changing a theme, run `npm run themes` and commit the regenerated files in `public/` so the downloadable artifacts stay in sync with the showcase.
@@ -527,9 +556,19 @@ After changing a theme, run `npm run themes` and commit the regenerated files in
 │   ├── LICENSE.txt                 # generated copy of LICENSE
 │   ├── themes/                     # generated: readable + minified CSS files
 │   └── plugin/                     # generated: vanilla + React plugins
+├── extension/                      # Manifest V3 Chrome extension (load unpacked or zip)
+│   ├── manifest.json
+│   ├── background.js               # service worker: state, CSS injection, shortcut
+│   ├── popup.html / popup.css / popup.js
+│   ├── theme-data.js               # generated registry
+│   ├── LICENSE.txt                 # generated copy of LICENSE
+│   ├── icons/                      # 16/32/48/128 px icons
+│   └── themes/                     # generated: bundled minified CSS files
 ├── scripts/
 │   ├── generate-themes.mjs         # theme CSS generator + minifier
-│   └── generate-plugins.mjs        # plugin generator
+│   ├── generate-plugins.mjs        # plugin generator
+│   ├── generate-extension.mjs      # extension theme/registry/license sync
+│   └── package-extension.mjs       # extension ZIP packager
 └── src/
     ├── main.jsx                    # React root
     ├── App.jsx                     # routing (hash), theme/layout state, Home/Dashboard/Map, footer

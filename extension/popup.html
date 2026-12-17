@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1 Click Themes</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <div>
+          <p class="eyebrow">Chrome extension</p>
+          <h1>1 Click Themes</h1>
+        </div>
+      </header>
+
+      <section class="status-card" aria-live="polite">
+        <div class="status-copy">
+          <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Status</p>
+            <strong id="status-label">Off</strong>
+            <p id="status-note" class="status-note">Choose a theme to turn it on.</p>
+          </div>
+        </div>
+        <button
+          id="toggle"
+          class="switch"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle themes on every web page"
+        >
+          <span></span>
+        </button>
+      </section>
+
+      <section class="active-card">
+        <span id="active-swatches" class="swatches swatches-large" aria-hidden="true"></span>
+        <div class="active-copy">
+          <p class="eyebrow">Selected theme</p>
+          <h2 id="active-name">San Francisco</h2>
+          <p id="active-meta" class="active-meta">United States — Fog rolling under the Golden Gate.</p>
+        </div>
+      </section>
+
+      <section class="library">
+        <div class="library-head">
+          <label for="search">Theme library</label>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search cities or regions"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div id="theme-list" class="theme-list"></div>
+      </section>
+
+      <footer class="footer">
+        <button id="randomize" class="primary" type="button">Surprise me</button>
+        <span id="shortcut" class="shortcut">Ctrl ⇧ Y to toggle</span>
+      </footer>
+
+      <p id="error" class="error" role="alert" hidden></p>
+    </div>
+
+    <script src="theme-data.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

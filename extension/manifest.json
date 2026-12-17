@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "1 Click Themes",
+  "version": "1.0.0",
+  "description": "Apply a city-born 1 Click Theme to any website, then toggle it on or off from the toolbar.",
+  "minimum_chrome_version": "96",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "1 Click Themes",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "commands": {
+    "toggle-themes": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Toggle 1 Click Themes on every web page"
+    }
+  }
+}
