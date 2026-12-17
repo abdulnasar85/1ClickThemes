@@ -13,6 +13,19 @@ Every theme is one standalone stylesheet that styles **bare semantic HTML tags**
 
 ---
 
+## Screenshots
+
+The same showcase in both navigation layouts — the **top bar** keeps navigation in the header, while the **sidebar** moves it into a sticky multilevel column beside the content.
+
+| Top-bar layout | Sidebar layout |
+| --- | --- |
+| ![Chennai theme in the top-bar layout](docs/screenshots/top-bar-chennai.jpg) | ![Beijing theme in the sidebar layout](docs/screenshots/sidebar-beijing.jpg) |
+| ![Dubai theme in the top-bar layout](docs/screenshots/top-bar-dubai.jpg) | ![Rio de Janeiro theme in the sidebar layout](docs/screenshots/sidebar-rio-de-janeiro.jpg) |
+
+Top row: Chennai and Beijing · Bottom row: Dubai and Rio de Janeiro. Every theme keeps its own palette, typography, motif, and tag-only CSS in both layouts.
+
+---
+
 ## Quick start
 
 Requires Node.js 20+ (built and tested with Node 24).
@@ -495,6 +508,8 @@ After changing a theme, run `npm run themes` and commit the regenerated files in
 .
 ├── LICENSE                         # MIT license (source for public/LICENSE.txt)
 ├── README.md
+├── docs/
+│   └── screenshots/                # README previews for both layouts and featured cities
 ├── index.html                      # Vite HTML entry (root mount via src/main.jsx)
 ├── package.json
 ├── vite.config.js
