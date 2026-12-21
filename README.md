@@ -166,7 +166,7 @@ Named exports: `useOneClickTheme` (also default), `THEMES`, `REGIONS`, `DEFAULT_
 `src/library/` is a reusable React component library driven by the same theme metadata as the stylesheets. Components are class-based (`.oct-*`) and receive `--oct-*` custom properties inline, so the distributed theme CSS stays tag-only and untouched.
 
 ```jsx
-import { ThemeProvider, useThemeState, Button, Table, Form } from './library';
+import { ThemeProvider, useThemeState, Button, Card, Badge } from './library';
 
 export default function App() {
   const { theme, setTheme, themes } = useThemeState('san-francisco');
@@ -178,9 +178,12 @@ export default function App() {
           <option key={item.slug} value={item.slug}>{item.name}</option>
         ))}
       </select>
-      <Button theme="kyoto">Save changes</Button>
-      <Table theme="lisbon" columns={columns} rows={rows} />
-      <Form theme="barcelona" fields={fields} />
+
+      <Button>Save changes</Button>
+      <Button theme="kyoto" variant="secondary">Kyoto override</Button>
+      <Card theme="santorini" title="A theme per component">
+        <Badge tone="success">Inherits santorini</Badge>
+      </Card>
     </ThemeProvider>
   );
 }
@@ -188,7 +191,81 @@ export default function App() {
 
 - **Per-component themes** — every component accepts `theme` as a slug or metadata object. Without one it inherits the nearest `ThemeProvider`, or falls back to San Francisco.
 - **Declarative or programmatic** — wrap a subtree in `<ThemeProvider theme={slug}>`, pass `theme` directly to any component, or manage state with `useThemeState()` / `useTheme()`.
+- **Standard React props** — components accept `className`, `style`, standard element attributes and refs where applicable. Interactive controls keep native semantics, focus states and keyboard behavior.
 - **Metadata driven** — tokens come from `src/lib/themeTokens.js` (`themeVariables(theme)`), the same helper used by the CSS generator, so runtime components and generated stylesheets share palette, font, radius, border, shadow, pattern, card and navigation math.
+
+### Using components
+
+`Table` and `Form` show how metadata drives composition:
+
+```jsx
+import { Table, Form } from './library';
+
+const columns = [
+  { key: 'city', label: 'City' },
+  { key: 'region', label: 'Region' },
+  { key: 'visits', label: 'Visits', align: 'right' },
+];
+const rows = [
+  { city: 'Kyoto', region: 'Asia', visits: 128 },
+  { city: 'Lisbon', region: 'Europe', visits: 96 },
+];
+
+const fields = [
+  { name: 'email', label: 'Email', type: 'email', required: true },
+  { name: 'plan', label: 'Plan', type: 'select', options: ['Starter', 'Studio'] },
+  { name: 'notes', label: 'Notes', type: 'textarea', rows: 3 },
+  { name: 'updates', label: 'Product updates', type: 'checkbox', description: 'Monthly note' },
+];
+
+export function Workspace() {
+  return (
+    <>
+      <Table theme="lisbon" columns={columns} rows={rows} caption="Cities" />
+      <Form
+        theme="barcelona"
+        title="Workspace details"
+        fields={fields}
+        columns={2}
+        submitLabel="Save changes"
+        onSubmit={(values) => console.log(values)}
+      />
+    </>
+  );
+}
+```
+
+Other component groups follow the same pattern:
+
+```jsx
+import { useState } from 'react';
+import { Alert, Tabs, Pagination, Modal } from './library';
+
+export function Feedback() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Alert tone="info" title="Heads up" onDismiss={() => setOpen(false)}>
+        Theme tokens are scoped to each component.
+      </Alert>
+
+      <Tabs
+        items={[
+          { id: 'overview', label: 'Overview', content: 'First panel' },
+          { id: 'tokens', label: 'Tokens', content: 'Second panel' },
+        ]}
+      />
+
+      <Pagination pageCount={12} defaultPage={3} onChange={(page) => console.log(page)} />
+
+      <Modal open={open} onClose={() => setOpen(false)} title="Apply this theme?">
+        <p>Native dialog with focus trapping and Escape to close.</p>
+      </Modal>
+    </>
+  );
+}
+```
 
 ### Theme helpers
 

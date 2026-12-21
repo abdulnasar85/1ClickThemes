@@ -120,21 +120,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   };
 
-  const pickScenario = (slug) => {
-    setActiveScenario(slug);
-    go('dashboard');
-  };
-
-  const pickRegion = (region) => {
-    setMapFilter({ type: 'region', value: region });
-    go('map');
-  };
-
-  const pickCity = (city) => {
-    setMapFilter({ type: 'city', value: city });
-    go('map');
-  };
-
   const resetMap = () => setMapFilter({ type: 'all', value: '' });
 
   const mapRows = useMemo(() => filterRecords(RECORDS, mapFilter), [mapFilter]);
@@ -154,12 +139,7 @@ export default function App() {
 
   const navProps = {
     page,
-    activeScenario,
-    mapFilter,
     onNavigate: go,
-    onPickScenario: pickScenario,
-    onPickRegion: pickRegion,
-    onPickCity: pickCity,
   };
 
   const toggleLayout = () => setLayout((current) => (current === 'top' ? 'side' : 'top'));

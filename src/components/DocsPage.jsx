@@ -349,8 +349,10 @@ export default function App() {
               The showcase also exposes a reusable component library from{' '}
               <code>src/library/index.js</code>. Every component accepts a <code>theme</code> prop — a
               theme slug or metadata object — and applies that theme&rsquo;s tokens locally with{' '}
-              <code>ThemeProvider</code>. Mix themes on one page, or drive them from state with{' '}
-              <code>useThemeState</code>. Try every control in the{' '}
+              <code>ThemeProvider</code>. Components without a <code>theme</code> prop inherit the
+              nearest provider (or fall back to San Francisco), and all accept standard element props
+              plus <code>className</code> and <code>style</code>. Mix themes on one page, or drive them
+              from state with <code>useThemeState</code>. Try every control in the{' '}
               <a
                 href="#components"
                 onClick={(event) => {
@@ -374,21 +376,16 @@ export default function App() {
                   semantic elements underneath.
                 </p>
                 <pre>
-                  <code>{`import {
-  ThemeProvider,
-  Button,
-  Table,
-  Form,
-  Badge,
-} from './library';
+                  <code>{`import { ThemeProvider, Button, Card, Badge } from './library';
 
 export default function App() {
   return (
     <ThemeProvider theme="${theme.slug}">
-      <Button theme="kyoto">Save changes</Button>
-      <Badge theme="lisbon" tone="success">Live</Badge>
-      <Table theme="${theme.slug}" columns={columns} rows={rows} />
-      <Form theme="santorini" fields={fields} />
+      <Button>Save changes</Button>
+      <Button theme="kyoto" variant="secondary">Kyoto override</Button>
+      <Card theme="santorini" title="A theme per component">
+        <Badge tone="success">Inherits santorini</Badge>
+      </Card>
     </ThemeProvider>
   );
 }`}</code>
@@ -397,7 +394,46 @@ export default function App() {
             </li>
             <li>
               <article>
-                <span>02 · State</span>
+                <span>02 · Metadata props</span>
+                <h3>Tables and forms from arrays</h3>
+                <p>
+                  <code>Table</code> reads column and row descriptors, while <code>Form</code> builds
+                  labelled inputs, selects, textareas and checkboxes from field metadata. Empty tables
+                  render the <code>empty</code> message automatically.
+                </p>
+                <pre>
+                  <code>{`import { Table, Form } from './library';
+
+const columns = [
+  { key: 'city', label: 'City' },
+  { key: 'region', label: 'Region' },
+  { key: 'visits', label: 'Visits', align: 'right' },
+];
+const rows = [
+  { city: 'Kyoto', region: 'Asia', visits: 128 },
+  { city: 'Lisbon', region: 'Europe', visits: 96 },
+];
+
+const fields = [
+  { name: 'email', label: 'Email', type: 'email', required: true },
+  { name: 'plan', label: 'Plan', type: 'select', options: ['Starter', 'Studio'] },
+  { name: 'notes', label: 'Notes', type: 'textarea', rows: 3 },
+];
+
+<Table theme="lisbon" columns={columns} rows={rows} caption="Cities" />
+<Form
+  theme="barcelona"
+  title="Workspace details"
+  fields={fields}
+  submitLabel="Save changes"
+  onSubmit={(values) => console.log(values)}
+/>`}</code>
+                </pre>
+              </article>
+            </li>
+            <li>
+              <article>
+                <span>03 · State</span>
                 <h3>Switch themes programmatically</h3>
                 <p>
                   <code>useThemeState</code> returns the current slug, resolved theme metadata, tokens,
