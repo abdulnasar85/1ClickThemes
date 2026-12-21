@@ -4,7 +4,7 @@
 
 Every theme is one standalone stylesheet that styles **bare semantic HTML tags** (no classes, no IDs, no attribute or page-specific selectors) through custom properties defined on `html`. Swap one `<link>` and the whole page changes. There is no runtime CSS-in-JS, no framework lock-in, and no build step needed to use a theme.
 
-- **Live showcase** — Home, Dashboard, and an interactive world map, plus a **Docs & downloads** page (`#docs`). It opens with **San Francisco** as the landing theme.
+- **Live showcase** — Home, Dashboard, Map, a **metadata-driven component playground** (`#playground`), and a **Docs & downloads** page (`#docs`). It opens with **San Francisco** as the landing theme.
 - **Themes across six continents** — from San Francisco and New York to Rio de Janeiro and Buenos Aires, Rome and Lisbon, Cairo and Cape Town, Mecca and Tokyo, Sydney and Auckland — each with its own palette, type pairing, surface treatment, navigation style, and SVG motif.
 - **Smooth theme swap** — pick from the grouped `<select>` or hit *Surprise me*; the next stylesheet and its webfonts preload behind the current theme, then cross-fade in via the View Transitions API (instant under reduced motion). The choice is remembered in `localStorage`.
 - **Top bar or multilevel sidebar** — the same navigation adapts, and the layout preference is remembered too.
@@ -158,6 +158,82 @@ Options: `baseUrl` (default `'/'`), `storageKey` (default `'one-click-theme'`), 
 Named exports: `useOneClickTheme` (also default), `THEMES`, `REGIONS`, `DEFAULT_THEME`, `isTheme(slug)`, `normalizeBaseUrl(baseUrl)`, `themeHref(slug, baseUrl)`.
 
 > The React plugin does not listen for cross-tab `storage` events; the vanilla plugin does. Both use the same `localStorage` key by default.
+
+---
+
+## React component library
+
+`src/library/` is a reusable React component library driven by the same theme metadata as the stylesheets. Components are class-based (`.oct-*`) and receive `--oct-*` custom properties inline, so the distributed theme CSS stays tag-only and untouched.
+
+```jsx
+import { ThemeProvider, useThemeState, Button, Table, Form } from './library';
+
+export default function App() {
+  const { theme, setTheme, themes } = useThemeState('san-francisco');
+
+  return (
+    <ThemeProvider theme={theme}>
+      <select value={theme} onChange={(event) => setTheme(event.target.value)}>
+        {themes.map((item) => (
+          <option key={item.slug} value={item.slug}>{item.name}</option>
+        ))}
+      </select>
+      <Button theme="kyoto">Save changes</Button>
+      <Table theme="lisbon" columns={columns} rows={rows} />
+      <Form theme="barcelona" fields={fields} />
+    </ThemeProvider>
+  );
+}
+```
+
+- **Per-component themes** — every component accepts `theme` as a slug or metadata object. Without one it inherits the nearest `ThemeProvider`, or falls back to San Francisco.
+- **Declarative or programmatic** — wrap a subtree in `<ThemeProvider theme={slug}>`, pass `theme` directly to any component, or manage state with `useThemeState()` / `useTheme()`.
+- **Metadata driven** — tokens come from `src/lib/themeTokens.js` (`themeVariables(theme)`), the same helper used by the CSS generator, so runtime components and generated stylesheets share palette, font, radius, border, shadow, pattern, card and navigation math.
+
+### Theme helpers
+
+| Export | Description |
+| --- | --- |
+| `ThemeProvider` | Props: `theme`, `as` (default `div`), plus standard props. Paints the theme background/texture/glow and provides theme context to children. |
+| `useTheme(theme?)` | Returns `{ theme, themeInfo, tokens, themes, regions }` for an explicit theme or the nearest provider. |
+| `useThemeState(initial)` | Returns `{ theme, themeInfo, tokens, setTheme, randomize, themes, regions }`. `setTheme` accepts a slug or updater function; `randomize` picks a different theme. |
+| `resolveTheme(input)` | Resolves a slug or theme metadata object to a known theme entry. |
+| `REGIONS`, `THEMES` | Re-exported from `src/data/themes.js`. |
+
+### Components
+
+All components forward `className`, `style`, standard element attributes and refs where applicable.
+
+| Group | Components and key props |
+| --- | --- |
+| **Actions** | `Button` (`variant`: `primary`/`secondary`/`ghost`/`danger`, `size`: `sm`/`md`/`lg`, `block`, `loading`, `icon`, `iconRight`, `disabled`), `Toolbar` (`align`: `start`/`center`/`end`/`between`) |
+| **Forms** | `Field` (`label`, `hint`, `error`, `required`, `optional`), `Input` (`size`, `prefix`, `suffix`), `Textarea` (`rows`), `Select` (`options`, `placeholder`), `Checkbox` (`label`, `description`), `RadioGroup` (`options`, `name`, `value`/`defaultValue`, `orientation`: `vertical`/`horizontal`), `Form` (`fields`, `values`/`defaultValues`, `onChange(name, value, values)`, `onSubmit(values, event)`, `columns`, `submitLabel`, `cancelLabel`) |
+| **Data display** | `Table` (`columns`, `rows`, `caption`, `footer`, `density`: `comfortable`/`compact`, `striped`, `hover`, `showHeader`, `empty`), `Card` (`eyebrow`, `title`, `description`, `media`, `footer`), `Badge` (`tone`: `accent`/`neutral`/`outline`/`success`/`warning`/`danger`), `Stat` (`label`, `value`, `change`, `trend`: `up`/`down`, `hint`) |
+| **Feedback** | `Alert` (`tone`: `info`/`success`/`warning`/`danger`, `title`, `icon`, `onDismiss`), `EmptyState` (`icon`, `title`, `description`, `action`) |
+| **Navigation** | `Tabs` (`items: [{ id, label, content }]`, `activeId`/`defaultActiveId`, `onChange`, `label`), `Accordion` (`items: [{ id, title, content }]`, `defaultOpenIds`, `allowMultiple`), `Breadcrumbs` (`items: [{ label, href?, onClick? }]`, `separator`), `Pagination` (`page`/`defaultPage`, `pageCount`, `onChange`) |
+| **Layout** | `PageHeader`, `SectionHeader` (`eyebrow`, `title`, `description`, `actions`, `headingLevel`), `Modal` (`open`, `onClose`, `title`, `description`, `footer`, `size`: `sm`/`md`/`lg`) |
+
+`Form` is itself metadata driven: pass an array of field descriptors (`name`, `label`, `type`, `options`, `placeholder`, `hint`, `error`, `rows`, `required`, `colSpan`, `defaultValue`, `defaultChecked`) and it renders `Input`, `Textarea`, `Select`, `Checkbox` or `RadioGroup` controls with validation states and action buttons.
+
+`Table` column descriptors accept `{ key, label, align?, width?, render? }`; `render(row, index)` receives each row for custom cells. Empty tables render an `empty` row spanning all columns.
+
+### Metadata catalog & playground
+
+`src/library/catalog.jsx` defines `COMPONENT_CATALOG` and `COMPONENT_GROUPS`. Each catalog entry holds its id, name, group, description, default props, playground controls (`text`, `textarea`, `number`, `boolean`, `select`, `json`), a live renderer, and a JSX snippet generator.
+
+The **Playground (`#playground`)** reads that catalog to provide:
+
+- Component navigation grouped by Actions, Forms, Data display, Feedback, Navigation and Layout.
+- Prop editors generated from metadata, including live JSON editors for `columns`, `rows`, `fields`, `options` and `items` with validation messages.
+- A preview canvas rendered in a chosen theme, independent of the showcase theme, with theme picker (grouped by region), swatches and *Surprise me*.
+- Generated JSX for the current props plus a copy button, a programmatic `useThemeState` example, and a props reference derived from the same catalog metadata.
+- *Reset props* restores the catalog defaults for the active component.
+
+Use `npm run dev` and open `http://localhost:5173/#playground` to try it.
+
+### Library styles
+
+`src/library/library.css` styles `.oct-*` classes with `--oct-*` variables. It loads once when importing `src/library/index.js`. Because theme stylesheets use only tag selectors, the class-based library rules layer cleanly on top when both are present, and components still render correctly with no global theme stylesheet at all. Interactive components keep native semantics (labels, fieldsets, tablist/tabs, `<details>`, `<dialog>`), keyboard support (arrow keys for tabs, Escape/backdrop dismissal for modal), focus-visible rings and reduced-motion fallbacks.
 
 ---
 
@@ -500,7 +576,8 @@ Each theme also has a style recipe: navigation treatment (`line`, `pill`, `block
 - **Home (`#home`)** — hero for the active theme (San Francisco by default) with its generated SVG motif, quick links (Dashboard, Map, Downloads), and four live cards. The city name is auto-fitted to the space available to it, so it stays on one line without clipping.
 - **Dashboard (`#dashboard`)** — six scenario cards (`button[aria-pressed]`); selecting one updates the summary and the records table below.
 - **Map (`#map`)** — an inline SVG world map with 18 city markers and 6 regional clusters. Select a marker, cluster, or one of the region/city filter buttons to filter the table; a reset button restores all 108 records. On narrow screens the map scrolls horizontally.
-- **Docs (`#docs`)** — download cards, copyable embed snippets (HTML, vanilla plugin, React hook), a complete theme library with live Preview, the markup skeleton and token tables, and the MIT license summary.
+- **Playground (`#playground`)** — a metadata-driven workbench for the React component library. Pick a component, edit typed props (including JSON arrays), preview it in any theme independently of the showcase, copy the generated JSX, and read the props reference generated from the same catalog.
+- **Docs (`#docs`)** — download cards, copyable embed snippets (HTML, vanilla plugin, React hook), React component-library snippets and catalog, a complete theme library with live Preview, the markup skeleton and token tables, and the MIT license summary.
 - **Theme menu** — grouped by region; *Surprise me* picks a different theme; *Sidebar view* toggles the layout.
 - **Smooth theme switching** — `themeTransition.js` preloads the target theme stylesheet and its display/body/accent webfonts while the current theme stays visible, cancels stale preloads when selections change rapidly, then commits the swap through a 220 ms View Transitions cross-fade (or instantly when the API is unavailable or reduced motion is requested). This keeps the showcase smooth without changing the distributed tag-only theme CSS.
 - **Responsive hero title** — `FitTitle` measures the header column and scales the active city name down only when needed. It re-fits on window resize, sidebar toggles, theme changes, and webfont loads; variable fonts with optical sizing are re-measured iteratively so long names never overflow or wrap mid-word. This is a showcase enhancement — the distributed theme CSS remains tag-only and standalone.
@@ -530,7 +607,7 @@ node scripts/generate-themes.mjs                # only the CSS + LICENSE.txt
 node scripts/generate-plugins.mjs               # only the two plugin files
 ```
 
-- **`scripts/generate-themes.mjs`** reads `src/data/themes.js`, builds the shared tag-only stylesheet and each theme's palette/variant layers, writes `public/themes/<slug>.css` and `public/themes/<slug>.min.css`, and copies `LICENSE` → `public/LICENSE.txt`. Edit the shared selectors, variant recipes, or minifier here.
+- **`scripts/generate-themes.mjs`** reads `src/data/themes.js` and the shared token helpers in `src/lib/themeTokens.js`, builds the shared tag-only stylesheet and each theme's palette/variant layers, writes `public/themes/<slug>.css` and `public/themes/<slug>.min.css`, and copies `LICENSE` → `public/LICENSE.txt`. Edit the shared selectors, variant recipes, or minifier here.
 - **`scripts/generate-plugins.mjs`** embeds the theme registry and writes `public/plugin/one-click-themes.js` and `public/plugin/one-click-themes-react.js`. Edit the plugin templates here.
 - **`scripts/generate-extension.mjs`** syncs the minified themes into `extension/themes/`, generates `extension/theme-data.js`, and copies `LICENSE` → `extension/LICENSE.txt`; **`scripts/package-extension.mjs`** zips the folder into `dist-extension/one-click-themes-extension.zip` using the same dependency-free ZIP writer as the browser packs.
 - **`src/data/themes.js`** is the single source of truth for the themes: region, tagline, motif, seed, 9-colour palette, font trio, and style recipe.
@@ -576,6 +653,7 @@ After changing a theme, run `npm run themes` and commit the regenerated files in
     ├── components/
     │   ├── SiteNav.jsx             # top/sidebar multilevel navigation
     │   ├── DocsPage.jsx            # #docs documentation, library, downloads, snippets
+    │   ├── PlaygroundPage.jsx      # #playground metadata-driven component workbench
     │   ├── FitTitle.jsx            # responsive single-line hero city name fitting
     │   ├── Motif.jsx               # per-theme SVG hero artwork
     │   ├── WorldMap.jsx            # interactive SVG map with filters
@@ -585,13 +663,20 @@ After changing a theme, run `npm run themes` and commit the regenerated files in
     ├── data/
     │   ├── themes.js               # theme registry, regions, font stacks
     │   └── mock.js                 # 108 mock records, 6 scenarios, map filters
+    ├── library/
+    │   ├── index.js                # public exports (also imports library.css)
+    │   ├── ThemeProvider.jsx       # ThemeProvider, useTheme, useThemeState
+    │   ├── components.jsx          # Button, inputs, Form, Table, Card, Tabs, Modal, …
+    │   ├── catalog.jsx             # component metadata, controls, renderers, snippets
+    │   └── library.css             # class-based .oct-* component styles
     └── lib/
+        ├── themeTokens.js          # shared token math + --oct-* variables
         ├── themeTransition.js      # stylesheet/font preloading + View Transitions swap
         ├── zip.js                  # dependency-free ZIP writer (STORE method)
         └── downloads.js            # asset URLs, embed snippets, pack builders
 ```
 
-The showcase is a client-side app: hash routes (`#home`, `#dashboard`, `#map`, `#docs`) need no server rewrites. `dist/` is fully static and can be hosted on any static host or CDN.
+The showcase is a client-side app: hash routes (`#home`, `#dashboard`, `#map`, `#playground`, `#docs`) need no server rewrites. `dist/` is fully static and can be hosted on any static host or CDN.
 
 ---
 

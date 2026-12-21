@@ -7,15 +7,17 @@ import Motif from './components/Motif.jsx';
 import DataTable from './components/DataTable.jsx';
 import WorldMap from './components/WorldMap.jsx';
 import DocsPage from './components/DocsPage.jsx';
+import PlaygroundPage from './components/PlaygroundPage.jsx';
 import FitTitle from './components/FitTitle.jsx';
 import { preloadThemeFonts, runThemeTransition, themeStylesheetHref } from './lib/themeTransition.js';
 import { assetPath } from './lib/downloads.js';
 
-const PAGE_HASHES = ['home', 'dashboard', 'map', 'docs'];
+const PAGE_HASHES = ['home', 'dashboard', 'map', 'playground', 'docs'];
 const PAGE_TITLES = {
   home: 'Home',
   dashboard: 'Dashboard',
   map: 'Map',
+  playground: 'Playground',
   docs: 'Docs & downloads',
 };
 
@@ -399,7 +401,9 @@ export default function App() {
         </main>
       )}
 
-      {page === 'docs' && <DocsPage theme={theme} onPreview={setSelectedSlug} />}
+      {page === 'playground' && <PlaygroundPage initialTheme={theme.slug} />}
+
+      {page === 'docs' && <DocsPage theme={theme} onPreview={setSelectedSlug} onNavigate={go} />}
 
       <footer>
         <p>

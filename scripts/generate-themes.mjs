@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { THEMES } from '../src/data/themes.js';
+import { rgba, themeTokens } from '../src/lib/themeTokens.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = join(__dirname, '..', 'public');
@@ -57,71 +58,6 @@ function minifyCss(css) {
   }
 
   return out.trim();
-}
-
-function hexToRgb(hex) {
-  const clean = hex.replace('#', '');
-  const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
-  return {
-    r: parseInt(full.slice(0, 2), 16),
-    g: parseInt(full.slice(2, 4), 16),
-    b: parseInt(full.slice(4, 6), 16),
-  };
-}
-
-const rgba = (hex, alpha) => {
-  const { r, g, b } = hexToRgb(hex);
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-};
-
-function luminance(hex) {
-  const { r, g, b } = hexToRgb(hex);
-  const channel = (value) => {
-    const v = value / 255;
-    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-}
-
-function textureFor(texture, p, light) {
-  const textA = light ? 0.12 : 0.14;
-  const accentA = light ? 0.1 : 0.12;
-  const accent2A = light ? 0.09 : 0.1;
-  const starA = light ? 0.28 : 0.55;
-  switch (texture) {
-    case 'dots':
-      return {
-        image: `radial-gradient(circle at 1px 1px, ${rgba(p.text, textA)} 1px, transparent 1.7px)`,
-        size: '22px 22px',
-      };
-    case 'grid':
-      return {
-        image: `linear-gradient(${rgba(p.text, light ? 0.065 : 0.07)} 1px, transparent 1px), linear-gradient(90deg, ${rgba(p.text, light ? 0.065 : 0.07)} 1px, transparent 1px)`,
-        size: '46px 46px',
-      };
-    case 'contour':
-      return {
-        image: `repeating-radial-gradient(circle at 84% 10%, transparent 0 28px, ${rgba(p.accent, accentA)} 29px 30px, transparent 31px 58px)`,
-        size: 'auto',
-      };
-    case 'stars':
-      return {
-        image: `radial-gradient(circle at 20% 30%, ${rgba(p.text, starA)} 0 1.2px, transparent 1.8px), radial-gradient(circle at 72% 14%, ${rgba(p.text, starA)} 0 1px, transparent 1.6px), radial-gradient(circle at 44% 74%, ${rgba(p.accent2, starA)} 0 1.3px, transparent 2px), radial-gradient(circle at 86% 62%, ${rgba(p.text, starA * 0.7)} 0 1px, transparent 1.6px), radial-gradient(circle at 8% 88%, ${rgba(p.text, starA * 0.6)} 0 1.1px, transparent 1.7px)`,
-        size: '280px 280px',
-      };
-    case 'stripes':
-      return {
-        image: `repeating-linear-gradient(135deg, transparent 0 19px, ${rgba(p.accent, accentA)} 20px 21px)`,
-        size: 'auto',
-      };
-    case 'waves':
-      return {
-        image: `repeating-radial-gradient(circle at 50% 118%, transparent 0 38px, ${rgba(p.accent, accentA)} 39px 40px, transparent 41px 78px)`,
-        size: 'auto',
-      };
-    default:
-      return { image: 'none', size: 'auto' };
-  }
 }
 
 function navVariant(nav) {
@@ -293,23 +229,7 @@ article { border-left: .5rem solid var(--accent); }
 function buildCss(theme) {
   const p = theme.palette;
   const s = theme.style;
-  const light = luminance(p.bg) > 0.42;
-  const pattern = textureFor(s.texture, p, light);
-  const glow = light
-    ? `radial-gradient(55rem 38rem at 8% -8%, ${rgba(p.accent, 0.12)}, transparent 60%), radial-gradient(46rem 32rem at 100% 12%, ${rgba(p.accent2, 0.11)}, transparent 58%)`
-    : `radial-gradient(55rem 38rem at 8% -8%, ${rgba(p.accent, 0.18)}, transparent 60%), radial-gradient(46rem 32rem at 100% 12%, ${rgba(p.accent2, 0.13)}, transparent 58%)`;
-
-  const softShadow =
-    s.shadow === 'hard'
-      ? `7px 7px 0 ${rgba(p.accent, light ? 0.3 : 0.38)}`
-      : s.shadow === 'glow'
-        ? `0 0 36px ${rgba(p.accent, light ? 0.22 : 0.28)}`
-        : s.shadow === 'none'
-          ? 'none'
-          : light
-            ? '0 18px 42px rgba(40, 28, 16, .13)'
-            : '0 20px 48px rgba(0, 0, 0, .34)';
-  const hardShadow = s.shadow === 'none' ? 'none' : `6px 6px 0 ${rgba(p.accent, light ? 0.42 : 0.5)}`;
+  const { light, pattern, glow, softShadow, hardShadow } = themeTokens(theme);
 
   return `/*! 1 Click Themes Factory — ${theme.name} (${theme.region}) | MIT License | see LICENSE */
 /* Palette, typography, shape, texture and motif tokens live on html.

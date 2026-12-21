@@ -1,4 +1,5 @@
 import { REGIONS, THEMES } from '../data/themes.js';
+import { COMPONENT_CATALOG } from '../library/catalog.jsx';
 import CopyButton from './CopyButton.jsx';
 import DownloadButton from './DownloadButton.jsx';
 import {
@@ -93,7 +94,7 @@ function buildTokenRows(theme) {
   ];
 }
 
-export default function DocsPage({ theme, onPreview }) {
+export default function DocsPage({ theme, onPreview, onNavigate }) {
   const root = siteRootUrl();
   const cssUrl = `${root}themes/${theme.slug}.min.css`;
   const pluginUrl = `${root}plugin/one-click-themes.js`;
@@ -337,6 +338,116 @@ export default function App() {
                   </tr>
                 );
               })}
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <header>
+            <h2>React component library</h2>
+            <p>
+              The showcase also exposes a reusable component library from{' '}
+              <code>src/library/index.js</code>. Every component accepts a <code>theme</code> prop — a
+              theme slug or metadata object — and applies that theme&rsquo;s tokens locally with{' '}
+              <code>ThemeProvider</code>. Mix themes on one page, or drive them from state with{' '}
+              <code>useThemeState</code>. Try every control in the{' '}
+              <a
+                href="#playground"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onNavigate?.('playground');
+                }}
+              >
+                metadata-driven playground
+              </a>
+              .
+            </p>
+          </header>
+          <ul>
+            <li>
+              <article>
+                <span>01 · Import</span>
+                <h3>Components with a theme prop</h3>
+                <p>
+                  Add the library CSS once, then import the components and theme helpers directly from{' '}
+                  <code>src/library</code>. Components scale with the surrounding container and keep
+                  semantic elements underneath.
+                </p>
+                <pre>
+                  <code>{`import {
+  ThemeProvider,
+  Button,
+  Table,
+  Form,
+  Badge,
+} from './library';
+
+export default function App() {
+  return (
+    <ThemeProvider theme="${theme.slug}">
+      <Button theme="kyoto">Save changes</Button>
+      <Badge theme="lisbon" tone="success">Live</Badge>
+      <Table theme="${theme.slug}" columns={columns} rows={rows} />
+      <Form theme="santorini" fields={fields} />
+    </ThemeProvider>
+  );
+}`}</code>
+                </pre>
+              </article>
+            </li>
+            <li>
+              <article>
+                <span>02 · State</span>
+                <h3>Switch themes programmatically</h3>
+                <p>
+                  <code>useThemeState</code> returns the current slug, resolved theme metadata, tokens,
+                  and helpers to set or randomize the theme. Pass the slug to any component or to{' '}
+                  <code>ThemeProvider</code>.
+                </p>
+                <pre>
+                  <code>{`import { useThemeState, ThemeProvider, Button } from './library';
+
+export default function ThemeSwitcher() {
+  const { theme, setTheme, randomize, themes } = useThemeState('${theme.slug}');
+
+  return (
+    <ThemeProvider theme={theme}>
+      <select value={theme} onChange={(e) => setTheme(e.target.value)}>
+        {themes.map((item) => (
+          <option key={item.slug} value={item.slug}>
+            {item.name}
+          </option>
+        ))}
+      </select>
+      <Button onClick={randomize}>Surprise me</Button>
+    </ThemeProvider>
+  );
+}`}</code>
+                </pre>
+              </article>
+            </li>
+          </ul>
+          <table>
+            <caption>
+              Component catalog · {COMPONENT_CATALOG.length} metadata-driven components
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Component</th>
+                <th scope="col">Group</th>
+                <th scope="col">What it provides</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPONENT_CATALOG.map((entry) => (
+                <tr key={entry.id}>
+                  <td>
+                    <code>{entry.name}</code>
+                  </td>
+                  <td>{entry.group}</td>
+                  <td>{entry.description}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </section>

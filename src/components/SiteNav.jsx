@@ -46,6 +46,11 @@ export default function SiteNav({ page, activeScenario, mapFilter, onNavigate, o
           </a>
         </li>
         <li>
+          <a href="#playground" onClick={prevent(() => onNavigate('playground'))}>
+            {page === 'playground' ? <mark>Playground</mark> : 'Playground'}
+          </a>
+        </li>
+        <li>
           <a href="#docs" onClick={prevent(() => onNavigate('docs'))}>
             {page === 'docs' ? <mark>Docs</mark> : 'Docs'}
           </a>
