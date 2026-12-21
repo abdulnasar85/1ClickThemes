@@ -7,7 +7,7 @@ import {
   ThemeProvider,
 } from '../library/index.js';
 import CopyButton from './CopyButton.jsx';
-import './PlaygroundPage.css';
+import './ComponentsPage.css';
 
 const DEFAULT_VALUES = Object.fromEntries(
   COMPONENT_CATALOG.map((entry) => [entry.id, structuredClone(entry.defaults)]),
@@ -21,7 +21,7 @@ function jsonKey(componentId, prop) {
   return `${componentId}:${prop}`;
 }
 
-export default function PlaygroundPage({ initialTheme = 'san-francisco' }) {
+export default function ComponentsPage({ initialTheme = 'san-francisco' }) {
   const [activeId, setActiveId] = useState(COMPONENT_CATALOG[0].id);
   const [themeSlug, setThemeSlug] = useState(() =>
     THEME_BY_SLUG.has(initialTheme) ? initialTheme : THEMES[0].slug,
@@ -90,12 +90,12 @@ export default function PlaygroundPage({ initialTheme = 'san-francisco' }) {
 
   const renderControl = (control) => {
     const key = jsonKey(active.id, control.prop);
-    const inputId = `playground-${active.id}-${control.prop}`;
+    const inputId = `components-${active.id}-${control.prop}`;
     const value = props[control.prop];
 
     if (control.type === 'boolean') {
       return (
-        <label className="playground-control playground-control--switch" key={control.prop} htmlFor={inputId}>
+        <label className="components-control components-control--switch" key={control.prop} htmlFor={inputId}>
           <input
             id={inputId}
             type="checkbox"
@@ -110,8 +110,8 @@ export default function PlaygroundPage({ initialTheme = 'san-francisco' }) {
 
     if (control.type === 'select') {
       return (
-        <label className="playground-control" key={control.prop} htmlFor={inputId}>
-          <span className="playground-control__label">{control.label}</span>
+        <label className="components-control" key={control.prop} htmlFor={inputId}>
+          <span className="components-control__label">{control.label}</span>
           <select
             id={inputId}
             value={String(value ?? '')}
@@ -136,11 +136,11 @@ export default function PlaygroundPage({ initialTheme = 'san-francisco' }) {
       const raw = jsonDrafts[key] ?? JSON.stringify(value, null, 2);
       const error = jsonErrors[key];
       return (
-        <label className="playground-control" key={control.prop} htmlFor={inputId}>
-          <span className="playground-control__label">{control.label}</span>
+        <label className="components-control" key={control.prop} htmlFor={inputId}>
+          <span className="components-control__label">{control.label}</span>
           <textarea
             id={inputId}
-            className="playground-control__json"
+            className="components-control__json"
             rows={7}
             value={raw}
             spellCheck="false"
@@ -148,7 +148,7 @@ export default function PlaygroundPage({ initialTheme = 'san-francisco' }) {
             aria-invalid={error ? 'true' : undefined}
           />
           {error ? (
-            <small className="playground-control__error" role="alert">
+            <small className="components-control__error" role="alert">
               {error}
             </small>
           ) : (
@@ -160,8 +160,8 @@ export default function PlaygroundPage({ initialTheme = 'san-francisco' }) {
 
     if (control.type === 'textarea') {
       return (
-        <label className="playground-control" key={control.prop} htmlFor={inputId}>
-          <span className="playground-control__label">{control.label}</span>
+        <label className="components-control" key={control.prop} htmlFor={inputId}>
+          <span className="components-control__label">{control.label}</span>
           <textarea
             id={inputId}
             rows={3}
@@ -175,8 +175,8 @@ export default function PlaygroundPage({ initialTheme = 'san-francisco' }) {
 
     if (control.type === 'number') {
       return (
-        <label className="playground-control" key={control.prop} htmlFor={inputId}>
-          <span className="playground-control__label">{control.label}</span>
+        <label className="components-control" key={control.prop} htmlFor={inputId}>
+          <span className="components-control__label">{control.label}</span>
           <input
             id={inputId}
             type="number"
@@ -189,8 +189,8 @@ export default function PlaygroundPage({ initialTheme = 'san-francisco' }) {
     }
 
     return (
-      <label className="playground-control" key={control.prop} htmlFor={inputId}>
-        <span className="playground-control__label">{control.label}</span>
+      <label className="components-control" key={control.prop} htmlFor={inputId}>
+        <span className="components-control__label">{control.label}</span>
         <input
           id={inputId}
           type="text"
@@ -206,12 +206,12 @@ export default function PlaygroundPage({ initialTheme = 'san-francisco' }) {
     <main>
       <section>
         <header>
-          <p>Component library · Metadata-driven playground</p>
+          <p>Component library · Metadata-driven workbench</p>
           <h1>Build with every city</h1>
           <p>
             Reusable React components that take a <code>theme</code> prop. Every color, font, radius,
             shadow, texture and display treatment is derived from the same metadata that generates the
-            standalone theme CSS. Change props in the playground, or switch the preview theme without
+            standalone theme CSS. Change props in the workbench, or switch the preview theme without
             touching the rest of the page.
           </p>
           <p>
@@ -223,20 +223,20 @@ export default function PlaygroundPage({ initialTheme = 'san-francisco' }) {
           </p>
         </header>
 
-        <section className="playground-board" aria-label="Component playground">
+        <section className="components-board" aria-label="Component workbench">
           <header>
-            <h2>Playground</h2>
+            <h2>Components</h2>
             <p role="status">
               Previewing <mark>{active.name}</mark> in <mark>{themeInfo.name}</mark> · {themeInfo.region}
             </p>
           </header>
 
-          <div className="playground-layout">
-            <nav className="playground-components" aria-label="Component list">
+          <div className="components-layout">
+            <nav className="components-nav" aria-label="Component list">
               {COMPONENT_GROUPS.map((group) => {
                 const entries = COMPONENT_CATALOG.filter((entry) => entry.group === group.id);
                 return (
-                  <div className="playground-group" key={group.id}>
+                  <div className="components-group" key={group.id}>
                     <h3>{group.label}</h3>
                     <ul>
                       {entries.map((entry) => {
@@ -260,8 +260,8 @@ export default function PlaygroundPage({ initialTheme = 'san-francisco' }) {
               })}
             </nav>
 
-            <div className="playground-stage">
-              <div className="playground-theme-bar">
+            <div className="components-stage">
+              <div className="components-theme-bar">
                 <label>
                   Preview theme
                   <select
@@ -283,33 +283,33 @@ export default function PlaygroundPage({ initialTheme = 'san-francisco' }) {
                 <button type="button" onClick={randomizeTheme}>
                   Surprise me
                 </button>
-                <span className="playground-theme-name">
+                <span className="components-theme-name">
                   {themeInfo.name} · {themeInfo.region}
                 </span>
-                <span className="playground-swatches" aria-hidden="true">
+                <span className="components-swatches" aria-hidden="true">
                   {SWATCH_KEYS.map((key) => (
                     <span key={key} style={{ backgroundColor: themeInfo.palette[key] }} />
                   ))}
                 </span>
               </div>
 
-              <div className="playground-preview">
-                <ThemeProvider theme={themeSlug} className="playground-canvas">
-                  <div className="playground-preview-inner">
+              <div className="components-preview">
+                <ThemeProvider theme={themeSlug} className="components-canvas">
+                  <div className="components-preview-inner">
                     {active.render({ ...props, theme: themeSlug })}
                   </div>
                 </ThemeProvider>
               </div>
 
-              <p className="playground-tagline">{themeInfo.tagline}</p>
+              <p className="components-tagline">{themeInfo.tagline}</p>
             </div>
 
-            <aside className="playground-controls" aria-label={`${active.name} properties`}>
+            <aside className="components-controls" aria-label={`${active.name} properties`}>
               <header>
                 <h3>{active.name} props</h3>
                 <p>{active.description}</p>
               </header>
-              <div className="playground-control-list">{active.controls.map(renderControl)}</div>
+              <div className="components-control-list">{active.controls.map(renderControl)}</div>
               <footer>
                 <button type="button" onClick={resetActive}>
                   Reset props
@@ -319,7 +319,7 @@ export default function PlaygroundPage({ initialTheme = 'san-francisco' }) {
           </div>
         </section>
 
-        <section className="playground-code" aria-label="Generated code">
+        <section className="components-code" aria-label="Generated code">
           <header>
             <h2>Copy the JSX</h2>
             <p>
@@ -327,7 +327,7 @@ export default function PlaygroundPage({ initialTheme = 'san-francisco' }) {
               slug (or full theme metadata object) so you can switch themes declaratively or from state.
             </p>
           </header>
-          <div className="playground-code-grid">
+          <div className="components-code-grid">
             <article>
               <span>Generated · {active.name}</span>
               <h3>{themeInfo.name} example</h3>
@@ -363,11 +363,11 @@ export default function Toolbar() {
           </div>
         </section>
 
-        <section className="playground-props" aria-label="Component props reference">
+        <section className="components-props" aria-label="Component props reference">
           <header>
             <h2>{active.name} props</h2>
             <p>
-              Metadata drives both this reference and the playground controls. Every component accepts
+              Metadata drives both this reference and the workbench controls. Every component accepts
               a <code>theme</code> prop plus standard element props.
             </p>
           </header>

@@ -1,8 +1,8 @@
-/* Component playground layout. Uses the app theme's --surface/--line/--accent
+/* Components page layout. Uses the app theme's --surface/--line/--accent
    tokens for the surrounding UI while the preview canvas paints its own
    --oct-* theme tokens. */
 
-.playground-board {
+.components-board {
   display: grid;
   gap: 1rem;
   margin: 0;
@@ -13,7 +13,7 @@
   box-shadow: var(--shadow-soft);
 }
 
-.playground-board > header {
+.components-board > header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -23,25 +23,25 @@
   padding: 0;
 }
 
-.playground-board > header h2 {
+.components-board > header h2 {
   margin: 0;
   font-size: clamp(1.25rem, 2.4vw, 1.8rem);
 }
 
-.playground-board > header p {
+.components-board > header p {
   margin: 0;
   font-size: 0.8rem;
 }
 
-.playground-layout {
+.components-layout {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr) 280px;
   gap: 1rem;
   align-items: start;
 }
 
-.playground-components,
-.playground-controls {
+.components-nav,
+.components-controls {
   display: grid;
   gap: 0.65rem;
   align-content: start;
@@ -51,19 +51,19 @@
   border-radius: var(--radius-sm);
 }
 
-.playground-components {
+.components-nav {
   position: sticky;
   top: 5.4rem;
   max-height: calc(100svh - 6rem);
   overflow-y: auto;
 }
 
-.playground-group {
+.components-group {
   display: grid;
   gap: 0.25rem;
 }
 
-.playground-group h3 {
+.components-group h3 {
   margin: 0;
   padding: 0;
   color: var(--muted);
@@ -75,7 +75,7 @@
   text-transform: uppercase;
 }
 
-.playground-group ul {
+.components-group ul {
   display: grid;
   gap: 0.1rem;
   margin: 0;
@@ -83,12 +83,12 @@
   list-style: none;
 }
 
-.playground-group li {
+.components-group li {
   margin: 0;
   padding: 0;
 }
 
-.playground-components button {
+.components-nav button {
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -109,26 +109,26 @@
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
-.playground-components button:hover {
+.components-nav button:hover {
   background: color-mix(in srgb, var(--accent) 10%, transparent);
   color: var(--accent);
   border-color: transparent;
   transform: none;
 }
 
-.playground-components button.is-active {
+.components-nav button.is-active {
   background: var(--accent);
   color: var(--on-accent);
   border-color: var(--accent);
 }
 
-.playground-stage {
+.components-stage {
   display: grid;
   gap: 0.55rem;
   min-width: 0;
 }
 
-.playground-theme-bar {
+.components-theme-bar {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -136,7 +136,7 @@
   min-width: 0;
 }
 
-.playground-theme-bar label {
+.components-theme-bar label {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -149,19 +149,19 @@
   text-transform: uppercase;
 }
 
-.playground-theme-bar select {
+.components-theme-bar select {
   max-width: 12rem;
   padding: 0.38rem 1.7rem 0.38rem 0.55rem;
   font-size: 0.76rem;
   background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
 }
 
-.playground-theme-bar > button {
+.components-theme-bar > button {
   padding: 0.4rem 0.65rem;
   font-size: 0.6rem;
 }
 
-.playground-theme-name {
+.components-theme-name {
   color: var(--text);
   font-family: var(--font-accent);
   font-size: 0.62rem;
@@ -170,14 +170,14 @@
   text-transform: uppercase;
 }
 
-.playground-swatches {
+.components-swatches {
   display: inline-flex;
   align-items: center;
   gap: 3px;
   margin-left: auto;
 }
 
-.playground-swatches span {
+.components-swatches span {
   display: block;
   width: 0.82rem;
   height: 0.82rem;
@@ -185,12 +185,12 @@
   border-radius: 50%;
 }
 
-.playground-preview {
+.components-preview {
   display: grid;
   min-width: 0;
 }
 
-.playground-canvas {
+.components-canvas {
   width: 100%;
   min-height: 21rem;
   display: grid;
@@ -202,30 +202,30 @@
   overflow: hidden;
 }
 
-.playground-preview-inner {
+.components-preview-inner {
   width: 100%;
   max-width: 58rem;
   min-width: 0;
 }
 
-.playground-canvas ::selection {
+.components-canvas ::selection {
   background: var(--oct-accent);
   color: var(--oct-on-accent);
 }
 
-.playground-tagline {
+.components-tagline {
   margin: 0;
   color: var(--muted);
   font-size: 0.76rem;
   line-height: 1.45;
 }
 
-.playground-controls > header {
+.components-controls > header {
   display: grid;
   gap: 0.2rem;
 }
 
-.playground-controls h3 {
+.components-controls h3 {
   margin: 0;
   color: var(--text);
   font-family: var(--font-display);
@@ -233,25 +233,25 @@
   line-height: 1.05;
 }
 
-.playground-controls header p {
+.components-controls header p {
   margin: 0;
   color: var(--muted);
   font-size: 0.76rem;
   line-height: 1.45;
 }
 
-.playground-control-list {
+.components-control-list {
   display: grid;
   gap: 0.55rem;
 }
 
-.playground-control {
+.components-control {
   display: grid;
   gap: 0.22rem;
   min-width: 0;
 }
 
-.playground-control__label {
+.components-control__label {
   color: var(--muted);
   font-family: var(--font-accent);
   font-size: 0.58rem;
@@ -260,10 +260,10 @@
   text-transform: uppercase;
 }
 
-.playground-control input[type='text'],
-.playground-control input[type='number'],
-.playground-control select,
-.playground-control textarea {
+.components-control input[type='text'],
+.components-control input[type='number'],
+.components-control select,
+.components-control textarea {
   width: 100%;
   max-width: none;
   margin: 0;
@@ -278,7 +278,7 @@
   line-height: 1.4;
 }
 
-.playground-control select {
+.components-control select {
   padding-right: 1.7rem;
   background-image:
     linear-gradient(45deg, transparent 50%, var(--accent) 50%),
@@ -290,12 +290,12 @@
   background-repeat: no-repeat;
 }
 
-.playground-control textarea {
+.components-control textarea {
   resize: vertical;
   min-height: 3.4rem;
 }
 
-.playground-control__json {
+.components-control__json {
   font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace !important;
   font-size: 0.7rem !important;
   line-height: 1.45 !important;
@@ -303,29 +303,29 @@
   tab-size: 2;
 }
 
-.playground-control input:focus,
-.playground-control select:focus,
-.playground-control textarea:focus {
+.components-control input:focus,
+.components-control select:focus,
+.components-control textarea:focus {
   border-color: var(--accent);
   outline: 2px solid color-mix(in srgb, var(--accent) 30%, transparent);
   outline-offset: 1px;
 }
 
-.playground-control textarea[aria-invalid='true'] {
+.components-control textarea[aria-invalid='true'] {
   border-color: #e05a4f;
 }
 
-.playground-control small {
+.components-control small {
   color: var(--muted);
   font-size: 0.67rem;
   line-height: 1.4;
 }
 
-.playground-control__error {
+.components-control__error {
   color: #e05a4f !important;
 }
 
-.playground-control--switch {
+.components-control--switch {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
@@ -337,55 +337,55 @@
   cursor: pointer;
 }
 
-.playground-control--switch input {
+.components-control--switch input {
   width: 0.95rem;
   height: 0.95rem;
   margin: 0;
   accent-color: var(--accent);
 }
 
-.playground-control--switch span {
+.components-control--switch span {
   color: var(--text);
   font-size: 0.78rem;
   font-weight: 500;
 }
 
-.playground-control--switch small {
+.components-control--switch small {
   flex-basis: 100%;
 }
 
-.playground-controls > footer,
-.playground-code article footer {
+.components-controls > footer,
+.components-code article footer {
   display: flex;
   justify-content: flex-end;
   gap: 0.45rem;
 }
 
-.playground-controls > footer button {
+.components-controls > footer button {
   width: 100%;
   padding: 0.42rem 0.6rem;
   font-size: 0.6rem;
 }
 
-.playground-code {
+.components-code {
   display: grid;
   gap: 1rem;
 }
 
-.playground-code > header {
+.components-code > header {
   display: grid;
   gap: 0.35rem;
   margin: 0;
   padding: 0;
 }
 
-.playground-code-grid {
+.components-code-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 
-.playground-code-grid article {
+.components-code-grid article {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -398,7 +398,7 @@
   box-shadow: var(--shadow-soft);
 }
 
-.playground-code-grid article > span {
+.components-code-grid article > span {
   color: var(--accent);
   font-family: var(--font-accent);
   font-size: 0.6rem;
@@ -407,12 +407,12 @@
   text-transform: uppercase;
 }
 
-.playground-code-grid h3 {
+.components-code-grid h3 {
   margin: 0;
   font-size: 1.2rem;
 }
 
-.playground-code-grid pre {
+.components-code-grid pre {
   max-height: 23rem;
   margin: 0;
   padding: 0.85rem;
@@ -428,26 +428,26 @@
   white-space: pre;
 }
 
-.playground-code-grid code {
+.components-code-grid code {
   font: inherit;
   background: transparent;
   color: inherit;
   padding: 0;
 }
 
-.playground-props {
+.components-props {
   display: grid;
   gap: 0.8rem;
 }
 
-.playground-props > header {
+.components-props > header {
   display: grid;
   gap: 0.35rem;
   margin: 0;
   padding: 0;
 }
 
-.playground-props > table {
+.components-props > table {
   width: 100%;
   margin: 0;
   border-collapse: collapse;
@@ -458,13 +458,13 @@
   box-shadow: var(--shadow-soft);
 }
 
-.playground-props > table caption {
+.components-props > table caption {
   padding: 0.65rem 0.8rem;
   text-align: left;
 }
 
-.playground-props > table th,
-.playground-props > table td {
+.components-props > table th,
+.components-props > table td {
   padding: 0.6rem 0.8rem;
   text-align: left;
   vertical-align: top;
@@ -473,7 +473,7 @@
   line-height: 1.45;
 }
 
-.playground-props > table th {
+.components-props > table th {
   background: var(--surface-2);
   font-family: var(--font-accent);
   font-size: 0.6rem;
@@ -481,58 +481,58 @@
   text-transform: uppercase;
 }
 
-.playground-props > table tr:last-child td {
+.components-props > table tr:last-child td {
   border-bottom: 0;
 }
 
-.playground-props > table code {
+.components-props > table code {
   white-space: nowrap;
 }
 
 @media (max-width: 1180px) {
-  .playground-layout {
+  .components-layout {
     grid-template-columns: 170px minmax(0, 1fr);
   }
 
-  .playground-controls {
+  .components-controls {
     grid-column: 1 / -1;
   }
 
-  .playground-control-list {
+  .components-control-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 820px) {
-  .playground-layout {
+  .components-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .playground-components {
+  .components-nav {
     position: static;
     max-height: none;
   }
 
-  .playground-components {
+  .components-nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .playground-controls {
+  .components-controls {
     grid-column: auto;
   }
 
-  .playground-code-grid {
+  .components-code-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 560px) {
-  .playground-components,
-  .playground-control-list {
+  .components-nav,
+  .components-control-list {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .playground-swatches {
+  .components-swatches {
     margin-left: 0;
   }
 }

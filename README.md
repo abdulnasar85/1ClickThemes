@@ -4,7 +4,7 @@
 
 Every theme is one standalone stylesheet that styles **bare semantic HTML tags** (no classes, no IDs, no attribute or page-specific selectors) through custom properties defined on `html`. Swap one `<link>` and the whole page changes. There is no runtime CSS-in-JS, no framework lock-in, and no build step needed to use a theme.
 
-- **Live showcase** — Home, Dashboard, Map, a **metadata-driven component playground** (`#playground`), and a **Docs & downloads** page (`#docs`). It opens with **San Francisco** as the landing theme.
+- **Live showcase** — Home, Dashboard, Map, a **metadata-driven component workbench** (`#components`), and a **Docs & downloads** page (`#docs`). It opens with **San Francisco** as the landing theme.
 - **Themes across six continents** — from San Francisco and New York to Rio de Janeiro and Buenos Aires, Rome and Lisbon, Cairo and Cape Town, Mecca and Tokyo, Sydney and Auckland — each with its own palette, type pairing, surface treatment, navigation style, and SVG motif.
 - **Smooth theme swap** — pick from the grouped `<select>` or hit *Surprise me*; the next stylesheet and its webfonts preload behind the current theme, then cross-fade in via the View Transitions API (instant under reduced motion). The choice is remembered in `localStorage`.
 - **Top bar or multilevel sidebar** — the same navigation adapts, and the layout preference is remembered too.
@@ -217,11 +217,11 @@ All components forward `className`, `style`, standard element attributes and ref
 
 `Table` column descriptors accept `{ key, label, align?, width?, render? }`; `render(row, index)` receives each row for custom cells. Empty tables render an `empty` row spanning all columns.
 
-### Metadata catalog & playground
+### Metadata catalog & components page
 
-`src/library/catalog.jsx` defines `COMPONENT_CATALOG` and `COMPONENT_GROUPS`. Each catalog entry holds its id, name, group, description, default props, playground controls (`text`, `textarea`, `number`, `boolean`, `select`, `json`), a live renderer, and a JSX snippet generator.
+`src/library/catalog.jsx` defines `COMPONENT_CATALOG` and `COMPONENT_GROUPS`. Each catalog entry holds its id, name, group, description, default props, workbench controls (`text`, `textarea`, `number`, `boolean`, `select`, `json`), a live renderer, and a JSX snippet generator.
 
-The **Playground (`#playground`)** reads that catalog to provide:
+The **Components page (`#components`)** reads that catalog to provide:
 
 - Component navigation grouped by Actions, Forms, Data display, Feedback, Navigation and Layout.
 - Prop editors generated from metadata, including live JSON editors for `columns`, `rows`, `fields`, `options` and `items` with validation messages.
@@ -229,7 +229,7 @@ The **Playground (`#playground`)** reads that catalog to provide:
 - Generated JSX for the current props plus a copy button, a programmatic `useThemeState` example, and a props reference derived from the same catalog metadata.
 - *Reset props* restores the catalog defaults for the active component.
 
-Use `npm run dev` and open `http://localhost:5173/#playground` to try it.
+Use `npm run dev` and open `http://localhost:5173/#components` to try it.
 
 ### Library styles
 
@@ -576,7 +576,7 @@ Each theme also has a style recipe: navigation treatment (`line`, `pill`, `block
 - **Home (`#home`)** — hero for the active theme (San Francisco by default) with its generated SVG motif, quick links (Dashboard, Map, Downloads), and four live cards. The city name is auto-fitted to the space available to it, so it stays on one line without clipping.
 - **Dashboard (`#dashboard`)** — six scenario cards (`button[aria-pressed]`); selecting one updates the summary and the records table below.
 - **Map (`#map`)** — an inline SVG world map with 18 city markers and 6 regional clusters. Select a marker, cluster, or one of the region/city filter buttons to filter the table; a reset button restores all 108 records. On narrow screens the map scrolls horizontally.
-- **Playground (`#playground`)** — a metadata-driven workbench for the React component library. Pick a component, edit typed props (including JSON arrays), preview it in any theme independently of the showcase, copy the generated JSX, and read the props reference generated from the same catalog.
+- **Components (`#components`)** — a metadata-driven workbench for the React component library. Pick a component, edit typed props (including JSON arrays), preview it in any theme independently of the showcase, copy the generated JSX, and read the props reference generated from the same catalog.
 - **Docs (`#docs`)** — download cards, copyable embed snippets (HTML, vanilla plugin, React hook), React component-library snippets and catalog, a complete theme library with live Preview, the markup skeleton and token tables, and the MIT license summary.
 - **Theme menu** — grouped by region; *Surprise me* picks a different theme; *Sidebar view* toggles the layout.
 - **Smooth theme switching** — `themeTransition.js` preloads the target theme stylesheet and its display/body/accent webfonts while the current theme stays visible, cancels stale preloads when selections change rapidly, then commits the swap through a 220 ms View Transitions cross-fade (or instantly when the API is unavailable or reduced motion is requested). This keeps the showcase smooth without changing the distributed tag-only theme CSS.
@@ -653,7 +653,7 @@ After changing a theme, run `npm run themes` and commit the regenerated files in
     ├── components/
     │   ├── SiteNav.jsx             # top/sidebar multilevel navigation
     │   ├── DocsPage.jsx            # #docs documentation, library, downloads, snippets
-    │   ├── PlaygroundPage.jsx      # #playground metadata-driven component workbench
+    │   ├── ComponentsPage.jsx      # #components metadata-driven component workbench
     │   ├── FitTitle.jsx            # responsive single-line hero city name fitting
     │   ├── Motif.jsx               # per-theme SVG hero artwork
     │   ├── WorldMap.jsx            # interactive SVG map with filters
@@ -676,7 +676,7 @@ After changing a theme, run `npm run themes` and commit the regenerated files in
         └── downloads.js            # asset URLs, embed snippets, pack builders
 ```
 
-The showcase is a client-side app: hash routes (`#home`, `#dashboard`, `#map`, `#playground`, `#docs`) need no server rewrites. `dist/` is fully static and can be hosted on any static host or CDN.
+The showcase is a client-side app: hash routes (`#home`, `#dashboard`, `#map`, `#components`, `#docs`) need no server rewrites. `dist/` is fully static and can be hosted on any static host or CDN.
 
 ---
 

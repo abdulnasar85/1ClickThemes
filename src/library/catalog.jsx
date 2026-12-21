@@ -68,7 +68,7 @@ const sampleAccordion = [
 
 const sampleCrumbs = [
   { label: 'Home', href: '#home' },
-  { label: 'Playground', href: '#playground' },
+  { label: 'Components', href: '#components' },
   { label: 'Components' },
 ];
 

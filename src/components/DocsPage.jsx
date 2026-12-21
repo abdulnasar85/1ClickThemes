@@ -352,13 +352,13 @@ export default function App() {
               <code>ThemeProvider</code>. Mix themes on one page, or drive them from state with{' '}
               <code>useThemeState</code>. Try every control in the{' '}
               <a
-                href="#playground"
+                href="#components"
                 onClick={(event) => {
                   event.preventDefault();
-                  onNavigate?.('playground');
+                  onNavigate?.('components');
                 }}
               >
-                metadata-driven playground
+                metadata-driven component workbench
               </a>
               .
             </p>
