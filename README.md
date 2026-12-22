@@ -30,7 +30,7 @@ Top row: Chennai and Beijing · Second row: Dubai and Rio de Janeiro · Third ro
 
 ## Quick start
 
-Requires Node.js 20+ (built and tested with Node 24).
+Requires Node.js 24.24.0.
 
 ```bash
 npm install        # install React, Vite and the React plugin
