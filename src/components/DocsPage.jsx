@@ -1,5 +1,5 @@
 import { REGIONS, THEMES } from '../data/themes.js';
-import { COMPONENT_CATALOG } from '../library/catalog.jsx';
+import { COMPONENT_CATALOG, COMPONENT_GROUPS } from '../library/catalog.jsx';
 import CopyButton from './CopyButton.jsx';
 import DownloadButton from './DownloadButton.jsx';
 import {
@@ -60,6 +60,8 @@ html {
 }`;
 
 const firstFamily = (stack) => stack.split(',')[0].trim();
+
+const groupLabels = new Map(COMPONENT_GROUPS.map((group) => [group.id, group.label]));
 
 function buildTokenRows(theme) {
   const p = theme.palette;
@@ -344,6 +346,92 @@ export default function App() {
 
         <section>
           <header>
+            <h2>Layouts</h2>
+            <p>
+              Dashboard and Map live under <strong>Layouts</strong> in the primary navigation. They
+              are full-page layout examples built on the same tag-only markup contract, alongside the
+              existing navigation shell layouts and the reusable layout components.
+            </p>
+          </header>
+          <ul>
+            <li>
+              <article>
+                <span>01 · Page layout</span>
+                <h3>Dashboard</h3>
+                <p>
+                  Scenario summary cards paired with a records table. Selecting a scenario updates the
+                  summary and table together while the theme stays in place.
+                </p>
+                <footer>
+                  <a
+                    href="#dashboard"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      onNavigate?.('dashboard');
+                    }}
+                  >
+                    Open dashboard
+                  </a>
+                </footer>
+              </article>
+            </li>
+            <li>
+              <article>
+                <span>02 · Page layout</span>
+                <h3>Map</h3>
+                <p>
+                  An SVG world map with city markers and regional clusters wired to filters and a
+                  live records table. On narrow screens the map scrolls horizontally.
+                </p>
+                <footer>
+                  <a
+                    href="#map"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      onNavigate?.('map');
+                    }}
+                  >
+                    Open map
+                  </a>
+                </footer>
+              </article>
+            </li>
+            <li>
+              <article>
+                <span>03 · Shell layout</span>
+                <h3>Top bar &amp; sidebar</h3>
+                <p>
+                  The existing top-bar and sidebar layouts wrap every page. Toggle them from the header;
+                  both keep the active theme, navigation structure and layout preference.
+                </p>
+              </article>
+            </li>
+            <li>
+              <article>
+                <span>04 · Layout components</span>
+                <h3>PageHeader, SectionHeader, Modal</h3>
+                <p>
+                  Existing layout components are grouped under <strong>Layouts</strong> in the Components
+                  workbench. Each accepts a <code>theme</code> prop and composes with the page layouts.
+                </p>
+                <footer>
+                  <a
+                    href="#components"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      onNavigate?.('components');
+                    }}
+                  >
+                    Open Components
+                  </a>
+                </footer>
+              </article>
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <header>
             <h2>React component library</h2>
             <p>
               The showcase also exposes a reusable component library from{' '}
@@ -480,7 +568,7 @@ export default function ThemeSwitcher() {
                   <td>
                     <code>{entry.name}</code>
                   </td>
-                  <td>{entry.group}</td>
+                  <td>{groupLabels.get(entry.group) || entry.group}</td>
                   <td>{entry.description}</td>
                 </tr>
               ))}

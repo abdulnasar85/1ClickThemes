@@ -4,10 +4,10 @@
 
 Every theme is one standalone stylesheet that styles **bare semantic HTML tags** (no classes, no IDs, no attribute or page-specific selectors) through custom properties defined on `html`. Swap one `<link>` and the whole page changes. There is no runtime CSS-in-JS, no framework lock-in, and no build step needed to use a theme.
 
-- **Live showcase** — Home, Dashboard, Map, a **metadata-driven component workbench** (`#components`), and a **Docs & downloads** page (`#docs`). It opens with **San Francisco** as the landing theme.
+- **Live showcase** — Home, **Layouts** (Dashboard and Map, alongside the top-bar/sidebar shells and layout components), a **metadata-driven component workbench** (`#components`), and a **Docs & downloads** page (`#docs`). It opens with **San Francisco** as the landing theme.
 - **Themes across six continents** — from San Francisco and New York to Rio de Janeiro and Buenos Aires, Rome and Lisbon, Cairo and Cape Town, Mecca and Tokyo, Sydney and Auckland — each with its own palette, type pairing, surface treatment, navigation style, and SVG motif.
 - **Smooth theme swap** — pick from the grouped `<select>` or hit *Surprise me*; the next stylesheet and its webfonts preload behind the current theme, then cross-fade in via the View Transitions API (instant under reduced motion). The choice is remembered in `localStorage`.
-- **Top bar or multilevel sidebar** — the same navigation adapts, and the layout preference is remembered too.
+- **Top bar or multilevel sidebar** — the same navigation adapts, with Dashboard and Map grouped under **Layouts**; the layout preference is remembered too.
 - **Downloadable, MIT-licensed artifacts** — compressed CSS per theme, a dependency-free vanilla plugin, a React hook, in-browser `.zip` packs, and a Chrome extension.
 - **Zero-dependency generator** — `npm run themes` rebuilds every readable and minified stylesheet, both plugins, the extension's bundled themes and registry, and `public/LICENSE.txt`.
 
@@ -288,7 +288,7 @@ All components forward `className`, `style`, standard element attributes and ref
 | **Data display** | `Table` (`columns`, `rows`, `caption`, `footer`, `density`: `comfortable`/`compact`, `striped`, `hover`, `showHeader`, `empty`), `Card` (`eyebrow`, `title`, `description`, `media`, `footer`), `Badge` (`tone`: `accent`/`neutral`/`outline`/`success`/`warning`/`danger`), `Stat` (`label`, `value`, `change`, `trend`: `up`/`down`, `hint`) |
 | **Feedback** | `Alert` (`tone`: `info`/`success`/`warning`/`danger`, `title`, `icon`, `onDismiss`), `EmptyState` (`icon`, `title`, `description`, `action`) |
 | **Navigation** | `Tabs` (`items: [{ id, label, content }]`, `activeId`/`defaultActiveId`, `onChange`, `label`), `Accordion` (`items: [{ id, title, content }]`, `defaultOpenIds`, `allowMultiple`), `Breadcrumbs` (`items: [{ label, href?, onClick? }]`, `separator`), `Pagination` (`page`/`defaultPage`, `pageCount`, `onChange`) |
-| **Layout** | `PageHeader`, `SectionHeader` (`eyebrow`, `title`, `description`, `actions`, `headingLevel`), `Modal` (`open`, `onClose`, `title`, `description`, `footer`, `size`: `sm`/`md`/`lg`) |
+| **Layouts** | `PageHeader`, `SectionHeader` (`eyebrow`, `title`, `description`, `actions`, `headingLevel`), `Modal` (`open`, `onClose`, `title`, `description`, `footer`, `size`: `sm`/`md`/`lg`) |
 
 `Form` is itself metadata driven: pass an array of field descriptors (`name`, `label`, `type`, `options`, `placeholder`, `hint`, `error`, `rows`, `required`, `colSpan`, `defaultValue`, `defaultChecked`) and it renders `Input`, `Textarea`, `Select`, `Checkbox` or `RadioGroup` controls with validation states and action buttons.
 
@@ -300,7 +300,7 @@ All components forward `className`, `style`, standard element attributes and ref
 
 The **Components page (`#components`)** reads that catalog to provide:
 
-- Component navigation grouped by Actions, Forms, Data display, Feedback, Navigation and Layout.
+- Component navigation grouped by Actions, Forms, Data display, Feedback, Navigation and Layouts.
 - Prop editors generated from metadata, including live JSON editors for `columns`, `rows`, `fields`, `options` and `items` with validation messages.
 - A preview canvas rendered in a chosen theme, independent of the showcase theme, with theme picker (grouped by region), swatches and *Surprise me*.
 - Generated JSX for the current props plus a copy button, a programmatic `useThemeState` example, and a props reference derived from the same catalog metadata.
@@ -651,10 +651,11 @@ Each theme also has a style recipe: navigation treatment (`line`, `pill`, `block
 ## Showcase features
 
 - **Home (`#home`)** — hero for the active theme (San Francisco by default) with its generated SVG motif, quick links (Dashboard, Map, Downloads), and four live cards. The city name is auto-fitted to the space available to it, so it stays on one line without clipping.
+- **Layouts** — primary navigation collects Dashboard (`#dashboard`) and Map (`#map`) under one **Layouts** menu. That organization also covers the existing shells (top bar and sidebar) and the reusable layout components (`PageHeader`, `SectionHeader`, `Modal`), which are grouped under **Layouts** in the Components workbench and summarized in Docs.
 - **Dashboard (`#dashboard`)** — six scenario cards (`button[aria-pressed]`); selecting one updates the summary and the records table below.
 - **Map (`#map`)** — an inline SVG world map with 18 city markers and 6 regional clusters. Select a marker, cluster, or one of the region/city filter buttons to filter the table; a reset button restores all 108 records. On narrow screens the map scrolls horizontally.
-- **Components (`#components`)** — a metadata-driven workbench for the React component library. Pick a component, edit typed props (including JSON arrays), preview it in any theme independently of the showcase, copy the generated JSX, and read the props reference generated from the same catalog.
-- **Docs (`#docs`)** — download cards, copyable embed snippets (HTML, vanilla plugin, React hook), React component-library snippets and catalog, a complete theme library with live Preview, the markup skeleton and token tables, and the MIT license summary.
+- **Components (`#components`)** — a metadata-driven workbench for the React component library. Pick a component, edit typed props (including JSON arrays), preview it in any theme independently of the showcase, copy the generated JSX, and read the props reference generated from the same catalog. Components are grouped by Actions, Forms, Data display, Feedback, Navigation and Layouts.
+- **Docs (`#docs`)** — download cards, copyable embed snippets (HTML, vanilla plugin, React hook), React component-library snippets and catalog, a Layouts overview, a complete theme library with live Preview, the markup skeleton and token tables, and the MIT license summary.
 - **Theme menu** — grouped by region; *Surprise me* picks a different theme; *Sidebar view* toggles the layout.
 - **Smooth theme switching** — `themeTransition.js` preloads the target theme stylesheet and its display/body/accent webfonts while the current theme stays visible, cancels stale preloads when selections change rapidly, then commits the swap through a 220 ms View Transitions cross-fade (or instantly when the API is unavailable or reduced motion is requested). This keeps the showcase smooth without changing the distributed tag-only theme CSS.
 - **Responsive hero title** — `FitTitle` measures the header column and scales the active city name down only when needed. It re-fits on window resize, sidebar toggles, theme changes, and webfont loads; variable fonts with optical sizing are re-measured iteratively so long names never overflow or wrap mid-word. This is a showcase enhancement — the distributed theme CSS remains tag-only and standalone.
@@ -725,10 +726,10 @@ After changing a theme, run `npm run themes` and commit the regenerated files in
 │   └── package-extension.mjs       # extension ZIP packager
 └── src/
     ├── main.jsx                    # React root
-    ├── App.jsx                     # routing (hash), theme/layout state, Home/Dashboard/Map, footer
+    ├── App.jsx                     # routing (hash), theme/layout state, Home/Layouts (Dashboard, Map), footer
     ├── index.css                   # mounting reset + View Transition cross-fade keyframes
     ├── components/
-    │   ├── SiteNav.jsx             # top/sidebar multilevel navigation
+    │   ├── SiteNav.jsx             # top/sidebar multilevel navigation (Layouts menu for Dashboard and Map)
     │   ├── DocsPage.jsx            # #docs documentation, library, downloads, snippets
     │   ├── ComponentsPage.jsx      # #components metadata-driven component workbench
     │   ├── FitTitle.jsx            # responsive single-line hero city name fitting

@@ -29,7 +29,7 @@ export const COMPONENT_GROUPS = [
   { id: 'data', label: 'Data display' },
   { id: 'feedback', label: 'Feedback' },
   { id: 'navigation', label: 'Navigation' },
-  { id: 'layout', label: 'Layout' },
+  { id: 'layout', label: 'Layouts' },
 ];
 
 const sampleColumns = [
