@@ -1,7 +1,8 @@
 {
   "name": "one-click-themes-factory",
-  "private": true,
   "version": "1.0.0",
+  "description": "City-born tag-only CSS themes and a reusable React component library with a live showcase.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
