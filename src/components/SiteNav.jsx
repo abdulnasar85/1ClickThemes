@@ -1,4 +1,19 @@
+import { useEffect, useRef } from 'react';
+
 export default function SiteNav({ page, onNavigate }) {
+  const navRef = useRef(null);
+
+  useEffect(() => {
+    const closeOnOutsideClick = (event) => {
+      if (!navRef.current || navRef.current.contains(event.target)) return;
+      navRef.current
+        .querySelectorAll('details[open]')
+        .forEach((details) => details.removeAttribute('open'));
+    };
+    document.addEventListener('pointerdown', closeOnOutsideClick);
+    return () => document.removeEventListener('pointerdown', closeOnOutsideClick);
+  }, []);
+
   const navigate = (target) => (event) => {
     event.preventDefault();
     event.currentTarget.closest('details')?.removeAttribute('open');
@@ -8,7 +23,7 @@ export default function SiteNav({ page, onNavigate }) {
   const layoutsActive = page === 'dashboard' || page === 'map';
 
   return (
-    <nav aria-label="Primary">
+    <nav aria-label="Primary" ref={navRef}>
       <ul>
         <li>
           <a href="#home" onClick={navigate('home')}>
